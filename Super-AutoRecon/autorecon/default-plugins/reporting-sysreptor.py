@@ -426,7 +426,7 @@ def _template_blocks():
 
 
 def _safe_command(text):
-	if re.search(r'(?i)autorecon-cookie|--(?:global\.)?(?:cookie|password|token)\b|'
+	if re.search(r'(?i)--(?:global\.)?(?:cookie|password|token)\b|'
 	             r'\b(?:set-cookie|cookie|authorization)\s*:|(?:https?|ftp)://[^/\s]+@|'
 	             r'\b(?:password|token|secret|api[_-]?key)\s*=|'
 	             r'(?:^|\s)(?:nxc|netexec|evil-winrm|smbclient)(?:\s|$)', text):
