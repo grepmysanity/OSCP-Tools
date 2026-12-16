@@ -1,0 +1,2191 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checked_at": "2026-10-06T04:44:02+00:00",
+  "source_files": {
+    "network_lab.py": "c0149897492c58236f3aebc44964c2452ce32274f51b4dc80e6b18ebb6afe219",
+    "host_lab.py": "5567b1d7bd2e48b80d4eff2f36df7f85fd7b48a691844616b05647a5ca13b8a3",
+    "host-windows.ps1": "cff9692055cc44002f3c7bc2c869920eac328a997e351678f2e5583143b24d0d",
+    "elastic_lab.py": "abc5d89f7cec0fd0693cecbb40a8431e3d2badeae42b0379902ee9428b6b929b",
+    "fuzz_target.c": "b3ef3106fdf8f3e29bf0e064be7a0375231e7aa046b3380e93e234ac9bf341ef",
+    "state_service.py": "fb9fe820a1de53e9c5ba3b48e1237c94531adc5337a3013ce0fd8e0a761dfaab",
+    "fuzz_driver.py": "305721a408c308d1b69afc41410a70c278900aca91cd394066518ae78f166767",
+    "run_lab.py": "e2f12274cb8a33662ea1c232735476e2a2ad5c56e99239a1cd749650de0e2da4",
+    "bounded_io.py": "a8468fed86b08c47844ada9005b2d3895f06716d271ffb00c71e067d6b59d6a1"
+  },
+  "environment": {
+    "system": "Linux",
+    "release": "6.18.44",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "identity": {
+      "effective_uid": 0,
+      "effective_gid": 0,
+      "supplementary_groups": [],
+      "capabilities": {
+        "CapEff": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapAmb": "0000000000000000"
+      },
+      "no_new_privileges": "1",
+      "seccomp_mode": "2",
+      "uid_map": "0          0          1",
+      "gid_map": "0          0          1",
+      "security_context_observed": "kernel",
+      "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+    }
+  },
+  "rights": "Source/input read and new-folder write/execute, owned ACL management and ephemeral loopback binding. No administrator operation, global service/firewall/user change or remote target.",
+  "engine_requests": {
+    "snort": true,
+    "zeek": true,
+    "afl": true,
+    "boofuzz": true
+  },
+  "capture_manifest": {
+    "changed.pcap": {
+      "bytes": 1165,
+      "sha256": "66729dac9afd581a02874d06e787403736411e9a3f6c2bc3dd65a867e0ba6b8e"
+    },
+    "complete.pcap": {
+      "bytes": 2300,
+      "sha256": "2f7d2c598762e993d6096873f50187a4cd39927ebe368683c5fd482bd0a8a27f"
+    },
+    "conflict.pcap": {
+      "bytes": 1296,
+      "sha256": "90ae2da9c3130fdf37081a6f58d3e602667806832ffdbf015218c6189d69829d"
+    },
+    "gap.pcap": {
+      "bytes": 1063,
+      "sha256": "9b4d1843eba208d982266fc0d6f0c4b495dbd40d484610844b0919d8ce982f7a"
+    },
+    "truncated.pcap": {
+      "bytes": 2297,
+      "sha256": "e207d6016992ca67ce60ace8f20c0c8eca5a19748f09b8cda2e691f3423df7b1"
+    }
+  },
+  "packet_analysis": {
+    "complete": {
+      "status": "analyzed",
+      "capture_sha256": "2f7d2c598762e993d6096873f50187a4cd39927ebe368683c5fd482bd0a8a27f",
+      "frames": 26,
+      "filter_port": 80,
+      "flows": [
+        {
+          "five_tuple": [
+            "198.51.100.10",
+            40001,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ],
+          "start_time": 1791216000.1,
+          "request": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 67,
+            "unique_payload_bytes": 93,
+            "content_hex": "474554202f657865726369736520485454502f312e310d0a486f73743a207465616368696e672e696e76616c69640d0a557365722d4167656e743a206c61622d7369676e616c0d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a",
+            "display": "GET /exercise HTTP/1.1\r\nHost: teaching.invalid\r\nUser-Agent: lab-signal\r\nConnection: close\r\n\r\n"
+          },
+          "response": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 0,
+            "unique_payload_bytes": 65,
+            "content_hex": "485454502f312e3120323030204f4b0d0a436f6e74656e742d4c656e6774683a20380d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a414c4c4f5745440a",
+            "display": "HTTP/1.1 200 OK\r\nContent-Length: 8\r\nConnection: close\r\n\r\nALLOWED\n"
+          },
+          "http_status": 200,
+          "application_transaction_complete": true
+        },
+        {
+          "five_tuple": [
+            "198.51.100.10",
+            40002,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ],
+          "start_time": 1791216013.1,
+          "request": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 67,
+            "unique_payload_bytes": 93,
+            "content_hex": "474554202f657865726369736520485454502f312e310d0a486f73743a207465616368696e672e696e76616c69640d0a557365722d4167656e743a206c61622d7369676e616c0d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a",
+            "display": "GET /exercise HTTP/1.1\r\nHost: teaching.invalid\r\nUser-Agent: lab-signal\r\nConnection: close\r\n\r\n"
+          },
+          "response": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 0,
+            "unique_payload_bytes": 71,
+            "content_hex": "485454502f312e312034303320466f7262696464656e0d0a436f6e74656e742d4c656e6774683a20370d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a44454e4945440a",
+            "display": "HTTP/1.1 403 Forbidden\r\nContent-Length: 7\r\nConnection: close\r\n\r\nDENIED\n"
+          },
+          "http_status": 403,
+          "application_transaction_complete": true
+        }
+      ],
+      "limits": "Generated traffic only; observed bytes are not a full TCP stack. Transaction checks support one bodyless GET and one Content-Length response only. No TLS, IPv6, fragments, sequence wrap, IP reuse, chunking, pipelining or application authorization proof."
+    },
+    "changed": {
+      "status": "analyzed",
+      "capture_sha256": "66729dac9afd581a02874d06e787403736411e9a3f6c2bc3dd65a867e0ba6b8e",
+      "frames": 13,
+      "filter_port": 80,
+      "flows": [
+        {
+          "five_tuple": [
+            "198.51.100.10",
+            40101,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ],
+          "start_time": 1791216000.1,
+          "request": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 67,
+            "unique_payload_bytes": 93,
+            "content_hex": "474554202f657865726369736520485454502f312e310d0a486f73743a207465616368696e672e696e76616c69640d0a557365722d4167656e743a206c61622d7369676e616c0d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a",
+            "display": "GET /exercise HTTP/1.1\r\nHost: teaching.invalid\r\nUser-Agent: lab-signal\r\nConnection: close\r\n\r\n"
+          },
+          "response": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 0,
+            "unique_payload_bytes": 71,
+            "content_hex": "485454502f312e312034303320466f7262696464656e0d0a436f6e74656e742d4c656e6774683a20370d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a44454e4945440a",
+            "display": "HTTP/1.1 403 Forbidden\r\nContent-Length: 7\r\nConnection: close\r\n\r\nDENIED\n"
+          },
+          "http_status": 403,
+          "application_transaction_complete": true
+        }
+      ],
+      "limits": "Generated traffic only; observed bytes are not a full TCP stack. Transaction checks support one bodyless GET and one Content-Length response only. No TLS, IPv6, fragments, sequence wrap, IP reuse, chunking, pipelining or application authorization proof."
+    },
+    "gap": {
+      "status": "analyzed",
+      "capture_sha256": "9b4d1843eba208d982266fc0d6f0c4b495dbd40d484610844b0919d8ce982f7a",
+      "frames": 12,
+      "filter_port": 80,
+      "flows": [
+        {
+          "five_tuple": [
+            "198.51.100.10",
+            40201,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ],
+          "start_time": 1791216000.1,
+          "request": {
+            "syn_observed": true,
+            "complete_observed_bytes": false,
+            "missing_offsets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 67,
+            "unique_payload_bytes": 67,
+            "content_hex": "",
+            "display": ""
+          },
+          "response": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 0,
+            "unique_payload_bytes": 65,
+            "content_hex": "485454502f312e3120323030204f4b0d0a436f6e74656e742d4c656e6774683a20380d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a414c4c4f5745440a",
+            "display": "HTTP/1.1 200 OK\r\nContent-Length: 8\r\nConnection: close\r\n\r\nALLOWED\n"
+          },
+          "http_status": 200,
+          "application_transaction_complete": false
+        }
+      ],
+      "limits": "Generated traffic only; observed bytes are not a full TCP stack. Transaction checks support one bodyless GET and one Content-Length response only. No TLS, IPv6, fragments, sequence wrap, IP reuse, chunking, pipelining or application authorization proof."
+    },
+    "conflict": {
+      "status": "analyzed",
+      "capture_sha256": "90ae2da9c3130fdf37081a6f58d3e602667806832ffdbf015218c6189d69829d",
+      "frames": 14,
+      "filter_port": 80,
+      "flows": [
+        {
+          "five_tuple": [
+            "198.51.100.10",
+            40301,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ],
+          "start_time": 1791216000.1,
+          "request": {
+            "syn_observed": true,
+            "complete_observed_bytes": false,
+            "missing_offsets": [],
+            "conflicting_offsets": [
+              89
+            ],
+            "identical_retransmitted_bytes": 133,
+            "unique_payload_bytes": 93,
+            "content_hex": "",
+            "display": ""
+          },
+          "response": {
+            "syn_observed": true,
+            "complete_observed_bytes": true,
+            "missing_offsets": [],
+            "conflicting_offsets": [],
+            "identical_retransmitted_bytes": 0,
+            "unique_payload_bytes": 65,
+            "content_hex": "485454502f312e3120323030204f4b0d0a436f6e74656e742d4c656e6774683a20380d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a414c4c4f5745440a",
+            "display": "HTTP/1.1 200 OK\r\nContent-Length: 8\r\nConnection: close\r\n\r\nALLOWED\n"
+          },
+          "http_status": 200,
+          "application_transaction_complete": false
+        }
+      ],
+      "limits": "Generated traffic only; observed bytes are not a full TCP stack. Transaction checks support one bodyless GET and one Content-Length response only. No TLS, IPv6, fragments, sequence wrap, IP reuse, chunking, pipelining or application authorization proof."
+    },
+    "truncated": {
+      "status": "inconclusive",
+      "reason": "Truncated or invalid packet record length."
+    }
+  },
+  "empty_filter_control": {
+    "status": "valid-empty-selection",
+    "capture_sha256": "2f7d2c598762e993d6096873f50187a4cd39927ebe368683c5fd482bd0a8a27f",
+    "frames": 26,
+    "filter_port": 443,
+    "flows": [],
+    "limits": "Generated traffic only; observed bytes are not a full TCP stack. Transaction checks support one bodyless GET and one Content-Length response only. No TLS, IPv6, fragments, sequence wrap, IP reuse, chunking, pipelining or application authorization proof."
+  },
+  "linux_host": {
+    "status": "passed",
+    "identity": {
+      "effective_uid": 0,
+      "effective_gid": 0,
+      "supplementary_groups": [],
+      "capabilities": {
+        "CapEff": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapAmb": "0000000000000000"
+      },
+      "no_new_privileges": "1",
+      "seccomp_mode": "2",
+      "uid_map": "0          0          1",
+      "gid_map": "0          0          1",
+      "security_context_observed": "kernel",
+      "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+    },
+    "permission_cases": [
+      {
+        "case": "owner-read-baseline",
+        "mode": "0600",
+        "actual": {
+          "status": "allowed",
+          "operation": "read"
+        }
+      },
+      {
+        "case": "owner-no-read-group-read-does-not-fall-through",
+        "mode": "0040",
+        "actual": {
+          "status": "denied",
+          "operation": "read",
+          "errno": 13,
+          "error": "Permission denied"
+        }
+      },
+      {
+        "case": "owner-read-restored",
+        "mode": "0600",
+        "actual": {
+          "status": "allowed",
+          "operation": "read"
+        }
+      },
+      {
+        "case": "acl-mask-and-owner-precedence",
+        "actual_acl_named_uid": 0,
+        "actual_acl": "user::rw-\nuser:root:rw-\t#effective:r--\ngroup::---\nmask::r--\nother::---\n",
+        "stat_mode": "0o640",
+        "different_principal_model": {
+          "status": "denied",
+          "selected_class": "named-user-and-mask",
+          "effective_bits": 4,
+          "scope": "ACL model only; the actual syscall and complete execution/path/MAC/capability context are separate."
+        },
+        "actual_owner_write": {
+          "status": "allowed",
+          "operation": "write"
+        },
+        "unmapped_id_attempt": {
+          "status": "blocked",
+          "uid": 1001,
+          "errno": 22,
+          "error": "Invalid argument",
+          "interpretation": "Unmapped-ID restriction inferred from namespace maps and successful mapped-ID controls; not a failed file-write test."
+        },
+        "named_other_user_syscall": "Unexecuted: this run preserves its actual effective identity."
+      },
+      {
+        "case": "named-user-mask-changed",
+        "actual_acl": "user::rw-\nuser:root:rw-\ngroup::---\nmask::rw-\nother::---\n",
+        "different_principal_model": {
+          "status": "allowed",
+          "selected_class": "named-user-and-mask",
+          "effective_bits": 6,
+          "scope": "ACL model only; the actual syscall and complete execution/path/MAC/capability context are separate."
+        }
+      },
+      {
+        "case": "default-acl-limited-by-create-mode",
+        "create_mode": "0600",
+        "actual_default_acl": "user::rwx\nuser:root:rwx\ngroup::---\nmask::rwx\nother::---\n",
+        "actual_file_acl": "user::rw-\nuser:root:rwx\t#effective:---\ngroup::---\nmask::---\nother::---\n",
+        "actual_mode": "0o600"
+      },
+      {
+        "case": "readable-file-without-directory-search",
+        "actual": {
+          "status": "denied",
+          "operation": "read",
+          "errno": 13,
+          "error": "Permission denied"
+        }
+      },
+      {
+        "case": "directory-search-restored",
+        "actual": {
+          "status": "allowed",
+          "operation": "read"
+        }
+      }
+    ],
+    "original_acl_and_content_restored": true,
+    "service": {
+      "bind_address": [
+        "127.0.0.1",
+        32951
+      ],
+      "application_response_hex": "4c4f43414c2d4f4b0a",
+      "listener_closed": true,
+      "scope": "Actual ephemeral user-owned loopback listener; no system service/firewall change or external reachability test."
+    },
+    "temporary_directory_removed": true,
+    "system_configuration_changed": false
+  },
+  "windows_model": {
+    "status": "model-checked",
+    "scope": "Generated Windows event XML/limited SDDL and token models; no Windows kernel, event collector or live access check executed.",
+    "access_cases": [
+      {
+        "case": "ordered-deny",
+        "sddl": "D:(D;;0x2;;;S-1-5-21-100-200-300-2100)(A;;0x3;;;S-1-5-21-100-200-300-1100)S:(ML;;NW;;;ME)",
+        "token": {
+          "user": "S-1-5-21-100-200-300-1100",
+          "integrity": 8192,
+          "restricted": false,
+          "groups": [
+            {
+              "sid": "S-1-5-21-100-200-300-2100",
+              "enabled": true,
+              "deny_only": false
+            },
+            {
+              "sid": "S-1-5-32-544",
+              "enabled": false,
+              "deny_only": true
+            }
+          ]
+        },
+        "requested_file_bits": 2,
+        "result": {
+          "status": "denied",
+          "layer": "ordered-dacl-model",
+          "trace": [
+            {
+              "type": "D",
+              "sid": "S-1-5-21-100-200-300-2100",
+              "remaining_bits": 2,
+              "inherited": false
+            }
+          ]
+        }
+      },
+      {
+        "case": "filtered-admin-is-deny-only",
+        "sddl": "D:(A;;0x2;;;S-1-5-32-544)S:(ML;;NW;;;ME)",
+        "token": {
+          "user": "S-1-5-21-100-200-300-1100",
+          "integrity": 8192,
+          "restricted": false,
+          "groups": [
+            {
+              "sid": "S-1-5-21-100-200-300-2100",
+              "enabled": true,
+              "deny_only": false
+            },
+            {
+              "sid": "S-1-5-32-544",
+              "enabled": false,
+              "deny_only": true
+            }
+          ]
+        },
+        "requested_file_bits": 2,
+        "result": {
+          "status": "denied",
+          "layer": "ordered-dacl-model",
+          "remaining_bits": 2,
+          "trace": []
+        }
+      },
+      {
+        "case": "integrity-no-write-up",
+        "sddl": "D:(A;;0x3;;;S-1-5-21-100-200-300-1100)S:(ML;;NW;;;HI)",
+        "token": {
+          "user": "S-1-5-21-100-200-300-1100",
+          "integrity": 8192,
+          "restricted": false,
+          "groups": [
+            {
+              "sid": "S-1-5-21-100-200-300-2100",
+              "enabled": true,
+              "deny_only": false
+            },
+            {
+              "sid": "S-1-5-32-544",
+              "enabled": false,
+              "deny_only": true
+            }
+          ]
+        },
+        "requested_file_bits": 2,
+        "result": {
+          "status": "denied",
+          "layer": "mandatory-integrity-model",
+          "reason": "NW policy at a higher object integrity level."
+        }
+      },
+      {
+        "case": "read-with-higher-label",
+        "sddl": "D:(A;;0x3;;;S-1-5-21-100-200-300-1100)S:(ML;;NW;;;HI)",
+        "token": {
+          "user": "S-1-5-21-100-200-300-1100",
+          "integrity": 8192,
+          "restricted": false,
+          "groups": [
+            {
+              "sid": "S-1-5-21-100-200-300-2100",
+              "enabled": true,
+              "deny_only": false
+            },
+            {
+              "sid": "S-1-5-32-544",
+              "enabled": false,
+              "deny_only": true
+            }
+          ]
+        },
+        "requested_file_bits": 1,
+        "result": {
+          "status": "allowed-in-model",
+          "layer": "ordered-dacl-model",
+          "trace": [
+            {
+              "type": "A",
+              "sid": "S-1-5-21-100-200-300-1100",
+              "remaining_bits": 1,
+              "inherited": false
+            }
+          ]
+        }
+      },
+      {
+        "case": "noncanonical-order",
+        "sddl": "D:(A;;0x2;;;S-1-5-21-100-200-300-1100)(D;;0x2;;;S-1-5-21-100-200-300-2100)S:(ML;;NW;;;ME)",
+        "token": {
+          "user": "S-1-5-21-100-200-300-1100",
+          "integrity": 8192,
+          "restricted": false,
+          "groups": [
+            {
+              "sid": "S-1-5-21-100-200-300-2100",
+              "enabled": true,
+              "deny_only": false
+            },
+            {
+              "sid": "S-1-5-32-544",
+              "enabled": false,
+              "deny_only": true
+            }
+          ]
+        },
+        "requested_file_bits": 2,
+        "result": {
+          "status": "allowed-in-model",
+          "layer": "ordered-dacl-model",
+          "trace": [
+            {
+              "type": "A",
+              "sid": "S-1-5-21-100-200-300-1100",
+              "remaining_bits": 2,
+              "inherited": false
+            }
+          ]
+        }
+      }
+    ],
+    "events": [
+      {
+        "event_id": 4624,
+        "computer": "teaching-host.invalid",
+        "record_id": 1,
+        "utc_time": "2026-10-05T17:00:01+00:00",
+        "fields": {
+          "TargetUserSid": "S-1-5-21-100-200-300-1100",
+          "TargetLogonId": "0x1234",
+          "LogonType": "3"
+        }
+      },
+      {
+        "event_id": 4688,
+        "computer": "teaching-host.invalid",
+        "record_id": 2,
+        "utc_time": "2026-10-05T17:00:02+00:00",
+        "fields": {
+          "SubjectUserSid": "S-1-5-21-100-200-300-1100",
+          "SubjectLogonId": "0x1234",
+          "NewProcessName": "C:\\Teaching\\marker.exe"
+        }
+      },
+      {
+        "event_id": 4625,
+        "computer": "teaching-host.invalid",
+        "record_id": 3,
+        "utc_time": "2026-10-05T17:00:03+00:00",
+        "fields": {
+          "TargetUserSid": "S-1-5-21-100-200-300-1100",
+          "Status": "0xc000006d",
+          "SubStatus": "0xc000006a",
+          "LogonType": "3"
+        }
+      }
+    ],
+    "nested_group_snapshot": {
+      "status": "resolved-in-snapshot",
+      "groups": [
+        "S-1-5-21-100-200-300-2100",
+        "S-1-5-32-544"
+      ],
+      "limit": "Directory reachability is not proof of membership/enabled attributes in the current access token."
+    },
+    "correlation_limit": "Same computer, logon session ID and time can link collected events. Logon success and a process-create event do not establish permission on a separate target resource."
+  },
+  "stateful_controls": {
+    "status": "passed",
+    "valid_fragmented": {
+      "states": [
+        "READY",
+        "ARMED",
+        "ACCEPTED"
+      ],
+      "frame_hex": "44415441084141414141414141",
+      "body_bytes": 8
+    },
+    "same_fault": {
+      "states": [
+        "READY",
+        "ARMED",
+        "FAULT:capacity"
+      ],
+      "frame_hex": "4441544109414141414141414141",
+      "body_bytes": 9
+    },
+    "fresh_connection_replay": {
+      "states": [
+        "READY",
+        "ARMED",
+        "FAULT:capacity"
+      ],
+      "frame_hex": "4441544109414141414141414141",
+      "body_bytes": 9
+    },
+    "missing_prefix": {
+      "states": [
+        "REJECT:state"
+      ],
+      "frame_hex": "44415441094141414141414141410a",
+      "body_bytes": 9
+    },
+    "patch_retest": {
+      "states": [
+        "READY",
+        "ARMED",
+        "REJECT:capacity"
+      ],
+      "frame_hex": "4441544109414141414141414141",
+      "body_bytes": 9
+    },
+    "fixed_boundary": {
+      "states": [
+        "READY",
+        "ARMED",
+        "ACCEPTED"
+      ],
+      "frame_hex": "44415441084141414141414141",
+      "body_bytes": 8
+    },
+    "scope": "Actual fresh loopback TCP connections; semantic error response, not memory corruption, a service crash, remote reliability or C2 access.",
+    "listeners_closed": true
+  },
+  "snort": {
+    "status": "passed",
+    "version": ",,_     -*> Snort! <*-\n  o\"  )~   Version 2.9.20 GRE (Build 82) \n   ''''    By Martin Roesch & The Snort Team: http://www.snort.org/contact#team\n           Copyright (C) 2014-2022 Cisco and/or its affiliates. All rights reserved.\n           Copyright (C) 1998-2013 Sourcefire, Inc., et al.\n           Using libpcap version 1.10.4 (with TPACKET_V3)\n           Using PCRE version: 8.39 2016-06-14\n           Using ZLIB version: 1.3",
+    "configuration_validation_exit": 0,
+    "runs": {
+      "complete": {
+        "alert_text": "10/05/26-16:00:03.100000  [**] [1:1000001:1] Teaching request marker [**] [Priority: 0] {TCP} 198.51.100.10:40001 -> 198.51.100.20:80\n10/05/26-16:00:16.100000  [**] [1:1000001:1] Teaching request marker [**] [Priority: 0] {TCP} 198.51.100.10:40002 -> 198.51.100.20:80\n",
+        "alert_sha256": "6b2f21f0083f5f3f54463aa2b002d62f47de5573d96c1880fcced371e0d39e13",
+        "alert_five_tuples": [
+          [
+            "198.51.100.10",
+            40001,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ],
+          [
+            "198.51.100.10",
+            40002,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ]
+        ],
+        "stdout_tail": "",
+        "stderr_tail": "ory :                     0 bytes\n   Session Flow Memory Pool:\n        Free Memory:                     0 bytes\n        Used Memory:                     0 bytes\n        Max Memory :                     0 bytes\n\nHeap Statistics of stream:\n          Total Statistics:\n               Memory in use:        2072864 bytes\n                No of allocs:             17\n                 No of frees:             14\n        Session Statistics:\n               Memory in use:              0 bytes\n                No of allocs:              8\n                 No of frees:              8\n         Config Statistics:\n               Memory in use:        2072864 bytes\n                No of allocs:              9\n                 No of frees:              6\n===============================================================================\n\nMemory Statistics for File at:Tue Oct  6 04:44:03 2026\n\nTotal buffers allocated:           0          \nTotal buffers freed:               0          \nTotal buffers released:            0          \nTotal file mempool:                0          \nTotal allocated file mempool:      0          \nTotal freed file mempool:          0          \nTotal released file mempool:       0          \n\nHeap Statistics of file:\n          Total Statistics:\n               Memory in use:              0 bytes\n                No of allocs:              0\n                 No of frees:              0\n===============================================================================\nSnort exiting\n"
+      },
+      "changed": {
+        "alert_text": "10/05/26-16:00:03.100000  [**] [1:1000001:1] Teaching request marker [**] [Priority: 0] {TCP} 198.51.100.10:40101 -> 198.51.100.20:80\n",
+        "alert_sha256": "e193a93137b7a37521fb1d7d4cbcfafa1d49fff82ca91d2cd86ecf23e38e95f8",
+        "alert_five_tuples": [
+          [
+            "198.51.100.10",
+            40101,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ]
+        ],
+        "stdout_tail": "",
+        "stderr_tail": "ory :                     0 bytes\n   Session Flow Memory Pool:\n        Free Memory:                     0 bytes\n        Used Memory:                     0 bytes\n        Max Memory :                     0 bytes\n\nHeap Statistics of stream:\n          Total Statistics:\n               Memory in use:        2072864 bytes\n                No of allocs:             13\n                 No of frees:             10\n        Session Statistics:\n               Memory in use:              0 bytes\n                No of allocs:              4\n                 No of frees:              4\n         Config Statistics:\n               Memory in use:        2072864 bytes\n                No of allocs:              9\n                 No of frees:              6\n===============================================================================\n\nMemory Statistics for File at:Tue Oct  6 04:44:04 2026\n\nTotal buffers allocated:           0          \nTotal buffers freed:               0          \nTotal buffers released:            0          \nTotal file mempool:                0          \nTotal allocated file mempool:      0          \nTotal freed file mempool:          0          \nTotal released file mempool:       0          \n\nHeap Statistics of file:\n          Total Statistics:\n               Memory in use:              0 bytes\n                No of allocs:              0\n                 No of frees:              0\n===============================================================================\nSnort exiting\n"
+      },
+      "gap": {
+        "alert_text": "10/05/26-16:00:03.100000  [**] [1:1000001:1] Teaching request marker [**] [Priority: 0] {TCP} 198.51.100.10:40201 -> 198.51.100.20:80\n",
+        "alert_sha256": "1e25343cf78e21429f6c0749e57de968618136f9c4a500747f5805de8848e7cd",
+        "alert_five_tuples": [
+          [
+            "198.51.100.10",
+            40201,
+            "198.51.100.20",
+            80,
+            "tcp"
+          ]
+        ],
+        "stdout_tail": "",
+        "stderr_tail": "ory :                     0 bytes\n   Session Flow Memory Pool:\n        Free Memory:                     0 bytes\n        Used Memory:                     0 bytes\n        Max Memory :                     0 bytes\n\nHeap Statistics of stream:\n          Total Statistics:\n               Memory in use:        2072864 bytes\n                No of allocs:             12\n                 No of frees:              9\n        Session Statistics:\n               Memory in use:              0 bytes\n                No of allocs:              3\n                 No of frees:              3\n         Config Statistics:\n               Memory in use:        2072864 bytes\n                No of allocs:              9\n                 No of frees:              6\n===============================================================================\n\nMemory Statistics for File at:Tue Oct  6 04:44:05 2026\n\nTotal buffers allocated:           0          \nTotal buffers freed:               0          \nTotal buffers released:            0          \nTotal file mempool:                0          \nTotal allocated file mempool:      0          \nTotal freed file mempool:          0          \nTotal released file mempool:       0          \n\nHeap Statistics of file:\n          Total Statistics:\n               Memory in use:              0 bytes\n                No of allocs:              0\n                 No of frees:              0\n===============================================================================\nSnort exiting\n"
+      }
+    },
+    "valid_negative": {
+      "exit_code": 0,
+      "alerts": 0
+    },
+    "configuration_error": {
+      "exit_code": 1,
+      "diagnostic": "Running in Test mode\n\n        --== Initializing Snort ==--\nInitializing Output Plugins!\nInitializing Preprocessors!\nInitializing Plug-ins!\nParsing Rules file \"<run>/snort-invalid.conf\"\nERROR: <run>/definitely-absent-teaching.rules(0) Unable to open rules file \"<run>/definitely-absent-teaching.rules\": No such file or directory.\n\nFatal Error, Quitting..\n"
+    },
+    "limits": "Actual Snort 2.9 offline detector, original single rule, generated PCAP. Marker alerts do not prove compromise, authorization, impact, or Snort-3 configuration support."
+  },
+  "zeek": {
+    "status": "passed",
+    "version": "<tools>/opt/zeek/bin/zeek version 8.0.10",
+    "runs": {
+      "complete": {
+        "stdout": "",
+        "stderr": "",
+        "logs": {
+          "conn": [
+            {
+              "ts": 1791216000.1,
+              "uid": "CZXA8I18chqWRdTmH6",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40001,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "proto": "tcp",
+              "service": "http",
+              "duration": 11.0,
+              "orig_bytes": 93,
+              "resp_bytes": 65,
+              "conn_state": "SF",
+              "local_orig": true,
+              "local_resp": true,
+              "missed_bytes": 0,
+              "history": "ShADTadFf",
+              "orig_pkts": 8,
+              "orig_ip_bytes": 480,
+              "resp_pkts": 5,
+              "resp_ip_bytes": 265,
+              "ip_proto": 6
+            },
+            {
+              "ts": 1791216013.1,
+              "uid": "C06SXm36WnJiAWCI3d",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40002,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "proto": "tcp",
+              "service": "http",
+              "duration": 11.0,
+              "orig_bytes": 93,
+              "resp_bytes": 71,
+              "conn_state": "SF",
+              "local_orig": true,
+              "local_resp": true,
+              "missed_bytes": 0,
+              "history": "ShADTadFf",
+              "orig_pkts": 8,
+              "orig_ip_bytes": 480,
+              "resp_pkts": 5,
+              "resp_ip_bytes": 271,
+              "ip_proto": 6
+            }
+          ],
+          "http": [
+            {
+              "ts": 1791216004.1,
+              "uid": "CZXA8I18chqWRdTmH6",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40001,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "trans_depth": 1,
+              "method": "GET",
+              "host": "teaching.invalid",
+              "uri": "/exercise",
+              "version": "1.1",
+              "user_agent": "lab-signal",
+              "request_body_len": 0,
+              "response_body_len": 8,
+              "status_code": 200,
+              "status_msg": "OK",
+              "tags": [],
+              "resp_fuids": [
+                "FJicTt49mhTEaM5GY9"
+              ]
+            },
+            {
+              "ts": 1791216017.1,
+              "uid": "C06SXm36WnJiAWCI3d",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40002,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "trans_depth": 1,
+              "method": "GET",
+              "host": "teaching.invalid",
+              "uri": "/exercise",
+              "version": "1.1",
+              "user_agent": "lab-signal",
+              "request_body_len": 0,
+              "response_body_len": 7,
+              "status_code": 403,
+              "status_msg": "Forbidden",
+              "tags": [],
+              "resp_fuids": [
+                "FMVYGI2urYIMnAOeX6"
+              ]
+            }
+          ],
+          "weird": []
+        },
+        "capture_sha256": "2f7d2c598762e993d6096873f50187a4cd39927ebe368683c5fd482bd0a8a27f"
+      },
+      "changed": {
+        "stdout": "",
+        "stderr": "",
+        "logs": {
+          "conn": [
+            {
+              "ts": 1791216000.1,
+              "uid": "C6nvFm2CRazS0TclEd",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40101,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "proto": "tcp",
+              "service": "http",
+              "duration": 11.0,
+              "orig_bytes": 93,
+              "resp_bytes": 71,
+              "conn_state": "SF",
+              "local_orig": true,
+              "local_resp": true,
+              "missed_bytes": 0,
+              "history": "ShADTadFf",
+              "orig_pkts": 8,
+              "orig_ip_bytes": 480,
+              "resp_pkts": 5,
+              "resp_ip_bytes": 271,
+              "ip_proto": 6
+            }
+          ],
+          "http": [
+            {
+              "ts": 1791216004.1,
+              "uid": "C6nvFm2CRazS0TclEd",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40101,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "trans_depth": 1,
+              "method": "GET",
+              "host": "teaching.invalid",
+              "uri": "/exercise",
+              "version": "1.1",
+              "user_agent": "lab-signal",
+              "request_body_len": 0,
+              "response_body_len": 7,
+              "status_code": 403,
+              "status_msg": "Forbidden",
+              "tags": [],
+              "resp_fuids": [
+                "FCsAhm3YO8gjAqTCF9"
+              ]
+            }
+          ],
+          "weird": []
+        },
+        "capture_sha256": "66729dac9afd581a02874d06e787403736411e9a3f6c2bc3dd65a867e0ba6b8e"
+      },
+      "gap": {
+        "stdout": "",
+        "stderr": "",
+        "logs": {
+          "conn": [
+            {
+              "ts": 1791216000.1,
+              "uid": "CbX3rX1332HpTeLw1e",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40201,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "proto": "tcp",
+              "duration": 10.0,
+              "orig_bytes": 93,
+              "resp_bytes": 65,
+              "conn_state": "SF",
+              "local_orig": true,
+              "local_resp": true,
+              "missed_bytes": 26,
+              "history": "ShADTaGdFf",
+              "orig_pkts": 7,
+              "orig_ip_bytes": 414,
+              "resp_pkts": 5,
+              "resp_ip_bytes": 265,
+              "ip_proto": 6
+            }
+          ],
+          "http": [
+            {
+              "ts": 1791216006.1,
+              "uid": "CbX3rX1332HpTeLw1e",
+              "id.orig_h": "198.51.100.10",
+              "id.orig_p": 40201,
+              "id.resp_h": "198.51.100.20",
+              "id.resp_p": 80,
+              "trans_depth": 1,
+              "version": "1.1",
+              "request_body_len": 0,
+              "response_body_len": 8,
+              "status_code": 200,
+              "status_msg": "OK",
+              "tags": [],
+              "resp_fuids": [
+                "Fj8Myh1BCOkDdmxSZj"
+              ]
+            }
+          ],
+          "weird": []
+        },
+        "capture_sha256": "9b4d1843eba208d982266fc0d6f0c4b495dbd40d484610844b0919d8ce982f7a"
+      }
+    },
+    "limits": "Actual Zeek offline replay of generated captures; no live sensor/capture, production ingestion, authorization effect or encrypted HTTP interpretation."
+  },
+  "query_model": {
+    "status": "model-checked",
+    "engine_executed": false,
+    "source": "Normalized actual Zeek records when available; narrow Python model evaluates the explicit subset.",
+    "documents": [
+      {
+        "@timestamp": "2026-10-05T16:00:04.100000+00:00",
+        "event": {
+          "module": "zeek"
+        },
+        "zeek": {
+          "uid": "CZXA8I18chqWRdTmH6"
+        },
+        "source": {
+          "ip": "198.51.100.10",
+          "port": 40001
+        },
+        "destination": {
+          "ip": "198.51.100.20",
+          "port": 80
+        },
+        "http": {
+          "response": {
+            "status_code": 200
+          }
+        }
+      },
+      {
+        "@timestamp": "2026-10-05T16:00:17.100000+00:00",
+        "event": {
+          "module": "zeek"
+        },
+        "zeek": {
+          "uid": "C06SXm36WnJiAWCI3d"
+        },
+        "source": {
+          "ip": "198.51.100.10",
+          "port": 40002
+        },
+        "destination": {
+          "ip": "198.51.100.20",
+          "port": 80
+        },
+        "http": {
+          "response": {
+            "status_code": 403
+          }
+        }
+      }
+    ],
+    "mapping": {
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "event": {
+          "properties": {
+            "module": {
+              "type": "keyword"
+            }
+          }
+        },
+        "zeek": {
+          "properties": {
+            "uid": {
+              "type": "keyword"
+            }
+          }
+        },
+        "source": {
+          "properties": {
+            "ip": {
+              "type": "ip"
+            },
+            "port": {
+              "type": "integer"
+            }
+          }
+        },
+        "destination": {
+          "properties": {
+            "ip": {
+              "type": "ip"
+            },
+            "port": {
+              "type": "integer"
+            }
+          }
+        },
+        "http": {
+          "properties": {
+            "response": {
+              "properties": {
+                "status_code": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "queries": {
+      "visible-records": {
+        "query": {
+          "match_all": {}
+        },
+        "matched_uids": [
+          "CZXA8I18chqWRdTmH6",
+          "C06SXm36WnJiAWCI3d"
+        ]
+      },
+      "http-allowed": {
+        "query": {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "event.module": "zeek"
+                }
+              },
+              {
+                "range": {
+                  "@timestamp": {
+                    "gte": "2026-10-05T16:00:04.100000+00:00",
+                    "lt": "2026-10-05T16:01:17.100000+00:00"
+                  }
+                }
+              },
+              {
+                "term": {
+                  "http.response.status_code": 200
+                }
+              }
+            ]
+          }
+        },
+        "matched_uids": [
+          "CZXA8I18chqWRdTmH6"
+        ]
+      },
+      "http-denied": {
+        "query": {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "event.module": "zeek"
+                }
+              },
+              {
+                "range": {
+                  "@timestamp": {
+                    "gte": "2026-10-05T16:00:04.100000+00:00",
+                    "lt": "2026-10-05T16:01:17.100000+00:00"
+                  }
+                }
+              },
+              {
+                "term": {
+                  "http.response.status_code": 403
+                }
+              }
+            ]
+          }
+        },
+        "matched_uids": [
+          "C06SXm36WnJiAWCI3d"
+        ]
+      },
+      "wrong-clock-window": {
+        "query": {
+          "range": {
+            "@timestamp": {
+              "gte": "2026-10-05T17:00:04.100000+00:00",
+              "lt": "2026-10-05T17:01:17.100000+00:00"
+            }
+          }
+        },
+        "matched_uids": []
+      },
+      "exclude-denied": {
+        "query": {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "event.module": "zeek"
+                }
+              },
+              {
+                "range": {
+                  "@timestamp": {
+                    "gte": "2026-10-05T16:00:04.100000+00:00",
+                    "lt": "2026-10-05T16:01:17.100000+00:00"
+                  }
+                }
+              }
+            ],
+            "must_not": [
+              {
+                "term": {
+                  "http.response.status_code": 403
+                }
+              }
+            ]
+          }
+        },
+        "matched_uids": [
+          "CZXA8I18chqWRdTmH6"
+        ]
+      }
+    },
+    "broken-field": {
+      "status": "query-error",
+      "reason": "Unknown/unmapped exact field; this teaching evaluator cannot infer text analysis."
+    },
+    "limits": "No Elasticsearch engine, analyzer, index ingestion or cluster permissions are established by this offline model."
+  },
+  "correlation": [
+    {
+      "zeek_uid": "CZXA8I18chqWRdTmH6",
+      "five_tuple": [
+        "198.51.100.10",
+        40001,
+        "198.51.100.20",
+        80,
+        "tcp"
+      ],
+      "connection_state": "SF",
+      "packet_http_status": 200,
+      "zeek_http_status": 200,
+      "snort_marker_matches": 1,
+      "evidence_scope": "UID joins Zeek logs; tuple and capture/time scope join packet and Snort evidence. Same marker matches both 200 and 403; no compromise inference."
+    },
+    {
+      "zeek_uid": "C06SXm36WnJiAWCI3d",
+      "five_tuple": [
+        "198.51.100.10",
+        40002,
+        "198.51.100.20",
+        80,
+        "tcp"
+      ],
+      "connection_state": "SF",
+      "packet_http_status": 403,
+      "zeek_http_status": 403,
+      "snort_marker_matches": 1,
+      "evidence_scope": "UID joins Zeek logs; tuple and capture/time scope join packet and Snort evidence. Same marker matches both 200 and 403; no compromise inference."
+    }
+  ],
+  "afl": {
+    "status": "passed",
+    "engine": "AFL++",
+    "source_sha256": "b3ef3106fdf8f3e29bf0e064be7a0375231e7aa046b3380e93e234ac9bf341ef",
+    "scope": "LLVM-instrumented original binary-frame parser, persistent reset per input. Assertion oracle models a capacity defect; no memory corruption or execution-control claim.",
+    "engine_version_banner": [
+      "[+] Enabled environment variable AFL_PATH with value <tools>/usr/lib/afl",
+      "[+] Enabled environment variable AFL_NO_UI with value 1",
+      "[+] Enabled environment variable AFL_SKIP_CPUFREQ with value 1"
+    ],
+    "compiler_version": "Ubuntu clang version 17.0.6 (9ubuntu1)",
+    "builds": {
+      "instrumented": "4c92985e9651f16a77bc517bd842b96fa510e9129ca7683916683dbe45da39f9",
+      "instrumented-fixed": "2e1b10c629bd3acbe503fd731a3150dfd2f6321c9b44ba18e37ba5dc10f983ec",
+      "replay": "16c8a4504b707410e77220843bc5ffbd55018bd85665666f5d2bc48aee5c27a7",
+      "replay-fixed": "c9b476a8cd10c7220452124fa6bc54407854e98b53a2400fe5ac7fc5594146e1"
+    },
+    "compile_commands": [
+      [
+        "afl-clang-fast",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "<lab>/fuzz_target.c",
+        "-o",
+        "<build>/instrumented"
+      ],
+      [
+        "afl-clang-fast",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-DFIXED",
+        "<lab>/fuzz_target.c",
+        "-o",
+        "<build>/instrumented-fixed"
+      ]
+    ],
+    "vulnerable": {
+      "budget_seconds": 6,
+      "stats": {
+        "start_time": "1791261848",
+        "last_update": "1791261854",
+        "run_time": "6",
+        "fuzzer_pid": "81",
+        "cycles_done": "7",
+        "cycles_wo_finds": "2",
+        "time_wo_finds": "2",
+        "execs_done": "96590",
+        "execs_per_sec": "16020.90",
+        "execs_ps_last_min": "0.00",
+        "corpus_count": "13",
+        "corpus_favored": "9",
+        "corpus_found": "12",
+        "corpus_imported": "0",
+        "corpus_variable": "1",
+        "max_depth": "5",
+        "cur_item": "3",
+        "pending_favs": "0",
+        "pending_total": "1",
+        "stability": "94.12%",
+        "bitmap_cvg": "48.57%",
+        "saved_crashes": "1",
+        "saved_hangs": "0",
+        "last_find": "1791261852",
+        "last_crash": "1791261851",
+        "last_hang": "0",
+        "execs_since_crash": "50076",
+        "exec_timeout": "100",
+        "slowest_exec_ms": "0",
+        "peak_rss_mb": "0",
+        "cpu_affinity": "-1",
+        "edges_found": "17",
+        "total_edges": "35",
+        "var_byte_count": "1",
+        "havoc_expansion": "4",
+        "auto_dict_entries": "0",
+        "testcache_size": "67",
+        "testcache_count": "13",
+        "testcache_evict": "0",
+        "afl_banner": "<build>/instrumented",
+        "afl_version": "++4.09c",
+        "target_mode": "persistent shmem_testcase deferred",
+        "command_line": "<tools>/usr/bin/afl-fuzz -V 6 -m none -t 100 -i <build>/seeds -o <run>/afl/vulnerable -x <build>/dictionary.txt -- <build>/instrumented"
+      },
+      "stdout_tail": ":-), mode=explore, perf_score=517, weight=11, favorite=1, was_fuzzed=1, exec_us=51, hits=721, map=9, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #2 (13 total, 1 crashes saved, state: started :-), mode=explore, perf_score=172, weight=4, favorite=1, was_fuzzed=1, exec_us=49, hits=11813, map=5, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #3 (13 total, 1 crashes saved, state: started :-), mode=explore, perf_score=345, weight=11, favorite=1, was_fuzzed=1, exec_us=32, hits=4910, map=6, ascii=0, run_time=0:00:00:05)...\n[*] Entering queue cycle 8.\n[*] Fuzzing test case #8 (13 total, 1 crashes saved, state: started :-), mode=explore, perf_score=172, weight=17, favorite=1, was_fuzzed=1, exec_us=50, hits=84, map=8, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #11 (13 total, 1 crashes saved, state: started :-), mode=explore, perf_score=517, weight=11, favorite=1, was_fuzzed=1, exec_us=51, hits=749, map=9, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #11 (13 total, 1 crashes saved, state: started :-), mode=explore, perf_score=517, weight=11, favorite=1, was_fuzzed=1, exec_us=51, hits=829, map=9, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #3 (13 total, 1 crashes saved, state: started :-), mode=explore, perf_score=345, weight=11, favorite=1, was_fuzzed=1, exec_us=32, hits=5195, map=6, ascii=0, run_time=0:00:00:05)...\n\n\n+++ Testing aborted programmatically +++\n[!] Time limit was reached\n[*] Statistics: 12 new corpus items found, 48.57% coverage achieved, 1 crashes saved, 0 timeouts saved, total runtime 0 days, 0 hrs, 0 min, 6 sec\n[+] We're done here. Have a nice day!\n\n",
+      "stderr_tail": ""
+    },
+    "fixed": {
+      "budget_seconds": 6,
+      "stats": {
+        "start_time": "1791261854",
+        "last_update": "1791261860",
+        "run_time": "6",
+        "fuzzer_pid": "183",
+        "cycles_done": "5",
+        "cycles_wo_finds": "0",
+        "time_wo_finds": "4",
+        "execs_done": "78382",
+        "execs_per_sec": "13050.62",
+        "execs_ps_last_min": "0.00",
+        "corpus_count": "10",
+        "corpus_favored": "9",
+        "corpus_found": "9",
+        "corpus_imported": "0",
+        "corpus_variable": "1",
+        "max_depth": "4",
+        "cur_item": "9",
+        "pending_favs": "0",
+        "pending_total": "0",
+        "stability": "94.44%",
+        "bitmap_cvg": "51.43%",
+        "saved_crashes": "0",
+        "saved_hangs": "0",
+        "last_find": "1791261859",
+        "last_crash": "0",
+        "last_hang": "0",
+        "execs_since_crash": "78382",
+        "exec_timeout": "100",
+        "slowest_exec_ms": "0",
+        "peak_rss_mb": "0",
+        "cpu_affinity": "-1",
+        "edges_found": "18",
+        "total_edges": "35",
+        "var_byte_count": "1",
+        "havoc_expansion": "3",
+        "auto_dict_entries": "0",
+        "testcache_size": "52",
+        "testcache_count": "10",
+        "testcache_evict": "0",
+        "afl_banner": "<build>/instrumented-fixed",
+        "afl_version": "++4.09c",
+        "target_mode": "persistent shmem_testcase deferred",
+        "command_line": "<tools>/usr/bin/afl-fuzz -V 6 -m none -t 100 -i <build>/seeds -o <run>/afl/fixed -x <build>/dictionary.txt -- <build>/instrumented-fixed"
+      },
+      "stdout_tail": "g test case #8 (9 total, 0 crashes saved, state: started :-), mode=explore, perf_score=1380, weight=23, favorite=1, was_fuzzed=1, exec_us=32, hits=197, map=6, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #9 (10 total, 0 crashes saved, state: started :-), mode=explore, perf_score=0, weight=0, favorite=1, was_fuzzed=0, exec_us=113, hits=1, map=9, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #6 (10 total, 0 crashes saved, state: started :-), mode=explore, perf_score=114, weight=9, favorite=1, was_fuzzed=1, exec_us=46, hits=56, map=8, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #0 (10 total, 0 crashes saved, state: started :-), mode=explore, perf_score=400, weight=1, favorite=0, was_fuzzed=1, exec_us=89, hits=0, map=8, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #4 (10 total, 0 crashes saved, state: started :-), mode=explore, perf_score=114, weight=2, favorite=1, was_fuzzed=1, exec_us=51, hits=34110, map=5, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #8 (10 total, 0 crashes saved, state: started :-), mode=explore, perf_score=172, weight=7, favorite=1, was_fuzzed=1, exec_us=32, hits=208, map=6, ascii=0, run_time=0:00:00:05)...\n[*] Fuzzing test case #9 (10 total, 0 crashes saved, state: started :-), mode=explore, perf_score=4121, weight=6, favorite=1, was_fuzzed=1, exec_us=113, hits=4, map=9, ascii=0, run_time=0:00:00:05)...\n\n\n+++ Testing aborted programmatically +++\n[!] Time limit was reached\n[*] Statistics: 9 new corpus items found, 51.43% coverage achieved, 0 crashes saved, 0 timeouts saved, total runtime 0 days, 0 hrs, 0 min, 6 sec\n[+] We're done here. Have a nice day!\n\n",
+      "stderr_tail": ""
+    },
+    "feedback": {
+      "seed_bitmap_locations": 6,
+      "discovered_queue_bitmap_locations": 16,
+      "minimized_corpus_bitmap_locations": 16,
+      "queue_cases": 13,
+      "minimized_corpus_cases": 8,
+      "afl_cmin_stdout_tail": "afl/vulnerable/default/queue'.\n    Processing file 1/13\n    Processing file 2/13\n    Processing file 3/13\n    Processing file 4/13\n    Processing file 5/13\n    Processing file 6/13\n    Processing file 7/13\n    Processing file 8/13\n    Processing file 9/13\n    Processing file 10/13\n    Processing file 11/13\n    Processing file 12/13\n    Processing file 13/13\n\n    Processing tuple 1/16 with count 1...\n    Processing tuple 2/16 with count 1...\n    Processing tuple 3/16 with count 1...\n    Processing tuple 4/16 with count 1...\n    Processing tuple 5/16 with count 1...\n    Processing tuple 6/16 with count 1...\n    Processing tuple 7/16 with count 1...\n    Processing tuple 8/16 with count 2...\n    Processing tuple 9/16 with count 4...\n    Processing tuple 10/16 with count 5...\n    Processing tuple 11/16 with count 6...\n    Processing tuple 12/16 with count 6...\n    Processing tuple 13/16 with count 8...\n    Processing tuple 14/16 with count 12...\n    Processing tuple 15/16 with count 13...\n    Processing tuple 16/16 with count 13...\n\n[+] Found 16 unique tuples across 13 files.\n[+] Narrowed down to 8 files, saved in '<run>/afl/corpus'.\n",
+      "measurement": "Union of AFL bitmap locations on the same FIXED instrumented build; locations are not source lines, unique paths or all program edges."
+    },
+    "finding": {
+      "original_bytes": 13,
+      "afl_tmin_bytes": 13,
+      "minimized_bytes": 13,
+      "minimized_hex": "42494e09303030303030303030",
+      "original_sha256": "81683ef96665673c1e5a69fd6ba520dc4ccf78ca2439a882f694b9552ee44210",
+      "minimized_sha256": "19e6e5de2b69a340c0db1814546b970284db84eb480d0c1c8cd61957290bdd3d",
+      "reducer": "AFL tmin followed by exact-frame length/body reduction with the same-assertion oracle; first failing valid length 9.",
+      "same_assertion_fresh_replays": 3,
+      "signal": "SIGABRT",
+      "patch_exit": 10,
+      "boundary_exit": 0,
+      "malformed_exit": 10
+    },
+    "stability_limit": "Reported stability below 100% requires further harness/runtime diagnosis. Measured map union and controlled same-fault replay are retained; no fully stable feedback or comprehensive coverage claim.",
+    "limits": "Stochastic finite campaign; queue/fault counts are run-specific. No full coverage, bug-count, remote reliability, sanitizer finding or binary-only QEMU/FRIDA execution is inferred."
+  },
+  "boofuzz": {
+    "status": "passed",
+    "engine": "boofuzz",
+    "version": "0.4.2",
+    "scope": "Actual ephemeral loopback state graph HELLO -> ARM TEACH -> DATA; response oracle, not a crash/process monitor.",
+    "runs": [
+      {
+        "build": "vulnerable",
+        "case_budget": 24,
+        "actual_callbacks": 24,
+        "responses": {
+          "ACCEPTED": 16,
+          "FAULT:capacity": 8
+        },
+        "callbacks": [
+          {
+            "case_index": 1,
+            "response_hex": ""
+          },
+          {
+            "case_index": 2,
+            "response_hex": ""
+          },
+          {
+            "case_index": 3,
+            "response_hex": ""
+          },
+          {
+            "case_index": 4,
+            "response_hex": ""
+          },
+          {
+            "case_index": 5,
+            "response_hex": ""
+          },
+          {
+            "case_index": 6,
+            "response_hex": ""
+          },
+          {
+            "case_index": 7,
+            "response_hex": ""
+          },
+          {
+            "case_index": 8,
+            "response_hex": ""
+          },
+          {
+            "case_index": 9,
+            "response_hex": ""
+          },
+          {
+            "case_index": 10,
+            "response_hex": ""
+          },
+          {
+            "case_index": 11,
+            "response_hex": ""
+          },
+          {
+            "case_index": 12,
+            "response_hex": ""
+          },
+          {
+            "case_index": 13,
+            "response_hex": ""
+          },
+          {
+            "case_index": 14,
+            "response_hex": ""
+          },
+          {
+            "case_index": 15,
+            "response_hex": ""
+          },
+          {
+            "case_index": 16,
+            "response_hex": ""
+          },
+          {
+            "case_index": 17,
+            "response_hex": ""
+          },
+          {
+            "case_index": 18,
+            "response_hex": ""
+          },
+          {
+            "case_index": 19,
+            "response_hex": ""
+          },
+          {
+            "case_index": 20,
+            "response_hex": ""
+          },
+          {
+            "case_index": 21,
+            "response_hex": ""
+          },
+          {
+            "case_index": 22,
+            "response_hex": ""
+          },
+          {
+            "case_index": 23,
+            "response_hex": ""
+          },
+          {
+            "case_index": 24,
+            "response_hex": ""
+          }
+        ],
+        "data_records": [
+          {
+            "connection": 1,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 0,
+            "frame_hex": "4441544100",
+            "frame_sha256": "781b5d6964b4c215459d27c9d1c80329f217c18b9b3e36ff30287198c09b51bd",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 2,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 1,
+            "frame_hex": "444154410100",
+            "frame_sha256": "76d1eb45fb0a76b49af9fc25e3a2dc563c49e8dbf9c0f03578abfcf41aa0dbc0",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 3,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 1,
+            "frame_hex": "4441544101ff",
+            "frame_sha256": "3426bf399773f9da0d28ce6ad3ab49a39e0b0f73be09851ea18919a05694214a",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 4,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 10,
+            "frame_hex": "444154410a41414141414141414141",
+            "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 5,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 6,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 7,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 8,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 9,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 10,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 2,
+            "frame_hex": "44415441024141",
+            "frame_sha256": "27ba10f0fccac9365faa39f08b45a714bbbd42957d6a5be68ac1612d79c91d24",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 11,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 10,
+            "frame_hex": "444154410a41414141414141414141",
+            "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 12,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "FAULT:capacity"
+          },
+          {
+            "connection": 13,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "444154410400008123",
+            "frame_sha256": "8112b3fe7ddc0ed56a1733690e4838e777a2657cf7dbaccad9ebb3ed347028aa",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 14,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "444154410400facade",
+            "frame_sha256": "8713cdf4f5a10ef36cc312ce764885e8719b3f7532f287fa0ce543041cd76578",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 15,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "44415441041badb002",
+            "frame_sha256": "2456623f0eccfbb9b0224186e7c47390e9906c2d353ffe8cd4a1fb4e90037f1d",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 16,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "44415441048badf00d",
+            "frame_sha256": "6e1a985971204fcb1b9614d55602b4e81e78f4d4896dcd032314903b9423d646",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 17,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104a5a5a5a5",
+            "frame_sha256": "1a9beec4e9f28236f8eefb264e2596fc9a6b2e5b6ba66c608bbf906435d3ccfb",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 18,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 1,
+            "frame_hex": "4441544101a5",
+            "frame_sha256": "81129af0cf1984c54c4f38599dbd50e2650f5079c76c1d8d4f3c65b264a2f513",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 19,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abababab",
+            "frame_sha256": "913c6b6866e1794659b90d1b9d2105f85b7b809b516a3e80695f1f08cea8d543",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 20,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abadbabe",
+            "frame_sha256": "597808ee86d41f861d25ea2f8956d8e92db361dbc3f6a65c7e1b11ce93ae1aa0",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 21,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abbababe",
+            "frame_sha256": "93910e9e69181be52e66c67ae808a1ca96183d3f5016ae9af9fe00dc06594174",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 22,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abadcafe",
+            "frame_sha256": "ac4e662f3f8a05e13cc490a5ef489c2d03e16220aeaf24e639a192cc7a8fa150",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 23,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104b16b00b5",
+            "frame_sha256": "e731939131968be2ec6d5b86a44c228dfbca5fe7074b78c429726a22998ad3a6",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 24,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104baadf00d",
+            "frame_sha256": "001f1e6d1e8cb94a6ba8aa1c3e842272697e1e0d2e1774a26ce5b05ea4770443",
+            "response": "ACCEPTED"
+          }
+        ],
+        "transport_errors": []
+      },
+      {
+        "build": "fixed",
+        "case_budget": 24,
+        "actual_callbacks": 24,
+        "responses": {
+          "ACCEPTED": 16,
+          "REJECT:capacity": 8
+        },
+        "callbacks": [
+          {
+            "case_index": 1,
+            "response_hex": ""
+          },
+          {
+            "case_index": 2,
+            "response_hex": ""
+          },
+          {
+            "case_index": 3,
+            "response_hex": ""
+          },
+          {
+            "case_index": 4,
+            "response_hex": ""
+          },
+          {
+            "case_index": 5,
+            "response_hex": ""
+          },
+          {
+            "case_index": 6,
+            "response_hex": ""
+          },
+          {
+            "case_index": 7,
+            "response_hex": ""
+          },
+          {
+            "case_index": 8,
+            "response_hex": ""
+          },
+          {
+            "case_index": 9,
+            "response_hex": ""
+          },
+          {
+            "case_index": 10,
+            "response_hex": ""
+          },
+          {
+            "case_index": 11,
+            "response_hex": ""
+          },
+          {
+            "case_index": 12,
+            "response_hex": ""
+          },
+          {
+            "case_index": 13,
+            "response_hex": ""
+          },
+          {
+            "case_index": 14,
+            "response_hex": ""
+          },
+          {
+            "case_index": 15,
+            "response_hex": ""
+          },
+          {
+            "case_index": 16,
+            "response_hex": ""
+          },
+          {
+            "case_index": 17,
+            "response_hex": ""
+          },
+          {
+            "case_index": 18,
+            "response_hex": ""
+          },
+          {
+            "case_index": 19,
+            "response_hex": ""
+          },
+          {
+            "case_index": 20,
+            "response_hex": ""
+          },
+          {
+            "case_index": 21,
+            "response_hex": ""
+          },
+          {
+            "case_index": 22,
+            "response_hex": ""
+          },
+          {
+            "case_index": 23,
+            "response_hex": ""
+          },
+          {
+            "case_index": 24,
+            "response_hex": ""
+          }
+        ],
+        "data_records": [
+          {
+            "connection": 1,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 0,
+            "frame_hex": "4441544100",
+            "frame_sha256": "781b5d6964b4c215459d27c9d1c80329f217c18b9b3e36ff30287198c09b51bd",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 2,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 1,
+            "frame_hex": "444154410100",
+            "frame_sha256": "76d1eb45fb0a76b49af9fc25e3a2dc563c49e8dbf9c0f03578abfcf41aa0dbc0",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 3,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 1,
+            "frame_hex": "4441544101ff",
+            "frame_sha256": "3426bf399773f9da0d28ce6ad3ab49a39e0b0f73be09851ea18919a05694214a",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 4,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 10,
+            "frame_hex": "444154410a41414141414141414141",
+            "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 5,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 6,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 7,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 8,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 9,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 10,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 2,
+            "frame_hex": "44415441024141",
+            "frame_sha256": "27ba10f0fccac9365faa39f08b45a714bbbd42957d6a5be68ac1612d79c91d24",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 11,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 10,
+            "frame_hex": "444154410a41414141414141414141",
+            "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 12,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 16,
+            "frame_hex": "444154411041414141414141414141414141414141",
+            "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+            "response": "REJECT:capacity"
+          },
+          {
+            "connection": 13,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "444154410400008123",
+            "frame_sha256": "8112b3fe7ddc0ed56a1733690e4838e777a2657cf7dbaccad9ebb3ed347028aa",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 14,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "444154410400facade",
+            "frame_sha256": "8713cdf4f5a10ef36cc312ce764885e8719b3f7532f287fa0ce543041cd76578",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 15,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "44415441041badb002",
+            "frame_sha256": "2456623f0eccfbb9b0224186e7c47390e9906c2d353ffe8cd4a1fb4e90037f1d",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 16,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "44415441048badf00d",
+            "frame_sha256": "6e1a985971204fcb1b9614d55602b4e81e78f4d4896dcd032314903b9423d646",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 17,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104a5a5a5a5",
+            "frame_sha256": "1a9beec4e9f28236f8eefb264e2596fc9a6b2e5b6ba66c608bbf906435d3ccfb",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 18,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 1,
+            "frame_hex": "4441544101a5",
+            "frame_sha256": "81129af0cf1984c54c4f38599dbd50e2650f5079c76c1d8d4f3c65b264a2f513",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 19,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abababab",
+            "frame_sha256": "913c6b6866e1794659b90d1b9d2105f85b7b809b516a3e80695f1f08cea8d543",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 20,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abadbabe",
+            "frame_sha256": "597808ee86d41f861d25ea2f8956d8e92db361dbc3f6a65c7e1b11ce93ae1aa0",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 21,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abbababe",
+            "frame_sha256": "93910e9e69181be52e66c67ae808a1ca96183d3f5016ae9af9fe00dc06594174",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 22,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104abadcafe",
+            "frame_sha256": "ac4e662f3f8a05e13cc490a5ef489c2d03e16220aeaf24e639a192cc7a8fa150",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 23,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104b16b00b5",
+            "frame_sha256": "e731939131968be2ec6d5b86a44c228dfbca5fe7074b78c429726a22998ad3a6",
+            "response": "ACCEPTED"
+          },
+          {
+            "connection": 24,
+            "state_prefix": [
+              "HELLO",
+              "ARM TEACH"
+            ],
+            "declared_length": 4,
+            "frame_hex": "4441544104baadf00d",
+            "frame_sha256": "001f1e6d1e8cb94a6ba8aa1c3e842272697e1e0d2e1774a26ce5b05ea4770443",
+            "response": "ACCEPTED"
+          }
+        ],
+        "transport_errors": []
+      }
+    ],
+    "same_fault_fresh_connections": 3,
+    "patch_retest": {
+      "states": [
+        "READY",
+        "ARMED",
+        "REJECT:capacity"
+      ],
+      "frame_hex": "444154410a41414141414141414141",
+      "body_bytes": 10
+    },
+    "finding_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+    "listeners_closed": true,
+    "limit": "Framework uses a stateful graph and typed length field; no feedback-guided network coverage, service crash or arbitrary remote protocol coverage is established."
+  },
+  "unexecuted": {
+    "raw_packet_capture": {
+      "status": "blocked",
+      "live_capture_executed": false,
+      "errno": 1,
+      "reason": "Operation not permitted"
+    },
+    "windows_live": {
+      "status": "blocked",
+      "reason": "No Windows kernel/PowerShell host. Supplied collector is unexecuted; XML/SDDL models stay distinct."
+    },
+    "elasticsearch": {
+      "status": "blocked",
+      "reason": "No local cluster. Current one-ID namespace maps only UID 0; an ordinary-user Elasticsearch service cannot be started here. Query model is not engine execution."
+    },
+    "binary_only_instrumentation": {
+      "status": "unexecuted",
+      "reason": "No AFL QEMU/FRIDA runtime supplied. Source instrumentation is not binary-only execution."
+    },
+    "learner_transfer": {
+      "status": "pending",
+      "reason": "No independent immediate/delayed learner trial conducted."
+    }
+  },
+  "pass_scope": "Core local controls and all explicitly requested engines passed. Unexecuted capabilities remain blocked/pending and are not included in this pass.",
+  "recorded_text_normalization": "Local paths and ANSI terminal styling normalized in text only; original private run retained. Source, binary and input hashes unchanged. Corpus filenames made portable with an original-name/hash manifest."
+}

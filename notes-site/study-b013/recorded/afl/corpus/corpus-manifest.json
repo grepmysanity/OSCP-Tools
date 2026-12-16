@@ -1,0 +1,50 @@
+[
+  {
+    "original_filename": "id:000001,src:000000,time:2,execs:14,op:havoc,rep:2,+cov",
+    "portable_filename": "case-000.bin",
+    "bytes": 4,
+    "sha256": "3a02ad4afc228ea14b70ea2be585f55692761a45f9e958dad64d7571cc9692af"
+  },
+  {
+    "original_filename": "id:000002,src:000000,time:3,execs:24,op:havoc,rep:1,+cov",
+    "portable_filename": "case-001.bin",
+    "bytes": 4,
+    "sha256": "b971cfdc0ddf398119059466ce5ec6ef6bad1934dcdfdd3f444c0829c13a1ee7"
+  },
+  {
+    "original_filename": "id:000004,src:000000,time:4,execs:41,op:havoc,rep:1,+cov",
+    "portable_filename": "case-002.bin",
+    "bytes": 2,
+    "sha256": "296d71a7f66e75b751c597094536329dcf2cf484f83e475d91f7aea1ff4c9738"
+  },
+  {
+    "original_filename": "id:000005,src:000000,time:4,execs:50,op:havoc,rep:2,+cov",
+    "portable_filename": "case-003.bin",
+    "bytes": 4,
+    "sha256": "7babd4248fdccf6e81f0031339c796fd1f013f274f8499d983327f4477d3e486"
+  },
+  {
+    "original_filename": "id:000006,src:000000,time:13,execs:77,op:havoc,rep:1,+cov",
+    "portable_filename": "case-004.bin",
+    "bytes": 4,
+    "sha256": "c882f7030e8f8e9f2e991f4523c50d88f58a117abbdfd66b5c9e0f03cb0cac6a"
+  },
+  {
+    "original_filename": "id:000007,src:000000+000005,time:264,execs:4518,op:splice,rep:7,+cov",
+    "portable_filename": "case-005.bin",
+    "bytes": 4,
+    "sha256": "a0bd54c1f1fb2efbe7cd5bb2a4f7746bdaad6d90f3b38f82ebb4b83ed4bd117d"
+  },
+  {
+    "original_filename": "id:000008,src:000000,time:825,execs:12372,op:havoc,rep:1,+cov",
+    "portable_filename": "case-006.bin",
+    "bytes": 5,
+    "sha256": "c9c72c43d813f2ad8c15b87dccb6f11434563b926fb15432aba38a2a49a4d4a3"
+  },
+  {
+    "original_filename": "id:000009,src:000008,time:1565,execs:23081,op:havoc,rep:2,+cov",
+    "portable_filename": "case-007.bin",
+    "bytes": 6,
+    "sha256": "99cb200cec220201bcbc21be3c5869655f91393150369210b973412a25506f0e"
+  }
+]

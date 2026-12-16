@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checked_at": "2026-10-06T10:22:50+00:00",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "cryptography": "46.0.0",
+    "crypto_backend": "OpenSSL 3.5.3 16 Sep 2025",
+    "effective_uid": 0
+  },
+  "source_files": {
+    "crypto_lab.py": "b1d2dd4ee9cd81b90602d9e53abfb7824a67a3346ee445ec80cf01486fd12683"
+  },
+  "fixture_only": "All keys, nonces, messages and tokens are public deterministic teaching material. Never use this key/nonce policy for deployment.",
+  "construction": {
+    "original_plaintext": "role=user;quota=0100",
+    "intended_changed_plaintext": "role=user;quota=0900",
+    "ctr_ciphertext_hex": "75918311dca0700be2359f64e1e0f3aea2f3f534",
+    "ctr_forged_ciphertext_hex": "75918311dca0700be2359f64e1e0f3aea2fbf534",
+    "ctr_changed_plaintext": "role=user;quota=0900",
+    "ctr_reused_iv_known_plaintext_recovery": "role=user;quota=0900",
+    "aead_cases": {
+      "unchanged": {
+        "status": "accepted",
+        "consumer_calls": 1,
+        "plaintext_hex": "726f6c653d757365723b71756f74613d30313030",
+        "plaintext_text": "role=user;quota=0100"
+      },
+      "ciphertext-byte": {
+        "status": "integrity-rejected",
+        "consumer_calls": 0,
+        "exception": "InvalidTag"
+      },
+      "tag-byte": {
+        "status": "integrity-rejected",
+        "consumer_calls": 0,
+        "exception": "InvalidTag"
+      },
+      "wrong-context": {
+        "status": "integrity-rejected",
+        "consumer_calls": 0,
+        "exception": "InvalidTag"
+      },
+      "wrong-key": {
+        "status": "integrity-rejected",
+        "consumer_calls": 0,
+        "exception": "InvalidTag"
+      },
+      "wrong-nonce": {
+        "status": "integrity-rejected",
+        "consumer_calls": 0,
+        "exception": "InvalidTag"
+      },
+      "truncated": {
+        "status": "integrity-rejected",
+        "consumer_calls": 0,
+        "exception": "InvalidTag"
+      }
+    },
+    "api_misuse": {
+      "status": "inconclusive-api-input",
+      "exception": "ValueError"
+    },
+    "gcm_repeated_nonce_was_accepted_by_encrypt": true,
+    "gcm_repeated_nonce_known_plaintext_recovery": "role=user;quota=0900",
+    "fresh_nonce_same_xor_recovery_matches": false,
+    "limit": "Actual confidentiality/integrity consequences on public teaching constructions; no key recovery, GCM tag forgery, target-app permission or universal mode inference."
+  },
+  "padding_oracles": [
+    {
+      "plaintext_hex": "6163636f756e743d64656d6f",
+      "iv_hex": "101112131415161718191a1b1c1d1e1f",
+      "ciphertext_hex": "068819d7e8b29bdc3e9acd1c3be4db42",
+      "valid_padding_control": true,
+      "invalid_padding_control": false,
+      "recovered_padded_block_hex": "6163636f756e743d64656d6f04040404",
+      "recovered_plaintext_hex": "6163636f756e743d64656d6f",
+      "recovered_plaintext_text": "account=demo",
+      "oracle_queries": 1408,
+      "query_budget": 5000,
+      "recovery_steps": [
+        {
+          "position": 15,
+          "padding_value": 1,
+          "chosen_probe_byte": 26
+        },
+        {
+          "position": 14,
+          "padding_value": 2,
+          "chosen_probe_byte": 24
+        },
+        {
+          "position": 13,
+          "padding_value": 3,
+          "chosen_probe_byte": 26
+        },
+        {
+          "position": 12,
+          "padding_value": 4,
+          "chosen_probe_byte": 28
+        },
+        {
+          "position": 11,
+          "padding_value": 5,
+          "chosen_probe_byte": 113
+        },
+        {
+          "position": 10,
+          "padding_value": 6,
+          "chosen_probe_byte": 113
+        },
+        {
+          "position": 9,
+          "padding_value": 7,
+          "chosen_probe_byte": 123
+        },
+        {
+          "position": 8,
+          "padding_value": 8,
+          "chosen_probe_byte": 116
+        },
+        {
+          "position": 7,
+          "padding_value": 9,
+          "chosen_probe_byte": 35
+        },
+        {
+          "position": 6,
+          "padding_value": 10,
+          "chosen_probe_byte": 104
+        },
+        {
+          "position": 5,
+          "padding_value": 11,
+          "chosen_probe_byte": 112
+        },
+        {
+          "position": 4,
+          "padding_value": 12,
+          "chosen_probe_byte": 109
+        },
+        {
+          "position": 3,
+          "padding_value": 13,
+          "chosen_probe_byte": 113
+        },
+        {
+          "position": 2,
+          "padding_value": 14,
+          "chosen_probe_byte": 127
+        },
+        {
+          "position": 1,
+          "padding_value": 15,
+          "chosen_probe_byte": 125
+        },
+        {
+          "position": 0,
+          "padding_value": 16,
+          "chosen_probe_byte": 97
+        }
+      ],
+      "authentic_etm_control": {
+        "status": "accepted",
+        "consumer_calls": 1,
+        "plaintext_hex": "6163636f756e743d64656d6f"
+      },
+      "fixed_mutations": {
+        "modified-iv": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "modified-ciphertext": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "modified-tag": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "changed-context": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "missing-tag": {
+          "status": "rejected",
+          "consumer_calls": 0
+        }
+      },
+      "modified_records_decrypted_before_rejection": 0,
+      "authenticated_oracle_attempt": {
+        "status": "no-recovery",
+        "reason": "No usable padding distinction at position 15",
+        "queries": 256,
+        "decrypt_calls_during_attack": 0
+      },
+      "limit": "One mutable IV/one CBC block, PKCS7, reliable boolean oracle. No network, TLS/general-product exploit, timing-channel measurement or complete protocol assurance."
+    },
+    {
+      "plaintext_hex": "71756f74613d30323030",
+      "iv_hex": "101112131415161718191a1b1c1d1e1f",
+      "ciphertext_hex": "e7df4fb03a091905c36007943775b3d9",
+      "valid_padding_control": true,
+      "invalid_padding_control": false,
+      "recovered_padded_block_hex": "71756f74613d30323030060606060606",
+      "recovered_plaintext_hex": "71756f74613d30323030",
+      "recovered_plaintext_text": "quota=0200",
+      "oracle_queries": 934,
+      "query_budget": 5000,
+      "recovery_steps": [
+        {
+          "position": 15,
+          "padding_value": 1,
+          "chosen_probe_byte": 24
+        },
+        {
+          "position": 14,
+          "padding_value": 2,
+          "chosen_probe_byte": 26
+        },
+        {
+          "position": 13,
+          "padding_value": 3,
+          "chosen_probe_byte": 24
+        },
+        {
+          "position": 12,
+          "padding_value": 4,
+          "chosen_probe_byte": 30
+        },
+        {
+          "position": 11,
+          "padding_value": 5,
+          "chosen_probe_byte": 24
+        },
+        {
+          "position": 10,
+          "padding_value": 6,
+          "chosen_probe_byte": 26
+        },
+        {
+          "position": 9,
+          "padding_value": 7,
+          "chosen_probe_byte": 46
+        },
+        {
+          "position": 8,
+          "padding_value": 8,
+          "chosen_probe_byte": 32
+        },
+        {
+          "position": 7,
+          "padding_value": 9,
+          "chosen_probe_byte": 44
+        },
+        {
+          "position": 6,
+          "padding_value": 10,
+          "chosen_probe_byte": 44
+        },
+        {
+          "position": 5,
+          "padding_value": 11,
+          "chosen_probe_byte": 35
+        },
+        {
+          "position": 4,
+          "padding_value": 12,
+          "chosen_probe_byte": 121
+        },
+        {
+          "position": 3,
+          "padding_value": 13,
+          "chosen_probe_byte": 106
+        },
+        {
+          "position": 2,
+          "padding_value": 14,
+          "chosen_probe_byte": 115
+        },
+        {
+          "position": 1,
+          "padding_value": 15,
+          "chosen_probe_byte": 107
+        },
+        {
+          "position": 0,
+          "padding_value": 16,
+          "chosen_probe_byte": 113
+        }
+      ],
+      "authentic_etm_control": {
+        "status": "accepted",
+        "consumer_calls": 1,
+        "plaintext_hex": "71756f74613d30323030"
+      },
+      "fixed_mutations": {
+        "modified-iv": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "modified-ciphertext": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "modified-tag": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "changed-context": {
+          "status": "rejected",
+          "consumer_calls": 0
+        },
+        "missing-tag": {
+          "status": "rejected",
+          "consumer_calls": 0
+        }
+      },
+      "modified_records_decrypted_before_rejection": 0,
+      "authenticated_oracle_attempt": {
+        "status": "no-recovery",
+        "reason": "No usable padding distinction at position 15",
+        "queries": 256,
+        "decrypt_calls_during_attack": 0
+      },
+      "limit": "One mutable IV/one CBC block, PKCS7, reliable boolean oracle. No network, TLS/general-product exploit, timing-channel measurement or complete protocol assurance."
+    }
+  ],
+  "cleanup": "No network/process/service/system changes; only this new output folder is written."
+}

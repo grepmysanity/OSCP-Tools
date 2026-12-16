@@ -1,0 +1,63 @@
+# Configure regular AutoRecon options at the top of this file.
+
+# Output layout (2026-12-10): results land in the directory you run from, in one folder.
+#   autorecon 10.10.10.5   ->   ./Scan_Results/
+# output .............. write into the current directory instead of ./results
+# single-target ....... no per-target subdirectory; the run owns the directory you are in,
+#                       so work one box per directory. For a multi-host run in one go, pass
+#                       --no-single-target (stock AutoRecon has no --no- form for its booleans,
+#                       so a config.toml true could not otherwise be cleared; local change).
+# only-scans-dir ...... no exploit/ loot/ report/ folders. notes.txt, the local.txt / proof.txt
+#                       placeholders and any report.md land in the results folder instead
+#                       (stock AutoRecon skips those three entirely under this flag; local change).
+# results-dir-name .... what that folder is called. Local addition; stock AutoRecon hardcodes 'scans'.
+# Port subdirectories (tcp8000/ ...) stay on; add  no-port-dirs = true  to flatten those too.
+output = '.'
+single-target = true
+only-scans-dir = true
+results-dir-name = 'Scan_Results'
+
+# nmap-append = '-T3'
+# Exam safety (2026-11-05): never run plugins that execute commands or exploit/unsafe probes,
+# however AutoRecon is started (sudo autorecon does not go through autorecon-exam).
+# smbmap (-x ipconfig), nmap-distccd (CVE-2004-2687 cmd=id), nmap-irc (backdoor check),
+# nmap-vnc / smb-vulnerabilities (unsafe=1), nmap-rmi (vuln probe). A --exclude-tags on the
+# command line replaces this list, so repeat these if you pass your own.
+# nmap-oracle added 2026-12-10: it runs oracle-sid-brute, which nmap's own script file declares as
+# categories = {"intrusive", "brute"}, while the plugin calls itself 'safe'. Nothing else in the
+# default set is in nmap's brute category. Enumerate an Oracle TNS listener by hand instead.
+# oracle-scanner added 2026-12-10: it runs oscanner, which loads a SID wordlist and then attempts
+# GetAccountHashes / GetPrivilegesForAccounts / GetPasswordPolicyForAccounts -- credential and
+# privilege retrieval, not enumeration. Same family as oracle-sid-brute above. oracle-odat and
+# oracle-patator only add manual command suggestions (no run method), so they stay.
+exclude-tags = 'smbmap,nmap-distccd,nmap-irc,nmap-vnc,nmap-rmi,smb-vulnerabilities,nmap-oracle,oracle-scanner'
+# nmap stays at AutoRecon's stock timing (-T4, no --min-rate) for accuracy (2026-11-05).
+# verbose = 1
+# max-scans = 30
+
+# Configure global options here.
+# [global]
+# username-wordlist = '/usr/share/seclists/Usernames/cirt-default-usernames.txt'
+
+# Configure plugin options here.
+[subdomain-enum]
+wordlist = ['/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt']
+threads = 25   # first-pass DNS list; expand only for a justified domain lead
+
+[vhost-enum]
+wordlist = ['/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt']
+threads = 30   # first-pass vhosts; review wildcard response before a larger list
+
+[kerberos-user-enumeration]
+threads = 25   # AS-REQ username checks; explicit --kerberos-user-enumeration.formats is a later pass
+
+[dirbuster]
+wordlist = ['/usr/share/seclists/Discovery/Web-Content/common.txt', '/usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt']
+threads = 40   # smaller first-pass list; increase only after baseline and response check
+# Extensions are fuzzed on common.txt only, the 30k list runs plain (local dirbuster.py change);
+# --dirbuster.ext-max-words 0 restores extensions on every list.
+# wordlist = [
+# 	'/usr/share/seclists/Discovery/Web-Content/common.txt',
+# 	'/usr/share/seclists/Discovery/Web-Content/big.txt',
+# 	'/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt'
+# ]

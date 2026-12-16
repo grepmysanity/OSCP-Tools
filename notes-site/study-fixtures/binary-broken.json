@@ -1,0 +1,11 @@
+{
+  "format": "PE",
+  "sections": [
+    {
+      "name": ".text",
+      "size": 10,
+      "sample_b64": "not valid base64!!"
+    }
+  ],
+  "imports": []
+}

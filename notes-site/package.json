@@ -1,0 +1,8 @@
+{
+  "name": "oscp-reference-validation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local browser regressions for the static reference; no production dependencies",
+  "scripts": {"test": "node browser-tests.mjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

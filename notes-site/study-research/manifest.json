@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0 for original lab",
+  "files": {
+    "README.md": {
+      "bytes": 2909,
+      "sha256": "07ba8479085c9fa7b2f6833d02c8335e9fed3ff497f19e43c5d27517428706a7"
+    },
+    "bounded_io.py": {
+      "bytes": 5410,
+      "sha256": "a8468fed86b08c47844ada9005b2d3895f06716d271ffb00c71e067d6b59d6a1"
+    },
+    "campaign.py": {
+      "bytes": 4418,
+      "sha256": "7ea468e83fc7daa169c0ad180230767b42ba8009d52c3fb2b5ef7f179186e179"
+    },
+    "inputs/benign.bin": {
+      "bytes": 23,
+      "sha256": "cdd8a344ac8ed979be6413c02cf3f60d91331dd18cb57e57e95d31c478a65e6e"
+    },
+    "inputs/boundary.bin": {
+      "bytes": 27,
+      "sha256": "156e226cd73b9ccf455b0c4b7aa56fd594b34e7af3295d56437c8159fe867cf2"
+    },
+    "inputs/broken-framing.bin": {
+      "bytes": 27,
+      "sha256": "28c6e578e728adb0d7434b25661ab14d85859d96838f6047794a8bd2c57b1550"
+    },
+    "inputs/changed-bytes.bin": {
+      "bytes": 23,
+      "sha256": "7ee342eb29f8e612712600499daa939e8d8fa3e7eaaafc50c42a4d713a91f823"
+    },
+    "inputs/long.bin": {
+      "bytes": 52,
+      "sha256": "a19b7023a72481894a66f293c32f57c4cbce75e76cb1101be4eb994f830b6fc9"
+    },
+    "inputs/minimized.bin": {
+      "bytes": 28,
+      "sha256": "b62df1194859f424356f3255d749a948cfdf2f71498a98996cefa988d91fcf1c"
+    },
+    "protocol.c": {
+      "bytes": 2450,
+      "sha256": "fa0f85d19cd5eeb35e1b05444dcfe68845adca9e95b53e9b57cfdcd5706b20a6"
+    },
+    "recorded/input-manifest.json": {
+      "bytes": 747,
+      "sha256": "7dc220bc18ebebedc4ea82feb9c906a1988009538b33dafd8d0bfa7aa7e6e87e"
+    },
+    "recorded/research-run.json": {
+      "bytes": 225457,
+      "sha256": "64ecbc493c380da235d02f2bfd9824cba1b993620aef8037fab83d472cee01a3"
+    },
+    "run_lab.py": {
+      "bytes": 11986,
+      "sha256": "3aa911241ce6322996849acb29b67deae8cc8f591cb3b265954206ceced4537c"
+    },
+    "tool-records.json": {
+      "bytes": 17632,
+      "sha256": "5ef4b906ea80cbb48668ad77a90316930e8883144fa41a16f58019072a47435b"
+    }
+  }
+}

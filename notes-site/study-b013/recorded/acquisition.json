@@ -1,0 +1,74 @@
+{
+  "checked_date": "2026-10-06",
+  "platform": "Ubuntu 24.04.3 amd64, glibc 2.39; effective UID 0, all recorded capability masks zero.",
+  "method": "Private local package extraction and isolated boofuzz virtual environment. No global installation or package scripts. Executables are excluded from deliveries.",
+  "ubuntu": {
+    "metadata_source": "Ubuntu snapshot 20260828T000000Z; APT update signature checked using preinstalled Ubuntu archive keyring",
+    "packages": [
+      {
+        "file": "acl_2.3.2-1build1.1_amd64.deb",
+        "package": "acl",
+        "version": "2.3.2-1build1.1",
+        "status": "hash-and-size-match",
+        "sha256": "0beec20d005bb4b3138ac9c99ab7c10a06acaf1ea1ad4e10ad760e56561edd58"
+      },
+      {
+        "file": "afl++_4.09c-1ubuntu3_amd64.deb",
+        "package": "afl++",
+        "version": "4.09c-1ubuntu3",
+        "status": "hash-and-size-match",
+        "sha256": "fa87c54ff0f2fc3b9ed1417df6d104fb50365a8a26deb33b9715f1c9d8067896"
+      },
+      {
+        "file": "clang-17_1%3a17.0.6-9ubuntu1_amd64.deb",
+        "package": "clang-17",
+        "version": "1:17.0.6-9ubuntu1",
+        "status": "hash-and-size-match",
+        "sha256": "ac1ec77a1ed5afe6d9636e488884ccf70dcb9f0aadcbf3e81c6b95c1e6dfd677"
+      },
+      {
+        "file": "libdaq2t64_2.0.7-5.1build3_amd64.deb",
+        "package": "libdaq2t64",
+        "version": "2.0.7-5.1build3",
+        "status": "hash-and-size-match",
+        "sha256": "beb492acf56194474573c0200c7aa7f791c4b40f8f84b4cf916ac0ab67d35a01"
+      },
+      {
+        "file": "snort_2.9.20-0+deb11u1ubuntu1_amd64.deb",
+        "package": "snort",
+        "version": "2.9.20-0+deb11u1ubuntu1",
+        "status": "hash-and-size-match",
+        "sha256": "b358293039f31700f60ee96cde1b4e72c1b26ec52b20d5b54636643a2d74706f"
+      }
+    ]
+  },
+  "zeek": {
+    "package": {
+      "Package": "zeek-8.0-core",
+      "Source": "zeek-8.0",
+      "Version": "1:8.0.10-0",
+      "Architecture": "amd64",
+      "Maintainer": "Johanna Amann <johanna@icir.org>",
+      "Installed-Size": "40513",
+      "Depends": "libpcap0.8, libmaxminddb0 (>= 1.0.2), libzmq5 (>= 4.0.1+dfsg), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libkrb5-3 (>= 1.6.dfsg.2), libpcap0.8t64 (>= 1.7.3), libssl3t64 (>= 3.0.0), libstdc++6 (>= 13.1), zlib1g (>= 1:1.1.4)",
+      "Filename": "amd64/zeek-8.0-core_8.0.10-0_amd64.deb",
+      "Size": "10831174",
+      "MD5sum": "c7d758bb3f94fbbe259eb977e04a66b3",
+      "SHA1": "22c39e5d6f4bffde87c526a44854a67a45dfd524",
+      "SHA256": "dec8c37719de55fa1f4ba3e01cf2adf4bd85b728aae79c2c62e5d98da1c771a9",
+      "Section": "Network",
+      "Priority": "optional",
+      "Description": "Zeek is a powerful framework for network analysis and security monitoring."
+    },
+    "url": "https://download.opensuse.org/repositories/security:/zeek/xUbuntu_24.04/amd64/zeek-8.0-core_8.0.10-0_amd64.deb",
+    "sha256_matches_repository_metadata": true,
+    "signature_verified": false,
+    "note": "HTTPS package and metadata hashes checked; repository signature was not independently verified. No system installation."
+  },
+  "boofuzz": {
+    "version": "0.4.2",
+    "source": "https://pypi.org/project/boofuzz/0.4.2/",
+    "method": "pip in a new private virtual environment; dependencies installed there, runtime version and actual graph execution checked. No independent package signature verification."
+  },
+  "reproduction": "Use your supported project/package installation; source pack does not automatically acquire tools. Current maintainer instructions and features must be checked for a different installed release."
+}

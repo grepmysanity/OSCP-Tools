@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>AutoRecon plugins and optional features</title>
+<meta content="What each installed AutoRecon plugin runs, exam-time gaps, the extended SNMP walk, optional features and fallbacks." name="description"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="layout.css" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%23121318%27/%3E%3Cpath%20d=%27M15%2020l14%2012-14%2012M34%2045h15%27%20fill=%27none%27%20stroke=%27%23a49ab8%27%20stroke-width=%276%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E" rel="icon"/>
+<link href="study.css" rel="stylesheet"/>
+<link href="task-workflows.css" rel="stylesheet"/>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="masthead"><a class="brand" href="index.html"><b>offsec</b> / reference</a><nav aria-label="Main categories" class="site-groups"><a class="exam-tab" href="exam.html">Exam</a><a href="quick-cards.html">Cards</a><a href="enumeration.html#first-pass">Recon</a><a href="web-card.html#first">Web</a><a href="lpe-card.html">Host</a><a href="ad-creds-card.html#start">AD</a><a href="foundations.html">Study</a><a href="cloud-containers.html">Platforms</a></nav><button class="search-launch" data-open-search="" type="button">Search <kbd>Ctrl K</kbd></button><details class="site-directory"><summary>All pages</summary><nav aria-label="All pages and shortcuts" class="directory-grid"><div class="directory-home"><b>Home</b><a href="index.html">Offensive security reference</a></div><div><b>Exam</b><a href="exam.html">Exam card</a><a href="cheatsheet.html">Checklist</a><a href="stuck-notes.html">Stuck notes</a><a href="tracker.html">Tracker</a><a href="reporting.html">Reporting</a><a href="report-builder.html">Report builder</a><a href="reports.html">Example reports</a><a href="exam-tool-rules.html">Tool rules</a><a href="assessment.html">Assessment &amp; retest</a><a href="workflows.html">Next step &amp; fallback</a><a href="field-reporting.html">Evidence &amp; submission</a><a href="field-fallbacks.html">Exam-day fallbacks</a><a href="field-reporting-checklist.html">Reporting checklist</a></div><div><b>Quick cards</b><a href="quick-cards.html">Choose a task</a><a href="web-card.html">Web foothold</a><a href="shell-card.html">Shell and terminal</a><a href="transfer-card.html">File transfer</a><a href="lpe-card.html">Privilege escalation</a><a href="ad-creds-card.html">AD credentials</a><a href="host-creds-card.html">Standalone credentials</a><a href="access-card.html">Credential access</a><a href="creds-card.html">Credential sources</a><a  href="scripts-card.html">Run or adapt a script</a><a href="powershell-card.html">PowerShell scripts</a><a href="database-card.html">Database session</a><a href="pivot-card.html">Pivot and route</a></div><div><b>Enumerate</b><a href="enumeration.html">Enumeration</a><a href="services.html">Services</a><a href="output.html">Tool output</a><a href="recognize.html">Recognize → Verify</a><a href="field-autorecon.html">AutoRecon guide</a></div><div><b>Web</b><a href="web.html">Web decisions</a><a href="web-manual.html">Manual workbench</a><a href="browser-security.html">Browser &amp; federation</a></div><div><b>Exploit</b><a href="tools.html">Command hub</a><a href="chains.html">Chaining</a><a href="transfers.html">File movement</a><a href="privesc.html">Privilege escalation</a><a href="penelope.html">Penelope guide</a><a href="evil-winrm.html">Evil-WinRM</a><a href="tool-sources.html">Tool sources &amp; build</a><a href="credentials.html">Credentials</a><a href="pivoting.html">Pivoting</a><a href="credential-workflows.html">Credential tasks</a><a href="script-workflows.html">Script tasks</a><a href="dll-hijack-workflow.html">DLL hijacking</a></div><div><b>AD</b><a href="ad.html">Active Directory</a><a href="nxc-modules.html">NetExec modules</a><a href="kerberos-workflows.html">Kerberos tickets</a><a href="identity-workflows.html">Identity workflows</a><a href="field-bloodhound.html">BloodHound guide</a></div><div><b>Study</b><a href="foundations.html">Foundations</a><a href="study.html">PEN-200 study</a><a href="advanced.html">Specialist labs</a><a href="htb.html">HTB workflow</a><a href="references.html">References</a><a href="oscp-crosswalk.html">OSCP coverage check</a><a href="recognition-static.html">Static recognition catalog</a><a href="checklist-static.html">Static checklist</a></div><div><b>Platforms</b><a href="cloud-containers.html">Cloud &amp; containers</a><a href="source-ci.html">Source &amp; CI/CD</a><a href="platforms.html">Hosts, networks &amp; devices</a><a href="binary-forensics.html">Binary, forensics &amp; crypto</a></div><div class="directory-shortcuts"><b>Direct section shortcuts</b><a href="oscp-function-compatibility.html?study=pen200">OSCP tool function audit</a><a href="reporting.html#nav-qa">Report final QA</a><a href="study.html#nav-scanning">Vulnerability-scanning theory</a><a href="privesc.html#linux-privilege-escalation-manual-fallback">Manual Linux privilege escalation</a><a href="privesc.html#windows-privilege-escalation-manual-fallback">Manual Windows privilege escalation</a><a href="tools.html#shells-and-transfer-writable-directories">Writable-directory checks</a><a href="privesc.html#windows-privilege-escalation-mimikatz">Mimikatz</a><a href="tools.html#operator-qol">Terminal and file helpers</a><a href="enumeration.html#niche">Niche enumeration</a><a href="web-manual.html#stuck">Manual web: stuck protocol</a><a href="nxc-modules.html#nav-lsassy-under-pressure">lsassy troubleshooting</a><a href="output.html#reading-contract">How to interpret tool output</a><a href="identity-workflows.html#adcs-taxonomy">Certificate taxonomy</a><a href="oscp-crosswalk.html#bok-map">Current public OSCP crosswalk</a><a href="credential-workflows.html#ad-credential-flow">AD credential route</a><a href="credential-workflows.html#standalone-credential-flow">Standalone credential route</a><a href="script-workflows.html#run-enumerator">Run one enumerator</a><a href="transfer-card.html#verify">Verify a transferred file</a><a href="database-card.html#context">Database identity and capability</a></div><div class="directory-added"><b>Build &amp; research</b><a href="poc-build-hub.html">PoC build &amp; repair</a><a href="kali-cpp-poc-card.html">Kali C/C++ PoC build</a><a href="exploit-research.html">Exploit research</a></div><div class="directory-improvements"><b>Exam &amp; recovery</b><a href="diagnostic-hub.html">Error-first diagnostics</a><a href="oscp-command-quickcheck.html">OSCP command labels</a><a href="tool-readiness.html">Local tool preflight</a><a href="offline-use.html">Offline reference</a></div><div class="directory-privileges"><b>Windows token rights</b><a href="whoami-priv-card.html">whoami /priv quick triage</a><a href="windows-privilege-baselines.html">All 36 privileges</a><a href="runascs-reference.html">RunasCs execution</a><a href="windows-token-effective-access.html">Token and effective access</a><a href="gpo-control-workflow.html">GPO control workflow</a><a href="runascs-failure-matrix.html">RunasCs failure analysis</a><a href="oscp-workflow-eligibility.html">OSCP workflow eligibility</a><a href="windows-privilege-playbooks.html">Eight privilege playbooks</a></div><div class="directory-privilege-playbooks"><b>Privilege playbooks</b><a href="windows-privilege-playbooks.html">Eight privilege routes</a><a href="windows-token-context.html">Token and access context</a><a href="gpo-control-impact.html">GPO impact</a><a href="windows-privilege-failures.html">Failure diagnosis</a></div><div class="directory-local-labs"><b>Local services and labs</b><a href="local-service-access.html">Native clients and local services</a></div></nav></details></div><nav aria-label="Quick cards pages" class="page-tabs"><a href="quick-cards.html">Choose a task</a><a  href="scripts-card.html">Run or adapt a script</a></nav></header><div class="reference-utilities" data-layout-ui=""><details class="oscp-safety-banner" id="oscp-tool-policy-warning"><summary>OSCP tool rules</summary><div class="utility-body"><strong>Check the function and prerequisites.</strong> Tool names do not grant permission. Verify exact flags, modules, spoofing/automation restrictions, and Metasploit one-target limits. <a href="oscp-tool-safety.html?study=pen200">Review tool eligibility and command prerequisites</a>.</div></details><details class="study-settings"><summary>Study settings</summary><div class="study-bar" data-layout-ui=""><label for="study-mode-select">Study mode</label><select disabled="" id="study-mode-select"><option value="all">All content</option><option value="pen200">OSCP / PEN-200</option><option value="gxpn">GXPN</option><option value="gxcs">GXCS</option><option value="gxpt">GXPT</option><option value="osep">OSEP</option><option value="cissp">CISSP</option><option value="cpts">CPTS</option></select><button class="btn" disabled="" id="study-mode-apply" type="button">Apply</button><a href="study-hub.html">Study routes</a><a href="index.html?study=all#encyclopedia-map">All content</a><p aria-live="polite" class="study-mode-status" id="study-mode-status" role="status">Study controls need JavaScript. The static Study routes and All content links work without it.</p><div class="study-save-actions" hidden="" id="study-save-actions"><button class="btn" id="study-switch-export" type="button">Export study recovery</button><button class="btn" id="study-switch-continue" type="button">Continue after export</button><button class="btn" id="study-switch-cancel" type="button">Stay on this page</button></div></div>
+</details></div><noscript><div class="wrap script-fallback"><strong>JavaScript is disabled.</strong> This card is fully readable. Copy buttons and search need JavaScript; the deep-link anchors and browser Find work without it.</div></noscript>
+<main class="wrap task-page" id="main-content" tabindex="-1" data-study-support="pen200">
+<h1 id="autorecon-installed-plugins-and-optional-features">AutoRecon: installed plugins and optional features</h1>
+<p>The detailed plugin catalog below is a <strong>November 9 snapshot</strong>, not the current installed inventory. It describes 92 reviewed plugin files. The <a href="field-autorecon-current.html">current additions and source inventory</a> cover selected later additions and list every installed source file. The companion <code>autorecon-plugins.json</code> is also a snapshot and has stale hashes for changed files. Recheck the elevated executable, active configuration and plugin source before relying on a catalog row. This is a source review, not a target test or an OffSec approval list. <a href="field-decision-workbook.html#run-health">Run-health decoder</a>.</p>
+<h2 id="read-this-before-selecting-a-profile">Read this before selecting a profile</h2>
+<p><strong>Use <code>autorecon-exam --udp</code> for the current first pass.</strong> It runs AutoRecon as <code>kali</code> with the reviewed user config/plugins, launches a separate sudo UDP scan, and saves a private run directory. If you invoke <code>sudo autorecon</code> directly, root reads separate config/plugins; so both halves have to come from the same install. They were installed from the Super-AutoRecon fork earlier on 10 December 2026. The user plugins changed again later that day, so root plugin parity is pending. Before direct sudo use, run <code>sudo OSCP-Tools/Super-AutoRecon/install.sh --root</code> from a normal host terminal, compare <code>autorecon --list</code> with <code>sudo autorecon --list</code>, and verify the plugin source hashes. Review the <a href="field-reporting.html#autorecon-coverage-review">pre-import checklist</a> and <a href="field-decision-workbook.html#run-health">run-health record</a>.</p>
+<p><strong>Credential handling:</strong> the authenticated launcher and plugin are disabled because an earlier implementation retained session values. Keep live credentials out of command arguments, scan artifacts and report text.</p>
+<p>The installed plugin labels <code>safe</code> and <code>default</code> do not certify exam suitability. In particular:</p>
+<ul>
+<li><strong>Nmap DistCC</strong> requests command execution using <code>cmd=id</code>.</li>
+<li><strong>Nmap IRC</strong> includes the UnrealIRCd backdoor script.</li>
+<li><strong>SMBMap</strong> invokes remote <code>ipconfig /all</code>, in addition to share listing.</li>
+<li><strong>SMB Vulnerabilities</strong> and <strong>Nmap VNC</strong> explicitly use <code>unsafe=1</code>.</li>
+<li>Every installed <strong>port scan</strong> plugin includes <code>-sC</code> or <code>-A</code>; those enable default NSE scripts. Filtering service plugins does not remove these port-scan actions.</li>
+<li>Most service NSE plugins use wildcards. Their exclusion expression omits some categories but does not exclude every exploit/intrusive/auth/vulnerability check.</li>
+</ul>
+<p>For a conservative workflow, keep automatic exploitation-capable entries above excluded and use manual port discovery without NSE first. Review explicit scripts before each additional test. A generic <code>--exclude-tags=unsafe</code> is insufficient. OffSec prohibits automatic exploitation and other specified functions even when wrapped inside a different tool; tools/features remain the candidate's responsibility. <a href="https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide">Official exam guide</a></p>
+<h2 id="what-runs-automatically-versus-what-is-only-suggested">What runs automatically versus what is only suggested</h2>
+<p><code>run()</code> actions are executed when a plugin is selected and its matching service is found. <code>manual()</code> calls populate manual-command notes: those command strings are not executed by AutoRecon merely because they appear in the output. The catalog keeps the two separate. The installed main.py calls manual() for matching services even when a runnable plugin fails the tag-selection check, so excluded plugins may still contribute suggestions. Do not turn the manual suggestions file into a shell script. Several suggestions are stale, contain placeholders or have different behavior from their automatic counterpart.</p>
+<p>For example, the five <code>bruteforce-*</code> files are suggestion-only. This does not make their commands harmless: if copied and run they can attempt many credentials. <code>oracle-odat</code> suggests poisoning as well as enumeration. The old CrackMapExec examples should not be blindly renamed to <code>nxc</code>; review current flags and behavior. The LDAP suggestion's <code>tee &gt;</code> construction needs correction before use.</p>
+<h2 id="local-configuration-and-plugin-selection">Local configuration and plugin selection</h2>
+<p>The active launcher is <code>~/.local/bin/autorecon</code>; it uses a user-local virtual environment. Its active data directory is <code>~/.local/share/AutoRecon</code>, not an older documentation path under <code>~/.config/AutoRecon/plugins</code>. <code>~/.config/AutoRecon/config.toml</code> sets the exam-safety exclusions, the output layout (one <code>Scan_Results</code> folder in the directory you run from; see <em>Output layout</em>) and bounded first-pass wordlists/thread counts (see <em>Speed settings</em>). The global configuration supplies wordlists and output-matching patterns; no domain is configured. Root is a separate installation: <code>sudo autorecon</code> runs <code>/usr/bin/autorecon</code>, the dpkg-owned 2.0.36 under <code>/usr/lib/python3/dist-packages/autorecon</code> (which now holds the fork's five engine files), with <code>/root/.config/AutoRecon</code> and <code>/root/.local/share/AutoRecon/plugins</code> of its own. The user installation currently loads 129 plugin entries. Root plugin parity must be checked after edits. Compare <code>autorecon --list</code> with <code>sudo autorecon --list</code> and verify source hashes after reinstalling the fork for root, before direct sudo use. Any change here must be repeated there. An explicitly selected config/plugin directory or other runtime options can override this setup.</p>
+<p>The implementation adds each plugin slug as an additional runtime tag; the JSON preserves declared tags and runtime tags separately. Tags select groups. <code>+</code> requires all tags in a group; commas separate alternative groups. Exclusions remove tag matches. Explicit <code>--port-scans</code>, <code>--service-scans</code> and <code>--reports</code> slugs override the tag/exclusion decision for those plugins, so combining them can re-enable something you thought excluded. A list of service slugs alone does <strong>not</strong> disable other default-tagged plugins. <code>--tags</code> can instead use a deliberately nonmatching value while explicitly selecting reviewed slugs. None of that neutralizes scripts in an unreviewed port plugin. Confirm selection with the local plugin list and source before a run. <a href="https://github.com/AutoRecon/AutoRecon/wiki/Usage">AutoRecon usage</a></p>
+<p>Read-only inspection commands:</p>
+<pre><button class="copy" type="button">copy</button><code class="language-bash">autorecon --version
+autorecon --list
+autorecon --help
+</code></pre>
+<p>A manual discovery fallback, using documentation-only placeholders, is:</p>
+<pre><button class="copy" type="button">copy</button><code class="language-bash"># Replace the placeholder only with an individually authorized target.
+nmap -sT -p- --open -oA tcp-discovery 192.0.2.10
+# Replace the example ports with the discovered open ports.
+nmap -sT -sV -p 22,80 -oA service-identification 192.0.2.10
+</code></pre>
+<p>These examples omit default NSE scripts. They still generate network traffic and do not replace scope checks or targeted UDP enumeration. Do not add aggressive rates automatically after an inconclusive scan; recheck selected ports at ordinary timing.</p>
+<h2 id="optional-features-choose-deliberately">Optional features: choose deliberately</h2>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What changes</th>
+<th>Practical guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directory tool selection</td>
+<td>Feroxbuster, Gobuster, dirsearch, ffuf or dirb</td>
+<td>Choose the one you know, with one small wordlist first. Their semantics differ.</td>
+</tr>
+<tr>
+<td>Recursion, extensions, wordlists</td>
+<td>Multiplies requests and possible paths</td>
+<td>Enable only when useful; compare wildcard/soft-404 behavior.</td>
+</tr>
+<tr>
+<td><code>dirbuster.extras</code></td>
+<td>Adds arbitrary extra options to the chosen command</td>
+<td>Audit the resulting full command, especially redirects and external callbacks.</td>
+</tr>
+<tr>
+<td>Vhost/subdomain discovery</td>
+<td>Introduces guessed hostnames and DNS/HTTP traffic</td>
+<td>Verify resolution and scope before contacting discovered destinations.</td>
+</tr>
+<tr>
+<td>Redirect host updates</td>
+<td>Can append to local <code>/etc/hosts</code> as root</td>
+<td>Leave automatic updates off; review and add only required scoped names.</td>
+</tr>
+<tr>
+<td>Global username/password lists</td>
+<td>Feeds suggestions and certain enumeration checks</td>
+<td>Confirm which plugin reads each list; avoid automatic lockout-prone use.</td>
+</tr>
+<tr>
+<td>WPScan API token</td>
+<td>Adds a remote service dependency to a suggestion</td>
+<td>Keep absent unless permitted and specifically needed.</td>
+</tr>
+<tr>
+<td>Concurrency and timeouts</td>
+<td>Changes scan pressure and cancellation behavior</td>
+<td>Rehearse conservative limits; a timeout means incomplete evidence, not a clean service.</td>
+</tr>
+<tr>
+<td>ProxyChains mode</td>
+<td>Changes transport behavior, disables UDP port scans and some OS probing</td>
+<td>Verify exact routing and DNS; a proxy cannot make every tool TCP-compatible.</td>
+</tr>
+<tr>
+<td>Additional plugin directories</td>
+<td>Loads extra Python code</td>
+<td>Review and hash it before use; the catalog covers only the named directory.</td>
+</tr>
+<tr>
+<td>Nmap override/append</td>
+<td>Changes commands beyond the catalog templates</td>
+<td>Review the final command; options can reintroduce unsafe scripts or scope expansion.</td>
+</tr>
+<tr>
+<td>Markdown/CherryTree reports</td>
+<td>Converts raw output into local notes</td>
+<td>Useful as inputs, not a submission-ready report or proof validator.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="exam-time-gaps">Exam-time gaps</h2>
+<p><em>Found in the review of 4 November 2026.</em></p>
+<p>These are things the stock setup does not do for you. Each has a fallback that does not depend on AutoRecon.</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Gap</th>
+<th>Why it matters</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UDP needs root.</strong> <code>portscan-top-100-udp-ports</code> logs &quot;UDP scan requires AutoRecon be run with root privileges&quot; and skips when run as <code>kali</code>.</td>
+<td>SNMP (161/udp), TFTP and IKE are classic missed footholds.</td>
+<td>Use <code>autorecon-exam --udp &quot;$IP&quot;</code>: it runs the user AutoRecon config/plugins and a parallel sudo top-100 UDP scan, then follows up 161/udp when observed. If using <code>sudo autorecon</code> directly, run <code>./install.sh</code> first so root's copy matches.</td>
+</tr>
+<tr>
+<td><strong>Extended <code>snmpwalk</code> is installed (2026-11-04).</strong> The active <code>~/.local/share/AutoRecon/plugins/snmpwalk.py</code> is now your extended version (23 walks: full <code>.1</code> tree, system, interfaces, IP/route/ARP tables, UDP ports, process parameters, real installed-software OID, LanMgr domain/shares, NET-SNMP-EXTEND objects/output, UCD exec/process tables, plus the 8 stock walks). Verified against a local test agent: the extend walk captured a seeded credential the stock first walk missed. Stock copy kept as <code>snmpwalk.py.stock-2026-11-04</code>; source copy unchanged in <code>$TOOLS/autorecon/…/default-plugins/</code>.</td>
+<td>Process arguments, accounts and extend output often hold credentials.</td>
+<td>It runs only on <strong>udp/161</strong> after the <strong>root</strong> UDP scan finds SNMP, with community <code>public</code> and SNMP v1; the full <code>.1</code> walk can take many minutes over the VPN and runs before the extend walks. Fallback by hand with the community you found: <code>snmpbulkwalk -v2c -c COMMUNITY &quot;$IP&quot; 1.3.6.1.4.1.8072.1.3.2</code> and <code>snmpbulkwalk -v2c -c COMMUNITY &quot;$IP&quot; .1 &gt; snmp-full.txt</code>. Restore stock: <code>cp ~/.local/share/AutoRecon/plugins/snmpwalk.py.stock-2026-11-04 ~/.local/share/AutoRecon/plugins/snmpwalk.py</code>.</td>
+</tr>
+<tr>
+<td><strong>No hostname/domain configured.</strong> <code>global.domain</code>, <code>--vhost-enum.hostname</code> and <code>--subdomain-enum.domain</code> are empty.</td>
+<td>Name-based web vhosts and AD DNS checks need a name; redirect hostnames are only reported.</td>
+<td>After the first pass, add the scoped name to <code>/etc/hosts</code> yourself and rerun with <code>--vhost-enum.hostname NAME</code> (web) or <code>--global.domain corp.local</code> (AD set). Manual fallback: <code>ffuf -H &quot;Host: FUZZ.NAME&quot;</code> from the Web card.</td>
+</tr>
+<tr>
+<td><strong>No offline exploit lookup of discovered versions.</strong></td>
+<td>Version → public exploit is the most common standalone foothold route.</td>
+<td><strong>Added:</strong> the <code>searchsploit-versions</code> Report plugin writes <code>scans/_searchsploit_versions.txt</code> per target from AutoRecon's own Nmap XML. Fallback: <code>searchsploit --disable-colour --nmap results/IP/scans/xml/_full_tcp_nmap.xml</code>.</td>
+</tr>
+<tr>
+<td><strong>Execution-capable plugins are in the default set</strong> (<code>smbmap</code> runs <code>-x &quot;ipconfig /all&quot;</code>, <code>nmap-distccd</code> requests <code>cmd=id</code>, <code>nmap-irc</code> includes a backdoor check, <code>nmap-vnc</code>/<code>smb-vulnerabilities</code> use <code>unsafe=1</code>, <code>nmap-rmi</code> runs a vulnerability probe, and since 2026-12-10 <code>nmap-oracle</code>, whose <code>oracle-sid-brute</code> nmap itself declares as categories = {&quot;intrusive&quot;, &quot;brute&quot;} even though the plugin is tagged <code>safe</code>, and <code>oracle-scanner</code>, whose <code>oscanner</code> loads a SID wordlist and then attempts <code>GetAccountHashes</code> / <code>GetPrivilegesForAccounts</code> / <code>GetPasswordPolicyForAccounts</code> — credential and privilege retrieval rather than enumeration; <code>oracle-odat</code> and <code>oracle-patator</code> only add manual command suggestions and have no run method, so they are left in).</td>
+<td>Remote command execution or vulnerability probing you did not choose.</td>
+<td>AutoRecon adds every plugin slug as a tag, so exclude them by name: <code>--exclude-tags smbmap,nmap-distccd,nmap-irc,nmap-vnc,nmap-rmi,smb-vulnerabilities,nmap-oracle,oracle-scanner</code>. Port scans still use <code>-sC</code>/<code>-A</code>; see the narrow profile in Optional features for a script-free run. <strong>Since 2026-11-05 the same list is set as <code>exclude-tags</code> in <code>config.toml</code> (kali and root), so it applies however AutoRecon starts; a <code>--exclude-tags</code> typed on the command line replaces it, so repeat these names if you pass your own.</strong></td>
+</tr>
+<tr>
+<td><strong>Results are spread across many files.</strong></td>
+<td>Easy to miss a lead under time pressure.</td>
+<td>Read in this order: <code>scans/_patterns.log</code> (matched CVEs/&quot;VULNERABLE&quot;), <code>scans/_searchsploit_versions.txt</code>, the service <code>*_nmap.txt</code> files, then <code>scans/_manual_commands.txt</code> (suggestions only, not run).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recommended exam invocation (TCP + targeted UDP; first-pass settings come from the user config and plugins):</p>
+<pre><button class="copy" type="button">copy</button><code class="language-bash">autorecon-exam --udp &quot;$IP&quot;                                  # add --global.domain &quot;$DOMAIN&quot; for the AD set
+# Read the printed run path, then $RUN/IP/_triage.md and $RUN/IP/_coverage.md.
+</code></pre>
+<h2 id="local-additions">Local additions</h2>
+<p><em>Added 4 November 2026; reworked 5 November 2026 to add only what stock AutoRecon lacks.</em></p>
+<p>Eight plugins and one launcher were added after the gap review. All are tagged <code>local-addition</code> (exclude them together with <code>--exclude-tags local-addition</code>). Each was run through AutoRecon against local test services.</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Plugin (slug)</th>
+<th>What it does automatically</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NetExec SMB (<code>netexec-smb</code>)</td>
+<td>RID cycling (<code>--rid-brute 4000</code>, option <code>--netexec-smb.rid-max</code>) with a null session; guest-account <code>--shares</code>, and guest RID cycling when guest logs in; writes <code>smb_rid_users.txt</code></td>
+<td>Adds only what stock lacks: enum4linux-ng <code>-A</code> has no RID cycling (<code>-R</code>) and stock tools never try the guest account (smbmap is excluded). Host facts, null shares and password policy come from stock nmap-smb / enum4linux-ng and are no longer repeated.</td>
+</tr>
+<tr>
+<td>FTP Anonymous Tree (<code>ftp-anonymous-tree</code>)</td>
+<td>If anonymous/ftp login works, lists the <strong>whole</strong> tree (depth 6, 3000 entries, 120 s; MLSD, Unix or IIS/MS-DOS listings) to <code>*_ftp_anon_tree.txt</code>; downloads nothing</td>
+<td>Nmap <code>ftp-anon</code> lists only the top folder; footholds are often nested (<code>/pub/backup/…</code>).</td>
+</tr>
+<tr>
+<td>LDAP Anonymous (<code>ldap-anonymous</code>)</td>
+<td>Once per host (a DC's four LDAP ports would repeat the same dump), unwrapped LDIF (<code>-o ldif-wrap=no</code>, so long descriptions stay on one line). Reads the naming context, then, if anonymous bind can read the tree, dumps <strong>all</strong> accounts with paging (sAMAccountName/uid, UPN, description, info, comment, userPassword, memberOf, UAC), computers and groups; writes <code>ldap_anonymous_usernames.txt</code></td>
+<td>Stock nmap-ldap already saves the RootDSE and only 20 objects (<code>ldap-search</code> maxobjects); passwords left in description/info fields are the lead.</td>
+</tr>
+<tr>
+<td>Kerberos User Enumeration (<code>kerberos-user-enumeration</code>)</td>
+<td><code>kerbrute userenum --safe</code> against the DC with <code>Names/names.txt</code> (10,713 names; <code>--kerberos-user-enumeration.wordlist</code> to change; 25 threads from <code>config.toml</code>); domain from <code>--global.domain</code>, else saved enum4linux-ng / LDAP output, else LDAP RootDSE, else the NetExec SMB banner; writes <code>kerberos_valid_users.txt</code> and <code>kerberos_asrep_candidates.txt</code> (plus names from RID cycling / anonymous LDAP) and suggests the AS-REP command. <strong>Format expansion and AS-REP hash requests are off by default.</strong> <code>--kerberos-user-enumeration.formats</code> adds the large naming-pattern pass only when justified; <code>--kerberos-user-enumeration.asrep</code> requests crackable material and needs its own decision.</td>
+<td>Stock nmap-kerberos runs <code>krb5-enum-users</code> only with <code>--global.domain</code> and a 17-name list, and has no AS-REP check. No passwords are tried (no badPwdCount); it does create 4768 events. Skips with a hint when no domain is known.</td>
+</tr>
+<tr>
+<td>SNMP Discovered Community Walk (<code>snmp-discovered-community-walk</code>)</td>
+<td>Reuses the stock onesixtyone result (<code>*_snmp_onesixtyone.txt</code>; runs its own only if that plugin was excluded); for each community other than <code>public</code> it runs full <code>.1</code>, NET-SNMP-EXTEND, process parameters, installed software and user-account walks (v2c bulk, v1 fallback)</td>
+<td>Non-default communities are common and your extended <code>snmpwalk</code> plugin only uses <code>public</code>. Read-only.</td>
+</tr>
+<tr>
+<td>SysReptor Overview (<code>sysreptor-overview</code>)</td>
+<td>Writes <code>&lt;IP&gt;/_sysreptor.json/.md</code> (OSCP+ v2.1 finding fields: Target Name, IP Address, Target Type guess, Service Enumeration with Port Scan Results / Service Details / Enumeration Results) and <code>&lt;output&gt;/_sysreptor_overview.json/.md</code> (Methodologies: Information Gathering list, Service Enumeration table), plus an <strong>Enumeration Commands</strong> block per target (Nmap XML command lines and the <code>_commands.log</code> lines behind each result; FTP tree as a <code>wget --spider</code> reproduction). Local files only</td>
+<td>Feeds the SysReptor <strong>AutoRecon / Nmap import</strong> drag-and-drop plugin (drop the output folder); also writes <code>_tools_used.md</code> (what the import will cite) and the pre-cited template text (<code>template_appendix</code>); see the reporting guide.</td>
+</tr>
+<tr>
+<td>Searchsploit Versions (<code>searchsploit-versions</code>)</td>
+<td>Offline <code>searchsploit --nmap</code> on the target's Nmap XML (TCP, plus the launcher's <code>scans/udp-top100.xml</code>)</td>
+<td>Version → public exploit lead list.</td>
+</tr>
+<tr>
+<td>Triage Summary (<code>triage-summary</code>)</td>
+<td>Writes <code>&lt;target&gt;/_triage.md</code>: open services with versions, <code>_patterns.log</code> hits, Exploit-DB lead count, SNMP communities found by onesixtyone with ready <code>snmpbulkwalk</code> commands for non-<code>public</code> ones, NET-SNMP-EXTEND line count, anonymous FTP, SMB host facts (from enum4linux-ng / Nmap), null/guest share access and RID-cycled accounts, Kerberos users and no-pre-auth accounts, LDAP naming context and anonymous-bind description/info fields, UDP reminder</td>
+<td>One page to read first under time pressure. Built only from saved files.</td>
+</tr>
+<tr>
+<td>HTTP Cookies (<code>http-cookies</code>)</td>
+<td>Records cookie names and attribute names; cookie values are omitted.</td>
+<td>Review the saved header context before inferring behavior from a cookie name.</td>
+</tr>
+<tr>
+<td>HTTP Authenticated Pass (<code>http-auth</code>)</td>
+<td>Disabled because the previous implementation retained session values.</td>
+<td>Historical catalog entry only; do not use it as an active login workflow.</td>
+</tr>
+<tr>
+<td><strong>Launcher:</strong> <code>autorecon-exam [--udp] IP [options]</code> runs AutoRecon with <code>--exclude-tags smbmap,nmap-distccd,nmap-irc,nmap-vnc,nmap-rmi,smb-vulnerabilities,nmap-oracle,oracle-scanner</code>, writes to <code>$OSCP_EVIDENCE_DIR/autorecon</code> (or <code>~/exam/evidence/&lt;profile&gt;/autorecon</code>), and with <code>--udp</code> also runs <code>sudo nmap -sU -sV --top-ports 100</code> and, if 161/udp is open, re-runs AutoRecon on that service with the SNMP plugins (your extended snmpwalk, discovered-community walks, onesixtyone) — no root needed for that step. It prints the <code>_triage.md</code> path at the end.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Authenticated launcher:</strong> disabled. Use independently reviewed evidence that omits session values.</p>
+<h3 id="plugin-fixes">Plugin fixes</h3>
+<p>Problems found by reading saved scan output, and the change made for each.</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Problem</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subdomain Enumeration</td>
+<td>Failed on every run: gobuster 3.8 renamed <code>-d</code> and <code>-r</code></td>
+<td>Uses <code>--domain</code> / <code>--resolver</code>; a domain without a dot is refused with a message</td>
+</tr>
+<tr>
+<td>NetExec SMB</td>
+<td>Wrote 1-byte files on Windows hosts: it attached to 139/tcp (or 137/udp) and <code>run_once</code> kept it off 445</td>
+<td>Runs on 445 only; warns when NetExec prints nothing</td>
+</tr>
+<tr>
+<td>Kerberos User Enumeration</td>
+<td>A first-name list cannot match accounts named in a <code>first.last</code> style</td>
+<td>Review observed account naming and then opt in to about 307,500 <code>first.last</code>, <code>f.last</code>, <code>flast</code> candidates with <code>--kerberos-user-enumeration.formats</code>. Triage explains a zero result; a large name search is not the default first pass.</td>
+</tr>
+<tr>
+<td>Web plugins</td>
+<td>Directory buster, nikto, whatweb and vhost fuzzing ran on the WinRM listeners (5985, 47001) and found nothing</td>
+<td>Ports 5985, 5986 and 47001 are excluded from them</td>
+</tr>
+<tr>
+<td>Virtual Host Enumeration</td>
+<td>Ran with a single-label <code>--global.domain</code> (no dot) and wrote empty files</td>
+<td>A single-label domain is ignored with a warning</td>
+</tr>
+<tr>
+<td>SMBClient, LDAP Anonymous</td>
+<td>A refused null session was logged as an error on almost every host</td>
+<td>Expected refusals no longer reach <code>_errors.log</code></td>
+</tr>
+<tr>
+<td>Searchsploit Versions</td>
+<td>Hundreds of rows per host, mostly generic product-name matches</td>
+<td>Looks up only services with a version number, most specific query first, 25 rows per service</td>
+</tr>
+<tr>
+<td>Coverage Summary</td>
+<td>Flagged failures without a next step; a host with no TCP result looked quiet</td>
+<td>Adds the rerun command for each failed output, lists outputs of 0-1 bytes and zero-hit directory runs, and marks a host with no open TCP port as a suspect scan</td>
+</tr>
+<tr>
+<td>Triage Summary</td>
+<td>Showed only the server banner for web ports</td>
+<td>Adds a Web section (status, title, non-static paths per port), a Web cookies section and an Unrecognised services section</td>
+</tr>
+<tr>
+<td>Unmatched Service Probe (<code>unmatched-service</code>, new)</td>
+<td>A custom service was only noted as unmatched</td>
+<td>Records the banner and answers to five bounded probes for service names outside its known-name list; other plugins may also have touched the port</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="additions-first-set">Additions (first set)</h3>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Plugin (slug)</th>
+<th>What it does</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dynamic RPC collapse (change to <code>nmap-msrpc</code>, <code>rpcclient</code>, <code>rpcdump</code>, <code>get-arch</code>, Triage, SysReptor)</td>
+<td>Ports 49152 and above are no longer scanned or listed one by one; the triage and SysReptor tables show one row such as &quot;49664–49700/tcp (8 ports) msrpc (dynamic)&quot;. The Ports Open list stays complete</td>
+<td>Each dynamic port produced its own files, table rows and manual-command entries, all saying &quot;Microsoft Windows RPC&quot;; the endpoint dump on 135/tcp already names every one</td>
+</tr>
+<tr>
+<td>Names Harvest (<code>names-harvest</code>, Report)</td>
+<td>Offline. Collects hostnames and domains (certificates, NTLM info, LDAP, redirects), e-mail addresses and account names (RID cycling, LDAP, kerbrute, e-mail local parts) from the saved output into <code>&lt;target&gt;/_names.md</code> with a ready <code>/etc/hosts</code> line and the <code>--global.domain</code> rerun commands; lists in <code>scans/_harvest_*.txt</code></td>
+<td>Certificates and pages often leak host names, internal domains and e-mail addresses; nothing collected them</td>
+</tr>
+<tr>
+<td>HTTP Crawl (<code>http-crawl</code>)</td>
+<td>katana, depth 3, 5 fetchers, 20 requests/s, 3 minutes, same host, JavaScript endpoints included, duplicate-content filter off so parameterised links are kept; GET only, no forms filled. <code>*_crawl_summary.txt</code> lists parameter names and non-static pages</td>
+<td>Directory busting guesses names; the crawl finds what pages link to (<code>?id=</code>, API calls in scripts, oddly named files)</td>
+</tr>
+<tr>
+<td>SMB Share Listing (<code>smb-share-listing</code>)</td>
+<td>For null and guest sessions: share list, then <code>recurse; ls</code> of every non-administrative share (180 s and 4,000 lines per share). <code>*_shares_summary.txt</code> marks readable shares and the paths whose names suggest configuration, credentials or scripts. Nothing is downloaded</td>
+<td>A null-readable share was recorded by name only; smbmap, which would have listed it, is excluded because it can execute commands</td>
+</tr>
+<tr>
+<td>Mail Enumeration (<code>mail-enum</code>)</td>
+<td>IMAP and POP3 without credentials: banner, CAPABILITY / CAPA (SASL mechanisms, STARTTLS/STLS, LOGINDISABLED), and the IMAP ID reply (server name and version). No USER, PASS, LOGIN or AUTHENTICATE is sent. Absence of <code>LOGINDISABLED</code> does not prove a cleartext login works. <code>*_imap_enum.txt</code> / <code>*_pop3_enum.txt</code> end in a Findings list that triage copies into a Mail section</td>
+<td>POP3 and IMAP got one Nmap file each; the stock plugins have no mail enumeration beyond Nmap scripts</td>
+</tr>
+<tr>
+<td><strong>SysReptor report plugin:</strong> the Tools and Custom Scripts citation table now lists the seven new plugins; the Enumeration Results of each target gain one line per new result (cookies set and flagged, paths only reachable when logged in, crawl parameters, readable share contents, IMAP/POP3 facts, unrecognised services, harvested names), and the Enumeration Commands block shows the curl, whatweb, feroxbuster, katana, nikto and smbclient lines behind them plus one-line reproductions for the in-process checks. <strong>Citations: pre-cited template + per-scan import.</strong> Each scan's <code>_sysreptor*.json</code> cites only the custom and modified plugins that produced output on its targets (detected from their saved files and AutoRecon's per-plugin Markdown report pages) — a plugin that never fired, such as <code>mail-enum</code> on a host without mail, is left out. The SysReptor drag-and-drop import adds those rows and source entries to the appendix and keeps the ones from earlier scans. Everything that does not depend on a scan is pre-cited in the SysReptor template instead: adlow, adhigh, adreport.py, hostgen, ident-query, AutoRecon itself and its configuration changes, with full source and hashes (<code>sysreptor-push template</code> rebuilds it from the current files). Each output folder gets <code>_tools_used.md</code>: how to drop it into SysReptor and what its import will cite. Details: reporting guide, <em>Custom code citation</em>.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>All five were run against local test services.</p>
+<h3 id="additions-second-set-surfacing-saved-facts-and-six">Additions (second set): surfacing saved facts and six more plugins</h3>
+<p>Triage report, new <strong>Host facts</strong> section built from files already saved: OS from SMB discovery with the Windows build number mapped to its release (from the RDP/SMB NTLM <code>Product_Version</code>), Nmap clock skew with the Kerberos warning above five minutes, the RPC interfaces of interest from the port-135 endpoint dump (spooler, EFS, service control, scheduler, SAM, directory replication, Netlogon and the coercion-related ones, each with one line on what it means), and the null-session password policy with the lockout threshold called out. The Web section now starts each port with an <strong>Open these first</strong> line (manager, phpinfo, server-status, .git, .env, backups, configs, logins, uploads, consoles, API docs and similar) and embeds the start-page screenshot.</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Plugin (slug)</th>
+<th>What it does</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VNC Info safe (<code>vnc-info-safe</code>)</td>
+<td>Nmap <code>vnc-info</code> only (category safe): protocol version and security types; a pattern flags security type <code>None</code></td>
+<td>The stock <code>nmap-vnc</code> is excluded because its wildcard runs unsafe scripts; <code>None</code> means no password is needed</td>
+</tr>
+<tr>
+<td>RMI Registry safe (<code>rmi-registry-safe</code>)</td>
+<td>Nmap <code>rmi-dumpregistry</code> only: bound objects and their endpoints; a pattern flags JMX</td>
+<td>The stock <code>nmap-rmi</code> is excluded because it also runs the class-loader vulnerability probe</td>
+</tr>
+<tr>
+<td>TFTP File Enumeration (<code>tftp-enum</code>)</td>
+<td>Pure-Python read requests for about 280 likely names (a short list of exam-relevant configuration files, then Nmap's <code>tftplist.txt</code>); keeps only the first data block and cancels the transfer; stops after 25 silent names; writes <code>tftp_found_files.txt</code></td>
+<td>Stock records a banner only; Nmap's <code>tftp-enum</code> is tagged intrusive and excluded</td>
+</tr>
+<tr>
+<td>CMS Scan (<code>cms-scan</code>)</td>
+<td>Detects Drupal, Joomla, SilverStripe and Moodle from a few GETs, then runs <code>droopescan scan &lt;cms&gt;</code> (8 threads, GET only)</td>
+<td>Only WordPress had a follow-up; droopescan was installed and unused</td>
+</tr>
+<tr>
+<td>Exposed API Check (<code>exposed-api</code>)</td>
+<td>A bounded set of GETs per web port recognises Elasticsearch, CouchDB, Docker Engine API, etcd, Consul, Kibana, Jenkins and Spring Boot actuator, then saves responses from selected endpoints (indices, databases, containers, jobs, <code>/script</code>, <code>/actuator/env</code>). It does not request <code>/actuator/heapdump</code> automatically</td>
+<td>Responses can contain secrets and a reachable endpoint alone does not prove administrative capability</td>
+</tr>
+<tr>
+<td>Web Screenshot (<code>web-screenshot</code>)</td>
+<td>One gowitness screenshot (headless Chromium, <code>--chrome-path /usr/bin/chromium</code>, no download) of each web port's start page, saved as <code>*_screenshot.png</code> and embedded in <code>_triage.md</code></td>
+<td>A picture answers &quot;what is this port&quot; faster than curl output; every web port becomes visible</td>
+</tr>
+</tbody>
+</table></div>
+<p>The SysReptor report cites the six and adds one Enumeration Results line per result (TFTP files that exist, CMS and possible versions, API products reachable, screenshot count, VNC without authentication). TFTP, CMS, API and screenshot were run against local mock services; VNC and RMI were not tested against a live server (the commands are single Nmap scripts).</p>
+<h3 id="additions-third-set-breadth-for-any-engagement">Additions (third set): breadth for any engagement</h3>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Change</th>
+<th>What it does</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nmap Safe Scripts for long-tail services (<code>nmap-safe-extra</code>)</td>
+<td>One table of about 45 service names (PostgreSQL, X11, MQTT, AMQP, memcached, RTSP, AFP, iSCSI, DB2, Hadoop, HBase, IPMI, JDWP, rusers, TN3270, XMPP, WebLogic T3, Erlang epmd, DICT, Gopher, Flume, Ganglia, rpcap, SSTP, WS-Discovery, Citrix, Docker, CouchDB, TeamSpeak, Ventrilo, Bitcoin, Riak, Voldemort, VMware, IKE, UPnP/SSDP, ZooKeeper, Kafka, NATS, whois, ident, r-services, ActiveMQ, OpenVPN, SOCKS) each with the safe NSE scripts that exist for it, or the banner plus the right manual command. Patterns flag X11 access granted, JDWP answering, Docker answering, &quot;no authentication&quot;</td>
+<td>Stock AutoRecon leaves these as &quot;unmatched&quot;; most have a safe script that answers the only question that matters (open? version? what is behind it?)</td>
+</tr>
+<tr>
+<td>HTTP Sensitive Files (<code>http-sensitive-files</code>)</td>
+<td>About 80 content-verified GETs: .git/.svn/.hg metadata, .env and config files, backups and SQL dumps, phpinfo and server-status, dependency manifests, Docker and CI files, API descriptions, consoles. Learns the server's &quot;not found&quot; shape from a random path first, so wildcard 200s are ignored; a hit needs the body to match what that file must contain</td>
+<td>Directory busting lists names; this proves content, which is what turns a 200 into a lead</td>
+</tr>
+<tr>
+<td>Engagement Overview (<code>engagement-overview</code>, Report)</td>
+<td><code>&lt;output&gt;/_overview.md</code> across all targets: matrix (host name, OS/build, role, ports, web ports, coverage flags), cross-target observations (same web application on several hosts, same Windows build, DC plus members, mixed estate, lockout thresholds), merged names (<code>_all_hostnames.txt</code>, <code>_all_users.txt</code>, <code>_all_emails.txt</code>, a hosts-file block) and <code>_rerun_with_domain.sh</code> for targets scanned without <code>--global.domain</code></td>
+<td>Per-target pages do not show what repeats across hosts, which is where credential reuse and shared footholds come from</td>
+</tr>
+<tr>
+<td>MSSQL plugin matches the SQL Browser (<code>ms-sql-m</code>, 1434/udp)</td>
+<td><code>ms-sql-info</code> over the browser lists instances and versions</td>
+<td>Was unmatched before</td>
+</tr>
+<tr>
+<td>Run-time bounds</td>
+<td>nikto <code>-maxtime 20m</code>, feroxbuster <code>--time-limit 45m</code>, ffuf vhost <code>-maxtime 900</code></td>
+<td>One slow web port no longer holds the whole run</td>
+</tr>
+<tr>
+<td>Global patterns (<code>global.toml</code>)</td>
+<td>Anonymous/guest access allowed, directory listing, SMBv1, SMB signing not required, PUT/DELETE allowed, risky methods, WebDAV, <code>no_root_squash</code>, X11 access, credential-looking strings, private-key material, &quot;default credentials&quot; mentions</td>
+<td>One <code>_patterns.log</code> line whichever plugin saw it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tested against local mock services (a site with <code>.git/HEAD</code>, <code>.env</code> and <code>web.config</code>; a catch-all 200 site, which produced no false hits; a closed PostgreSQL port for the command path) and by regenerating the overview over the mock results.</p>
+<p>The enabled screenshot plugin loads each web start page in Chromium, which can follow redirects and fetch third-party assets. Verify that behavior remains in scope. Password guessing or spraying and NFS mounting are outside this automatic enumeration set. Your extended <code>snmpwalk</code> plugin is unchanged; the community plugin complements it. Both SNMP plugins need udp/161 to be found: run AutoRecon with <code>sudo</code> (or <code>autorecon-exam --udp</code>).</p>
+<h3 id="output-layout-one-folder-per-box-10-december-2026">Output layout: one folder per box (10 December 2026)</h3>
+<p><code>config.toml</code> now writes results into the directory you run from, in a single folder:</p>
+<pre><button class="copy" type="button">copy</button><code>cd ~/exam/boxes/10.10.10.5 &amp;&amp; autorecon 10.10.10.5
+#  -&gt;  ./Scan_Results/   scans, the port folders, xml/, and every report file
+</code></pre>
+<p>Four settings do it: <code>output = '.'</code>, <code>single-target = true</code>, <code>only-scans-dir = true</code> and <code>results-dir-name = 'Scan_Results'</code>. The last is a local addition; stock AutoRecon hardcodes <code>scans</code>. Work one box per directory, because single-target mode means the run owns the directory it is started in.</p>
+<p>Three changes to AutoRecon itself support that layout, and four to the report plugins:</p>
+<ul>
+<li><code>--results-dir-name</code> added as a configurable key, default <code>scans</code>, so nothing changes unless it is set.</li>
+<li><code>--single-target</code> and <code>--only-scans-dir</code> became negatable (<code>--no-single-target</code>, <code>--no-only-scans-dir</code>). Stock AutoRecon declares every boolean <code>store_true</code>, which means a <code>true</code> in <code>config.toml</code> can never be cleared for one run; <code>autorecon-exam</code> needs exactly that.</li>
+<li><code>--only-scans-dir</code> now also points <code>basedir</code> at the results folder, and keeps <code>notes.txt</code>, <code>local.txt</code> and <code>proof.txt</code>, which stock AutoRecon drops entirely under that flag. Report output lands with the scans instead of beside them.</li>
+<li><code>reporting-triage</code>, <code>reporting-names</code>, <code>reporting-sysreptor</code> and <code>engagement-overview</code> took the per-target base from <code>dirname(scandir)</code>; they now use <code>target.basedir</code>, and the paths they print inside the generated pages follow the real folder name instead of a hardcoded <code>scans/</code>.</li>
+</ul>
+<p><code>autorecon-exam</code> is unaffected. It passes <code>--no-single-target --no-only-scans-dir --results-dir-name scans</code>, so its evidence tree stays <code>&lt;out&gt;/&lt;IP&gt;/scans/...</code> with <code>&lt;out&gt;/&lt;IP&gt;/_triage.md</code>, which is what this guide and the SysReptor import expect.</p>
+<p>Verified on 10 December against localhost: a scan whose run directory held <code>Scan_Results</code> and nothing else, and a report-only run in each mode, where the stock tree reproduced exactly.</p>
+<p><strong><code>sudo autorecon</code> needs the same engine, or neither half.</strong> Root has its own config, its own plugins directory and, on Kali, its own copy of the package under <code>/usr/lib/python3/dist-packages</code>. The two settings <code>only-scans-dir</code> and <code>results-dir-name</code> are the reason the config must never be synced to root on its own: an engine that does not know <code>results-dir-name</code> ignores it and leaves <code>basedir</code> above the results folder, so the report files land beside it instead of in it. Install both together:</p>
+<pre><button class="copy" type="button">copy</button><code class="language-bash">sudo OSCP-Tools/Super-AutoRecon/install.sh --root
+</code></pre>
+<p>Since 10 December 2026 this is the Super-AutoRecon fork, which carries the layout changes in its own engine rather than as a patch over upstream 2.0.36. The command backs the originals up under <code>/root/.local/share/AutoRecon/package-backup-&lt;date&gt;/</code>, replaces the five engine files and the two <code>.toml</code> files, then refreshes root's plugins, config and wordlists and makes them root-owned. Those files still belong to the <code>autorecon</code> package, so upgrading that package reverts them; re-check with <code>sudo autorecon --help | grep -c results-dir-name</code>.</p>
+<h2 id="per-plugin-review">Per-plugin review</h2>
+<p>The following entries explain the <strong>92 files in the November 9 snapshot</strong>. The JSON provides source expressions for that snapshot; its hashes and line numbers can be stale after edits. See the <a href="field-autorecon-current.html">current additions and inventory</a> for all current source files. Computed Python expressions in the JSON are evidence, not copy-paste commands. A fallback should answer the same narrow question.</p>
+<h3 id="bruteforce-ftp-bruteforce-ftp">Bruteforce FTP (<code>bruteforce-ftp</code>)</h3>
+<p>Writes Hydra/Medusa FTP credential-guessing suggestions; it does not run them.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>ftp</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Bruteforce logins: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Suggestions can cause lockouts and high traffic. No automatic guessing occurs in this plugin, but generated commands are not permission to run it.</p>
+<p><strong>Fallback:</strong> Validate one known authorized credential manually with the protocol client. Only plan credential guessing after reviewing scope, policy and lockout behavior.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/bruteforce-ftp.py</code> · SHA-256 <code>bb9b3682d7444db4f800751eb9d7de2704e8ed9879f6efc72599b9ff7dce5e8d</code></p>
+<h3 id="bruteforce-http-bruteforce-http">Bruteforce HTTP (<code>bruteforce-http</code>)</h3>
+<p>Writes HTTP authentication/form guessing examples requiring manual adaptation; it does not run them.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>http</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Credential bruteforcing commands (don't run these without modifying them): These are not automatically run.</p>
+<p><strong>Cautions:</strong> Suggestions can cause lockouts and high traffic. No automatic guessing occurs in this plugin, but generated commands are not permission to run it.</p>
+<p><strong>Fallback:</strong> Validate one known authorized credential manually with the protocol client. Only plan credential guessing after reviewing scope, policy and lockout behavior.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/bruteforce-http.py</code> · SHA-256 <code>50286ba376530a2fa99e4db2fc9c6b5b633a377c18a1ff1fa718d309add48548</code></p>
+<h3 id="bruteforce-rdp-bruteforce-rdp">Bruteforce RDP (<code>bruteforce-rdp</code>)</h3>
+<p>Writes Hydra/Medusa RDP credential-guessing suggestions; it does not run them.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>rdp</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Bruteforce logins: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Suggestions can cause lockouts and high traffic. No automatic guessing occurs in this plugin, but generated commands are not permission to run it.</p>
+<p><strong>Fallback:</strong> Validate one known authorized credential manually with the protocol client. Only plan credential guessing after reviewing scope, policy and lockout behavior.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/bruteforce-rdp.py</code> · SHA-256 <code>b86eecebd9ec749d6210c35fe74b6d414aef876175dee50cc5f6e95aef19bf63</code></p>
+<h3 id="bruteforce-smb-bruteforce-smb">Bruteforce SMB (<code>bruteforce-smb</code>)</h3>
+<p>Writes a legacy CrackMapExec SMB guessing command; it does not run it.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>active-directory</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Bruteforce SMB These are not automatically run.</p>
+<p><strong>Cautions:</strong> Generated command uses legacy crackmapexec, which is not installed here; nxc options require a separate review. Suggestions can cause lockouts and high traffic. No automatic guessing occurs in this plugin, but generated commands are not permission to run it.</p>
+<p><strong>Fallback:</strong> Validate one known authorized credential manually with the protocol client. Only plan credential guessing after reviewing scope, policy and lockout behavior.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/bruteforce-smb.py</code> · SHA-256 <code>f080b7efd8fd0cc5b2cd571e11e2e3efb116a7da83f44b49163e02393fd3fe23</code></p>
+<h3 id="bruteforce-ssh-bruteforce-ssh">Bruteforce SSH (<code>bruteforce-ssh</code>)</h3>
+<p>Writes Hydra/Medusa SSH guessing suggestions; it does not run them.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>ssh</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Bruteforce logins: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Suggestions can cause lockouts and high traffic. No automatic guessing occurs in this plugin, but generated commands are not permission to run it.</p>
+<p><strong>Fallback:</strong> Validate one known authorized credential manually with the protocol client. Only plan credential guessing after reviewing scope, policy and lockout behavior.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/bruteforce-ssh.py</code> · SHA-256 <code>e2467a3877ad0184727d00e8344b6bc861a43fd0331441bfe5d867bb379367c6</code></p>
+<h3 id="known-security-known-security">Known Security (<code>known-security</code>)</h3>
+<p>Fetches /.well-known/security.txt to identify published security-contact information.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>http</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">curl -sSikf {http_scheme}://{addressv6}:{port}/.well-known/security.txt
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use curl manually on /.well-known/security.txt or inspect it in the browser.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/curl-known-security.py</code> · SHA-256 <code>e605e63a86c8a4c40b06a602def1ee388a7885a6713e0a790e92ec60b74089cd</code></p>
+<h3 id="curl-robots-curl-robots">Curl Robots (<code>curl-robots</code>)</h3>
+<p>Fetches /robots.txt for disclosed paths and crawler directives.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>http</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">curl -sSikf {http_scheme}://{addressv6}:{port}/robots.txt
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use curl manually on /robots.txt; treat entries as clues, not authorization.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/curl-robots.py</code> · SHA-256 <code>55f943d487b70a5956a469bafd55018d4ac68372a009da7edba9a9ca36954ba1</code></p>
+<h3 id="curl-curl">Curl (<code>curl</code>)</h3>
+<p>Fetches response headers and body for the configured HTTP path.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>http</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">'curl -sSik {http_scheme}://{addressv6}:{port}' + self.get_option('path')
+</code></pre>
+<p><strong>Options:</strong> <code>--curl.path</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use curl -i or browser developer tools for one scoped URL.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/curl.py</code> · SHA-256 <code>0b3ffcae27764fb1540547bba4089d5436d53cdd97426c73d5618befffcb48b2</code></p>
+<h3 id="directory-buster-dirbuster">Directory Buster (<code>dirbuster</code>)</h3>
+<p>Runs the selected web-content discovery tool against wordlist paths and extensions; may recurse or follow redirects.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>long</code>, <code>http</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">'feroxbuster -u {http_scheme}://{addressv6}:{port}/ -t ' + str(self.get_option('threads')) + ' -w ' + wordlist + ' -x &quot;' + self.get_option('ext') + '&quot; -v -k ' + ('' if self.get_option('recursive') else '-n ') + '-q -e -r -o &quot;{scandir}/{protocol}_{port}_{http_scheme}_feroxbuster_' + name + '.txt&quot;' + (' ' + self.get_option('extras') if self.get_option('extras') else '') / 'gobuster dir -u {http_scheme}://{addressv6}:{port}/ -t ' + str(self.get_option('threads')) + ' -w ' + wordlist + ' -e -k -x &quot;' + self.get_option('ext') + '&quot; -z -r -o &quot;{scandir}/{protocol}_{port}_{http_scheme}_gobuster_' + name + '.txt&quot;' + (' ' + self.get_option('extras') if self.get_option('extras') else '') / 'dirsearch -u {http_scheme}://{address}:{port}/ -t ' + str(self.get_option('threads')) + ' -e &quot;' + self.get_option('ext') + '&quot; -f -q -F ' + ('-r ' if self.get_option('recursive') else '') + '-w ' + wordlist + ' --format=plain -o &quot;{scandir}/{protocol}_{port}_{http_scheme}_dirsearch_' + name + '.txt&quot;' + (' ' + self.get_option('extras') if self.get_option('extras') else '') / 'ffuf -u {http_scheme}://{addressv6}:{port}/FUZZ -t ' + str(self.get_option('threads')) + ' -w ' + wordlist + ' -e &quot;' + dot_extensions + '&quot; -v -r ' + ('-recursion ' if self.get_option('recursive') else '') + '-noninteractive' + (' ' + self.get_option('extras') if self.get_option('extras') else '') + ' | tee {scandir}/{protocol}_{port}_{http_scheme}_ffuf_' + name + '.txt' / 'dirb {http_scheme}://{addressv6}:{port}/ ' + wordlist + ' -l ' + ('' if self.get_option('recursive') else '-r ') + '-S -X &quot;,' + dot_extensions + '&quot; -f -o &quot;{scandir}/{protocol}_{port}_{http_scheme}_dirb_' + name + '.txt&quot;' + (' ' + self.get_option('extras') if self.get_option('extras') else '')
+</code></pre>
+<p><strong>Manual suggestions:</strong> (feroxbuster) Multi-threaded recursive directory/file enumeration for web servers using various wordlists:; (gobuster v3) Multi-threaded directory/file enumeration for web servers using various wordlists:; (dirsearch) Multi-threaded recursive directory/file enumeration for web servers using various wordlists:; (ffuf) Multi-threaded recursive directory/file enumeration for web servers using various wordlists:; (dirb) Recursive directory/file enumeration for web servers using various wordlists: These are not automatically run.</p>
+<p><strong>Options:</strong> <code>--dirbuster.tool</code>, <code>--dirbuster.wordlist</code>, <code>--dirbuster.threads</code>, <code>--dirbuster.ext</code>, <code>--dirbuster.recursive</code>, <code>--dirbuster.extras</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> Recursion, extensions, multiple wordlists and redirects can expand traffic substantially. --dirbuster.extras injects additional tool options and must be reviewed separately.</p>
+<p><strong>Fallback:</strong> Use a single familiar ffuf, Gobuster or Feroxbuster invocation with a small wordlist, low concurrency and no cross-host redirect following.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/dirbuster.py</code> · SHA-256 <code>fb6e46939fd7399051deaf91a9bfe734f281e0fc679d8e3a0bdfceb9987a8107</code></p>
+<h3 id="dns-reverse-lookup-dns-reverse-lookup">DNS Reverse Lookup (<code>dns-reverse-lookup</code>)</h3>
+<p>Asks the target DNS server for the target address PTR record.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>dns</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">dig -p {port} -x {address} @{address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use dig -x against the intended scoped resolver.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/dns-reverse-lookup.py</code> · SHA-256 <code>33a0da64ecbb67c5bf6f9f5f1422f71778606ea53885e798a18c0e360806f760</code></p>
+<h3 id="dns-zone-transfer-dns-zone-transfer">DNS Zone Transfer (<code>dns-zone-transfer</code>)</h3>
+<p>Attempts DNS AXFR; when a domain is configured it also asks for that zone.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>dns</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">dig AXFR -p {port} @{address} / 'dig AXFR -p {port} @{address} ' + self.get_global('domain') / dig AXFR -p {port} @{address} {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use one explicitly named dig AXFR request after confirming that zone is in scope.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/dns-zone-transfer.py</code> · SHA-256 <code>594f93c0d1a69511b510fc2bfbb97f8b9fc4d21e85972b23d681c2c7c7dcbc10</code></p>
+<h3 id="dnsrecon-bruteforce-subdomains-dnsrecon-brute">DnsRecon Bruteforce Subdomains (<code>dnsrecon-brute</code>)</h3>
+<p>Writes a dnsrecon subdomain wordlist-enumeration suggestion; it does not run it.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>long</code>, <code>dns</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Use dnsrecon to bruteforce subdomains of a DNS domain. These are not automatically run.</p>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use dig on known scoped names before a small deliberate DNS wordlist test.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/dnsrecon-subdomain-bruteforce.py</code> · SHA-256 <code>52fd43ef26f11b26759907e7d3736b09d1afd7e6bec967611dbd72e93e5aad25</code></p>
+<h3 id="dnsrecon-default-scan-dnsrecon">DnsRecon Default Scan (<code>dnsrecon</code>)</h3>
+<p>Runs dnsrecon against the configured domain and target DNS server; otherwise leaves a manual suggestion.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>dns</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">'dnsrecon -n {address} -d ' + self.get_global('domain') + ' 2&gt;&amp;1'
+</code></pre>
+<p><strong>Manual suggestions:</strong> Use dnsrecon to automatically query data from the DNS server. You must specify the target domain name. These are not automatically run.</p>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Query A/AAAA/MX/NS/SOA records individually with dig against the scoped resolver.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/dnsrecon.py</code> · SHA-256 <code>8c819c9fe66533d6d5b0e3fd9a2c038e8a5ec78b113b3fbe6c58d69e9c38a7f7</code></p>
+<h3 id="enum4linux-enum4linux">Enum4Linux (<code>enum4linux</code>)</h3>
+<p>Runs the selected enum4linux or enum4linux-ng enumeration bundle for SMB/LDAP/NetBIOS information.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>active-directory</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">enum4linux -a -M -l -d {address} 2&gt;&amp;1 / enum4linux-ng -A -d -v {address} 2&gt;&amp;1
+</code></pre>
+<p><strong>Options:</strong> <code>--enum4linux.tool</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use smbclient for share listing and individual rpcclient/ldapsearch queries.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/enum4linux.py</code> · SHA-256 <code>7571d35dfd34b92aea36a3f0f4d5e44f720f6c12b8b5a7167c13d3121d72a5e8</code></p>
+<h3 id="get-arch-get-arch">get-arch (<code>get-arch</code>)</h3>
+<p>Uses Impacket RPC architecture probing to distinguish endpoint architecture.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>rpc</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">impacket-getArch -target {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Check the known target OS/architecture from existing evidence; RPC architecture alone does not establish OS build.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/get-arch.py</code> · SHA-256 <code>96db6974cebd6a8c457897cc91dc860db983e629bdd7504217c94bd148cc3d46</code></p>
+<h3 id="ldap-search-ldap-search">LDAP Search (<code>ldap-search</code>)</h3>
+<p>Writes an authenticated ldapsearch example with placeholder credentials and base DN; no automatic LDAP dump.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>ldap</code>, <code>active-directory</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> ldapsearch command (modify before running): These are not automatically run.</p>
+<p><strong>Cautions:</strong> Generated suggestion contains | tee &gt; output and placeholders. Treat it as an outdated sketch; use valid tee syntax and a prompted password.</p>
+<p><strong>Fallback:</strong> Use ldapsearch with -W for prompted password and a specific base/filter; fix the generated tee redirection before adapting it.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/ldap-search.py</code> · SHA-256 <code>4a60721fd146aa7e85173b9bdb8975091185532f5a159f68dcbb0b6b3f64355f</code></p>
+<h3 id="lookupsid-lookupsid">lookupsid (<code>lookupsid</code>)</h3>
+<p>Writes an Impacket SID lookup suggestion for a chosen identity; no automatic execution.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>active-directory</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Lookup SIDs These are not automatically run.</p>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use scoped ldapsearch for known identities or a deliberate Impacket lookupsid query.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/lookup-sid.py</code> · SHA-256 <code>6991d4ba210fdeadc9deef5a9e98d78e2ec019dfc8970f285cfbcd1412ec8484</code></p>
+<h3 id="nbtscan-nbtscan">nbtscan (<code>nbtscan</code>)</h3>
+<p>Queries NetBIOS names and related host information from the target address.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>netbios</code>, <code>active-directory</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nbtscan -rvh {ipaddress} 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use a targeted nmblookup query or previously gathered SMB identity evidence.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nbtscan.py</code> · SHA-256 <code>b7bc747c3119feb87a11fc7ed639d77338133f9b09293abd30eb535fa9127d95</code></p>
+<h3 id="nikto-nikto">nikto (<code>nikto</code>)</h3>
+<p>Runs a web-server test set with an exclusion-style tuning string; a broader untuned command is also suggested.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>long</code>, <code>http</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nikto -ask=no -Tuning=x4567890ac -nointeractive -host {http_scheme}://{address}:{port} 2&gt;&amp;1 | tee &quot;{scandir}/{protocol}_{port}_{http_scheme}_nikto.txt&quot;
+</code></pre>
+<p><strong>Manual suggestions:</strong> (nikto) old but generally reliable web server enumeration tool: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Automatic tuning and the suggested untuned command differ. Do not assume that manually copying its suggestion repeats the same checks.</p>
+<p><strong>Fallback:</strong> Inspect a chosen URL in Burp Community Repeater or curl; use individually understood checks.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nikto.py</code> · SHA-256 <code>37921762bd6ea52f3e9f9561d058efa3b7607d2a93af29a19f097bd2f44ef014</code></p>
+<h3 id="nmap-ajp-nmap-ajp">Nmap AJP (<code>nmap-ajp</code>)</h3>
+<p>Runs Nmap NSE checks for AJP service and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>ajp</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(ajp-* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_ajp_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_ajp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for AJP service and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-ajp.py</code> · SHA-256 <code>5990a453b425dc7c13feabead27199de5ed66828924603ddfc62bdd8c5865c8a</code></p>
+<h3 id="nmap-cassandra-nmap-cassandra">Nmap Cassandra (<code>nmap-cassandra</code>)</h3>
+<p>Runs Nmap NSE checks for Cassandra database and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>cassandra</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(cassandra* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_cassandra_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_cassandra_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for Cassandra database and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-cassandra.py</code> · SHA-256 <code>91fd89a5d8608d27dc95cb53cc1b243748c9e71128941797b3bed509be20d6ab</code></p>
+<h3 id="nmap-cups-nmap-cups">Nmap CUPS (<code>nmap-cups</code>)</h3>
+<p>Runs Nmap NSE checks for CUPS printing and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>cups</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(cups* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_cups_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_cups_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for CUPS printing and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-cups.py</code> · SHA-256 <code>ece70e90404162c0394431fcd2c5f738e775e88b4e5e9f97e3855310fa33389f</code></p>
+<h3 id="nmap-distccd-nmap-distccd">Nmap distccd (<code>nmap-distccd</code>)</h3>
+<p>Runs Nmap NSE checks for DistCC command-execution vulnerability. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>distccd</code> · <strong>Review:</strong> <code>avoid-automatic-execution</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,distcc-cve2004-2687&quot; --script-args=&quot;distcc-cve2004-2687.cmd=id&quot; -oN &quot;{scandir}/{protocol}_{port}_distcc_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_distcc_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Automatically requests remote command execution (cmd=id). Exclude from an exam enumeration profile; this is not a passive version check.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for DistCC command-execution vulnerability.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-distccd.py</code> · SHA-256 <code>6a72e628e5a6a940be63392529a551c4603c5de613359b07d4f6381716f4bc12</code></p>
+<h3 id="nmap-dns-nmap-dns">Nmap DNS (<code>nmap-dns</code>)</h3>
+<p>Runs Nmap NSE checks for DNS and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>dns</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(dns* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_dns_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_dns_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for DNS and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-dns.py</code> · SHA-256 <code>507cdc99804193b9e2b1e64c145dba398c84e199c739bee357cfe665c42e5a7b</code></p>
+<h3 id="nmap-finger-nmap-finger">Nmap finger (<code>nmap-finger</code>)</h3>
+<p>Runs Nmap NSE checks for Finger user-information. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>finger</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,finger&quot; -oN &quot;{scandir}/{protocol}_{port}_finger_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_finger_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for Finger user-information.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-finger.py</code> · SHA-256 <code>5c8bb3a866db115472c8645882804985c49702d17695ce7ab2b0d04d94ba17d6</code></p>
+<h3 id="nmap-ftp-nmap-ftp">Nmap FTP (<code>nmap-ftp</code>)</h3>
+<p>Runs Nmap NSE checks for FTP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>ftp</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(ftp* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_ftp_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_ftp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for FTP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-ftp.py</code> · SHA-256 <code>3ad0a09fc8639153fbf8fa23a08d79c38e356e10be5044e135c2eddc174e7ab7</code></p>
+<h3 id="nmap-http-nmap-http">Nmap HTTP (<code>nmap-http</code>)</h3>
+<p>Runs Nmap NSE checks for HTTP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>http</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(http* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or http-slowloris* or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_{http_scheme}_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_{http_scheme}_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for HTTP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-http.py</code> · SHA-256 <code>4a93026e3950b5f4a20298fa7a67543e7aa6b5b2a55428632ed8553d3be60849</code></p>
+<h3 id="nmap-imap-nmap-imap">Nmap IMAP (<code>nmap-imap</code>)</h3>
+<p>Runs Nmap NSE checks for IMAP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>imap</code>, <code>email</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(imap* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_imap_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_imap_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for IMAP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-imap.py</code> · SHA-256 <code>136519793275f4a8b338c7c254da3070770e963e716ec1a2517bca668124a8fb</code></p>
+<h3 id="nmap-irc-nmap-irc">Nmap IRC (<code>nmap-irc</code>)</h3>
+<p>Runs Nmap NSE checks for IRC information plus UnrealIRCd backdoor. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>irc</code> · <strong>Review:</strong> <code>avoid-automatic-execution</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV --script irc-botnet-channels,irc-info,irc-unrealircd-backdoor -oN &quot;{scandir}/{protocol}_{port}_irc_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_irc_nmap.xml&quot; -p {port} {address}
+</code></pre>
+<p><strong>Cautions:</strong> Automatically includes irc-unrealircd-backdoor. Exclude this automatic exploitation-capable check.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for IRC information plus UnrealIRCd backdoor.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-irc.py</code> · SHA-256 <code>6a8cb244e0fde7c046eed12865fdde4aba9a772782d7cadfaa7f97516f1e30c9</code></p>
+<h3 id="nmap-kerberos-nmap-kerberos">Nmap Kerberos (<code>nmap-kerberos</code>)</h3>
+<p>Runs Nmap NSE checks for Kerberos username existence. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>kerberos</code>, <code>active-directory</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">'nmap {nmap_extra} -sV -p {port} --script=&quot;banner,krb5-enum-users&quot; --script-args krb5-enum-users.realm=&quot;' + self.get_global('domain') + '&quot;,userdb=&quot;' + self.get_global('username-wordlist') + '&quot; -oN &quot;{scandir}/{protocol}_{port}_kerberos_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_kerberos_nmap.xml&quot; {address}' / nmap {nmap_extra} -sV -p {port} --script=&quot;banner,krb5-enum-users&quot; -oN &quot;{scandir}/{protocol}_{port}_kerberos_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_kerberos_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Automatically enumerates candidate usernames. Review wordlist, request volume and environment-specific lockout behavior before use.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for Kerberos username existence.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-kerberos.py</code> · SHA-256 <code>fa5d8dd47a7ba2ed3509191f71aba22e5aa5186700a2db92e06ddb798a152c47</code></p>
+<h3 id="nmap-ldap-nmap-ldap">Nmap LDAP (<code>nmap-ldap</code>)</h3>
+<p>Runs Nmap NSE checks for LDAP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>ldap</code>, <code>active-directory</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(ldap* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_ldap_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_ldap_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for LDAP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-ldap.py</code> · SHA-256 <code>3af6b988beb6b6fde6b0553aae9a117642c65037b652b2d6ffade7da854f412d</code></p>
+<h3 id="nmap-mongodb-nmap-mongodb">Nmap MongoDB (<code>nmap-mongodb</code>)</h3>
+<p>Runs Nmap NSE checks for MongoDB and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>databases</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(mongodb* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_mongodb_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_mongodb_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for MongoDB and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-mongodb.py</code> · SHA-256 <code>4988eabf8e064fd3c2cc4ccb3b8b7d68cd69eaacf8ef3fb825ff044f097bd61e</code></p>
+<h3 id="nmap-mountd-nmap-mountd">Nmap Mountd (<code>nmap-mountd</code>)</h3>
+<p>Runs Nmap NSE checks for NFS mount/export. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>nfs</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,nfs* and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_mountd_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_mountd_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for NFS mount/export.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-mountd.py</code> · SHA-256 <code>2aec12bac187c141d128db35462e1d0f272f4fe10e96106d4b8151c74437b7e3</code></p>
+<h3 id="nmap-msrpc-nmap-msrpc">Nmap MSRPC (<code>nmap-msrpc</code>)</h3>
+<p>Runs Nmap NSE checks for MSRPC and RPC endpoint. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>rpc</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,msrpc-enum,rpc-grind,rpcinfo&quot; -oN &quot;{scandir}/{protocol}_{port}_rpc_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_rpc_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for MSRPC and RPC endpoint.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-msrpc.py</code> · SHA-256 <code>4c5888ba57e6e6c43927cbb07dc8510e0740853d6f0767102b5f3a288ac0d25a</code></p>
+<h3 id="nmap-mssql-nmap-mssql">Nmap MSSQL (<code>nmap-mssql</code>)</h3>
+<p>Runs Nmap NSE checks for Microsoft SQL Server and TLS with sa/sa credentials. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>databases</code> · <strong>Review:</strong> <code>review-intrusive-feature</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(ms-sql* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; --script-args=&quot;mssql.instance-port={port},mssql.username=sa,mssql.password=sa&quot; -oN &quot;{scandir}/{protocol}_{port}_mssql_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_mssql_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Manual suggestions:</strong> (sqsh) interactive database shell: These are not automatically run.</p>
+<p><strong>Cautions:</strong> The plugin supplies sa/sa credentials to an entire script set, producing unrequested authentication attempts. Review each script and credential use. NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for Microsoft SQL Server and TLS with sa/sa credentials.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-mssql.py</code> · SHA-256 <code>b466e527a0b6d5aa95d15cbd722a5d3085fa3aa7d5d61de521010e2345fd7d32</code></p>
+<h3 id="nmap-multicast-dns-nmap-multicast-dns">Nmap Multicast DNS (<code>nmap-multicast-dns</code>)</h3>
+<p>Runs Nmap NSE checks for DNS and TLS for a service identified as multicast DNS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>dns</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(dns* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_multicastdns_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_multicastdns_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for DNS and TLS for a service identified as multicast DNS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-multicast-dns.py</code> · SHA-256 <code>ad123a550c7c61861f62d80e05ad383f291102cd77eff1d47503e498d76f23fb</code></p>
+<h3 id="nmap-mysql-nmap-mysql">Nmap MYSQL (<code>nmap-mysql</code>)</h3>
+<p>Runs Nmap NSE checks for MySQL and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>databases</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(mysql* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_mysql_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_mysql_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Manual suggestions:</strong> (sqsh) interactive database shell: These are not automatically run.</p>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for MySQL and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-mysql.py</code> · SHA-256 <code>f32a9310dbd49ea547d0102cebe0f8e9381b87fc6fb6ebe906fd7807d7f2a354</code></p>
+<h3 id="nmap-nfs-nmap-nfs">Nmap NFS (<code>nmap-nfs</code>)</h3>
+<p>Runs Nmap NSE checks for NFS and RPC. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>nfs</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(rpcinfo or nfs*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_nfs_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_nfs_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for NFS and RPC.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-nfs.py</code> · SHA-256 <code>f7995ad69a22b26846dc6f211281a97c0e9b6c2a09afd368f39b297405ee2d52</code></p>
+<h3 id="nmap-nntp-nmap-nntp">Nmap NNTP (<code>nmap-nntp</code>)</h3>
+<p>Runs Nmap NSE checks for NNTP NTLM information. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>nntp</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,nntp-ntlm-info&quot; -oN &quot;{scandir}/{protocol}_{port}_nntp_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_nntp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for NNTP NTLM information.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-nntp.py</code> · SHA-256 <code>6d7edefaec60b43467458c71c9794b73b3658c64d79b695a5f36546d7b6913ae</code></p>
+<h3 id="nmap-ntp-nmap-ntp">Nmap NTP (<code>nmap-ntp</code>)</h3>
+<p>Runs Nmap NSE checks for NTP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>ntp</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(ntp* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_ntp_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_ntp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for NTP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-ntp.py</code> · SHA-256 <code>458c210aad1e98e53bcc31bfbf7e3599c0e7212a5b2327158e4f6d9724a72022</code></p>
+<h3 id="nmap-oracle-nmap-oracle">Nmap Oracle (<code>nmap-oracle</code>)</h3>
+<p>Runs Nmap NSE checks for Oracle listener and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>databases</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(oracle* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_oracle_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_oracle_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Manual suggestions:</strong> Brute-force SIDs using Nmap: These are not automatically run.</p>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for Oracle listener and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-oracle.py</code> · SHA-256 <code>d6adfe735cadd5c70dbf429d3b219c2ba96acb87e439b42124bccdb9f2408df4</code></p>
+<h3 id="nmap-pop3-nmap-pop3">Nmap POP3 (<code>nmap-pop3</code>)</h3>
+<p>Runs Nmap NSE checks for POP3 and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>pop3</code>, <code>email</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(pop3* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_pop3_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_pop3_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for POP3 and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-pop3.py</code> · SHA-256 <code>1fb181e9139ec0e4a6b7bae8556e44bee35db5fd8b38a3a1177a303172ed2373</code></p>
+<h3 id="nmap-rdp-nmap-rdp">Nmap RDP (<code>nmap-rdp</code>)</h3>
+<p>Runs Nmap NSE checks for RDP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>rdp</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(rdp* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_rdp_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_rdp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for RDP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-rdp.py</code> · SHA-256 <code>4e4e0582f4c513d9fd6588a05860a943813b6dee487971a3aeea091b74e6ebb4</code></p>
+<h3 id="nmap-redis-nmap-redis">Nmap Redis (<code>nmap-redis</code>)</h3>
+<p>Runs Nmap NSE checks for Redis INFO. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>redis</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,redis-info&quot; -oN &quot;{scandir}/{protocol}_{port}_redis_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_redis_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for Redis INFO.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-redis.py</code> · SHA-256 <code>7d9e83544fa63486ef65d1cc3bb6269eef7cefa201a5f59c99a4bec5295f1866</code></p>
+<h3 id="nmap-rmi-nmap-rmi">Nmap RMI (<code>nmap-rmi</code>)</h3>
+<p>Runs Nmap NSE checks for RMI registry and class-loader vulnerability. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>rmi</code> · <strong>Review:</strong> <code>review-intrusive-feature</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,rmi-vuln-classloader,rmi-dumpregistry&quot; -oN &quot;{scandir}/{protocol}_{port}_rmi_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_rmi_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> rmi-vuln-classloader is an active vulnerability probe. Review exact NSE source and behavior before use; omit from conservative automatic enumeration.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for RMI registry and class-loader vulnerability.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-rmi.py</code> · SHA-256 <code>6708265f3e45c70046f22722777e2a3e78d312018db1caa9beb3148cbdeca07f</code></p>
+<h3 id="nmap-rsync-nmap-rsync">Nmap Rsync (<code>nmap-rsync</code>)</h3>
+<p>Runs Nmap NSE checks for rsync and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>rsync</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(rsync* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_rsync_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_rsync_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for rsync and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-rsync.py</code> · SHA-256 <code>7b2f6ab45a78d2867612a7748ddcdb25cd605187e8ec3dd5d7acb277dd948d79</code></p>
+<h3 id="nmap-sip-nmap-sip">Nmap SIP (<code>nmap-sip</code>)</h3>
+<p>Runs Nmap NSE checks for SIP methods and user enumeration. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>sip</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,sip-enum-users,sip-methods&quot; -oN &quot;{scandir}/{protocol}_{port}_sip_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_sip_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for SIP methods and user enumeration.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-sip.py</code> · SHA-256 <code>fcd71388f5c3369f78c598dde98e7bf6e81d17b4cbc196bc055e17156e82c15c</code></p>
+<h3 id="nmap-smb-nmap-smb">Nmap SMB (<code>nmap-smb</code>)</h3>
+<p>Runs Nmap NSE checks for SMB/NetBIOS and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>smb</code>, <code>active-directory</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(nbstat or smb* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_smb_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_smb_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for SMB/NetBIOS and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-smb.py</code> · SHA-256 <code>dd33e29f5d31c0207dc89bdd5ffed8631b02621c541e1a6a6071b0ec2b74f6a3</code></p>
+<h3 id="nmap-smtp-nmap-smtp">Nmap SMTP (<code>nmap-smtp</code>)</h3>
+<p>Runs Nmap NSE checks for SMTP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>smtp</code>, <code>email</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(smtp* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_smtp_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_smtp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for SMTP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-smtp.py</code> · SHA-256 <code>ef7f7d6c4208dce88ba51350c4d7607164047067ad548c1b8249a04fc6f5f0b3</code></p>
+<h3 id="nmap-snmp-nmap-snmp">Nmap SNMP (<code>nmap-snmp</code>)</h3>
+<p>Runs Nmap NSE checks for SNMP and TLS. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>snmp</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(snmp* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; -oN &quot;{scandir}/{protocol}_{port}_snmp-nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_snmp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for SNMP and TLS.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-snmp.py</code> · SHA-256 <code>e71f175e3394f9c8731a1924feaa061dd15773e3df4e90873cbcd5d706d06c8a</code></p>
+<h3 id="nmap-ssh-nmap-ssh">Nmap SSH (<code>nmap-ssh</code>)</h3>
+<p>Runs Nmap NSE checks for SSH algorithms, host keys and authentication methods. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>ssh</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,ssh2-enum-algos,ssh-hostkey,ssh-auth-methods&quot; -oN &quot;{scandir}/{protocol}_{port}_ssh_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_ssh_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for SSH algorithms, host keys and authentication methods.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-ssh.py</code> · SHA-256 <code>7a43dcbe111a6b623ffb195fc17b82afda945125027b2074fecaf68609600d1d</code></p>
+<h3 id="nmap-telnet-nmap-telnet">Nmap Telnet (<code>nmap-telnet</code>)</h3>
+<p>Runs Nmap NSE checks for Telnet encryption and NTLM information. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>telnet</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,telnet-encryption,telnet-ntlm-info&quot; -oN &quot;{scandir}/{protocol}_{port}_telnet-nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_telnet_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for Telnet encryption and NTLM information.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-telnet.py</code> · SHA-256 <code>03b9c84e21d5ca52d0c9789b8f68c36c4deccd30fbc070c0ea427a3a44bae59f</code></p>
+<h3 id="nmap-tftp-nmap-tftp">Nmap TFTP (<code>nmap-tftp</code>)</h3>
+<p>Runs Nmap NSE checks for TFTP filename enumeration. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>tftp</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,tftp-enum&quot; -oN &quot;{scandir}/{protocol}_{port}_tftp-nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_tftp_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for TFTP filename enumeration.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-tftp.py</code> · SHA-256 <code>1311193cf8bdb9ea867b4e962882460beaaca347bdec9c7db39af9427c27b296</code></p>
+<h3 id="nmap-vnc-nmap-vnc">Nmap VNC (<code>nmap-vnc</code>)</h3>
+<p>Runs Nmap NSE checks for VNC/RealVNC and TLS with unsafe=1. The exact automatic command template is included below.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>vnc</code> · <strong>Review:</strong> <code>avoid-automatic-execution</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;banner,(vnc* or realvnc* or ssl*) and not (exploit or intrusive or brute or broadcast or dos or external or fuzzer)&quot; --script-args=&quot;unsafe=1&quot; -oN &quot;{scandir}/{protocol}_{port}_vnc_nmap.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_vnc_nmap.xml&quot; {address}
+</code></pre>
+<p><strong>Cautions:</strong> unsafe=1 explicitly enables unsafe script behavior; the selected wildcard expands with the installed NSE database. Exclude automatic use. NSE wildcards expand according to the installed script database. Excluding brute/broadcast/dos/external/fuzzer does not exclude all exploit, intrusive, auth or vuln behavior. Review the expanded script list and source.</p>
+<p><strong>Fallback:</strong> Use manual Nmap -sV on the identified port with no scripts first; add only individually reviewed, explicitly named NSE scripts for VNC/RealVNC and TLS with unsafe=1.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/nmap-vnc.py</code> · SHA-256 <code>606ef688c230af71622ed48189ab55ee9e3eb8b4ca1bb4587e59f5349e7147b2</code></p>
+<h3 id="onesixtyone-onesixtyone">OneSixtyOne (<code>onesixtyone</code>)</h3>
+<p>Tests a list of SNMP community strings against the target.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>snmp</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">'onesixtyone -c ' + self.get_option('community-strings') + ' -dd {address} 2&gt;&amp;1'
+</code></pre>
+<p><strong>Options:</strong> <code>--onesixtyone.community-strings</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> This automatically guesses community strings; scope and request volume must be deliberate.</p>
+<p><strong>Fallback:</strong> Use snmpget/snmpwalk with one known authorized community and a specific OID.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/onesixtyone.py</code> · SHA-256 <code>cd8a41a7aa174718590fff12c37a24315d30884346436e231890a153d6d62b13</code></p>
+<h3 id="oracle-odat-oracle-odat">Oracle ODAT (<code>oracle-odat</code>)</h3>
+<p>Writes Oracle listener, SID/password guessing and TNS-poisoning suggestions; none are automatically run.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>databases</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Install ODAT (https://github.com/quentinhardy/odat) and run the following commands: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Manual suggestions include password guessing and tnspoison. TNS poisoning/spoofing is not suitable for an exam workflow; do not copy the bundle wholesale.</p>
+<p><strong>Fallback:</strong> Validate one known authorized credential manually with the protocol client. Only plan credential guessing after reviewing scope, policy and lockout behavior.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/oracle-odat.py</code> · SHA-256 <code>662ef3cb41e8182e4d2c6814576ea04c51ba87af65bc865dfd393bbd7c2ad830</code></p>
+<h3 id="oracle-patator-oracle-patator">Oracle Patator (<code>oracle-patator</code>)</h3>
+<p>Writes an Oracle default-credential guessing suggestion; it does not run it.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>databases</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Install Oracle Instant Client (https://github.com/rapid7/metasploit-framework/wiki/How-to-get-Oracle-Support-working-with-Kali-Linux) and then bruteforce with patator: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Suggestions can cause lockouts and high traffic. No automatic guessing occurs in this plugin, but generated commands are not permission to run it.</p>
+<p><strong>Fallback:</strong> Validate one known authorized credential manually with the protocol client. Only plan credential guessing after reviewing scope, policy and lockout behavior.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/oracle-patator.py</code> · SHA-256 <code>3802a2fa16fee105dde3c80acdde8930c2b1885fdd8068083f0a1677433ae9d9</code></p>
+<h3 id="oracle-scanner-oracle-scanner">Oracle Scanner (<code>oracle-scanner</code>)</h3>
+<p>Runs oscanner, which is a bundled Oracle enumeration/default-credential-oriented scanner; review its internals before use.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>databases</code> · <strong>Review:</strong> <code>review-intrusive-feature</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">oscanner -v -s {address} -P {port} 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> A scanner bundle can attempt defaults or additional queries beyond listener identification. Not audited here at dependency-source level.</p>
+<p><strong>Fallback:</strong> Use a single listener-version query and deliberate authenticated SQL-client queries.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/oracle-scanner.py</code> · SHA-256 <code>d8197e073af2ef90aa5eb64465e21e6aaf4f2462161ece46c0ed40f6d4dc0d2b</code></p>
+<h3 id="oracle-tnscmd-oracle-tnscmd">Oracle TNScmd (<code>oracle-tnscmd</code>)</h3>
+<p>Queries Oracle listener ping and version responses.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>databases</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">tnscmd10g ping -h {address} -p {port} 2&gt;&amp;1 / tnscmd10g version -h {address} -p {port} 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use a specific reviewed Oracle listener-version check.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/oracle-tnscmd.py</code> · SHA-256 <code>34a8b53477c0e34bd97a1ac2a59dada6e3585395a27a2da5e6b2b73bcfce6b6d</code></p>
+<h3 id="all-tcp-ports-all-tcp-ports">All TCP Ports (<code>all-tcp-ports</code>)</h3>
+<p>Scans all TCP ports (or the explicitly supplied TCP list) with service detection and default NSE scripts; can add OS/traceroute probing.</p>
+<p><strong>Type:</strong> PortScan · <strong>Tags:</strong> <code>default</code>, <code>default-port-scan</code>, <code>long</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<p>The Nmap TCP scan runs as shown in the plugin source. For HTTP on 5985/5986, an asynchronous curl GET to <code>/wsman</code> uses a 3-second connection limit and 10-second total limit; HTTP 401 or 405 identifies a possible WinRM listener. No POST is sent.</p>
+<p><strong>Cautions:</strong> Includes -sC or -A, which enables default NSE scripts. All installed port plugins do this; choosing safer service plugins alone does not remove this execution path. Use manual discovery without NSE as fallback.</p>
+<p><strong>Fallback:</strong> Use manual Nmap TCP connect discovery (-sT -p-) and separate -sV on confirmed ports, without -sC or -A; test selected UDP ports separately when authorized.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/portscan-all-tcp-ports.py</code> · SHA-256 <code>81aefdc176aabf25cbf7ece8e635b0d519bdaf5e8a0629af6aefb07586f7a283</code></p>
+<h3 id="guess-tcp-ports-guess-tcp-ports">Guess TCP Ports (<code>guess-tcp-ports</code>)</h3>
+<p>Scans TCP ports with aggressive Nmap detection and OS guessing; uses the supplied TCP port list when present.</p>
+<p><strong>Type:</strong> PortScan · <strong>Tags:</strong> <code>guess-port-scan</code>, <code>long</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -A --osscan-guess --version-all -p- -oN &quot;{scandir}/_quick_tcp_nmap.txt&quot; -oX &quot;{scandir}/xml/_quick_tcp_nmap.xml&quot; {address} / 'nmap {nmap_extra} -A --osscan-guess --version-all -p ' + target.ports['tcp'] + ' -oN &quot;{scandir}/_custom_ports_tcp_nmap.txt&quot; -oX &quot;{scandir}/xml/_custom_ports_tcp_nmap.xml&quot; {address}'
+</code></pre>
+<p><strong>Cautions:</strong> Includes -sC or -A, which enables default NSE scripts. All installed port plugins do this; choosing safer service plugins alone does not remove this execution path. Use manual discovery without NSE as fallback.</p>
+<p><strong>Fallback:</strong> Use manual Nmap TCP connect discovery (-sT -p-) and separate -sV on confirmed ports, without -sC or -A; test selected UDP ports separately when authorized.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/portscan-guess-tcp-ports.py</code> · SHA-256 <code>58d0071b4aff8e2a1e4b4c2265e11992502c6267f8e8916528a6f6ad059466ad</code></p>
+<h3 id="top-100-udp-ports-top-100-udp-ports">Top 100 UDP Ports (<code>top-100-udp-ports</code>)</h3>
+<p>Scans the top 100 UDP ports (or explicit UDP ports) with aggressive Nmap detection.</p>
+<p><strong>Type:</strong> PortScan · <strong>Tags:</strong> <code>default</code>, <code>default-port-scan</code>, <code>long</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sU -A --top-ports 100 -oN &quot;{scandir}/_top_100_udp_nmap.txt&quot; -oX &quot;{scandir}/xml/_top_100_udp_nmap.xml&quot; {address} / 'nmap {nmap_extra} -sU -A --osscan-guess -p ' + target.ports['udp'] + ' -oN &quot;{scandir}/_custom_ports_udp_nmap.txt&quot; -oX &quot;{scandir}/xml/_custom_ports_udp_nmap.xml&quot; {address}'
+</code></pre>
+<p><strong>Cautions:</strong> Includes -sC or -A, which enables default NSE scripts. All installed port plugins do this; choosing safer service plugins alone does not remove this execution path. Use manual discovery without NSE as fallback.</p>
+<p><strong>Fallback:</strong> Use manual Nmap TCP connect discovery (-sT -p-) and separate -sV on confirmed ports, without -sC or -A; test selected UDP ports separately when authorized.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/portscan-top-100-udp-ports.py</code> · SHA-256 <code>565157c7d4e9c087a31f6df3e45285935fe6f1e37b320194d9bea2f045e6be5c</code></p>
+<h3 id="top-tcp-ports-top-tcp-ports">Top TCP Ports (<code>top-tcp-ports</code>)</h3>
+<p>Scans the common 1000 TCP ports with service detection and default scripts; skips when custom ports are supplied.</p>
+<p><strong>Type:</strong> PortScan · <strong>Tags:</strong> <code>default</code>, <code>default-port-scan</code> · <strong>Review:</strong> <code>review-script-set</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<p>The Nmap top-ports scan runs as shown in the plugin source. For HTTP on 5985/5986, an asynchronous curl GET to <code>/wsman</code> uses a 3-second connection limit and 10-second total limit; HTTP 401 or 405 identifies a possible WinRM listener. No POST is sent.</p>
+<p><strong>Cautions:</strong> Includes -sC or -A, which enables default NSE scripts. All installed port plugins do this; choosing safer service plugins alone does not remove this execution path. Use manual discovery without NSE as fallback.</p>
+<p><strong>Fallback:</strong> Use manual Nmap TCP connect discovery (-sT -p-) and separate -sV on confirmed ports, without -sC or -A; test selected UDP ports separately when authorized.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/portscan-top-tcp-ports.py</code> · SHA-256 <code>7176b2ad3b722b5878ec1976fbbb7b9f5c09fb90db57571e8a97ed80d61d9681</code></p>
+<h3 id="redirect-hostname-discovery-redirect-host-discovery">Redirect Hostname Discovery (<code>redirect-host-discovery</code>)</h3>
+<p>Requests the HTTP root without following redirects and reports the Location hostname; optionally edits local /etc/hosts.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>http</code>, <code>quick</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">url
+</code></pre>
+<p><strong>Options:</strong> <code>--redirect-host-discovery.update-hosts</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> Optional --redirect-host-discovery.update-hosts changes local /etc/hosts and requires root. Leave it off; manually review names before adding.</p>
+<p><strong>Fallback:</strong> Inspect the Location header manually; add a verified scoped hostname to /etc/hosts only when needed.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/redirect-host-discovery.py</code> · SHA-256 <code>0248cee9fe0effab6e60365cb324a8d3958ee2fd9262d9368d82291366031726</code></p>
+<h3 id="redis-cli-redis-cli">Redis Cli (<code>redis-cli</code>)</h3>
+<p>Reads Redis INFO, CONFIG GET and CLIENT LIST data; no configuration write is present in the plugin.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>redis</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">redis-cli -p {port} -h {address} INFO / redis-cli -p {port} -h {address} CONFIG GET '*' / redis-cli -p {port} -h {address} CLIENT LIST
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use redis-cli INFO or a single selected read-only command after reviewing what data is needed.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/redis-cli.py</code> · SHA-256 <code>a675f0665c6c7191ac5cc52b171ebdd751470ae8a99dda122c4188b238d1e5a9</code></p>
+<h3 id="cherrytree-cherrytree">CherryTree (<code>cherrytree</code>)</h3>
+<p>Builds a local CherryTree report from collected output and manual suggestions.</p>
+<p><strong>Type:</strong> Report · <strong>Tags:</strong>  · <strong>Review:</strong> <code>local-report</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Cautions:</strong> Contains raw output and suggestions, not verified exploit narrative or proof. Keep final reporting separate.</p>
+<p><strong>Fallback:</strong> Use Markdown and the local PDF exporter; raw scan output is not a complete exam report.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/reporting-cherrytree.py</code> · SHA-256 <code>9251338ff159bbbaa98ad200dcddf68a1b4775439fcb6365fd054d3ad8a37200</code></p>
+<h3 id="markdown-markdown">Markdown (<code>markdown</code>)</h3>
+<p>Builds a local directory of Markdown notes from collected output, including command logs and manual suggestions.</p>
+<p><strong>Type:</strong> Report · <strong>Tags:</strong> <code>default</code> · <strong>Review:</strong> <code>local-report</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Cautions:</strong> Contains raw output and suggestions, not verified exploit narrative or proof. Keep final reporting separate.</p>
+<p><strong>Fallback:</strong> Use your target worksheet and the report checklist.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/reporting-markdown.py</code> · SHA-256 <code>df9eb5ba985d4dbb0190ad9bf5cf313fda22ba90da596255f42015bd6432c50c</code></p>
+<h3 id="searchsploit-versions-searchsploit-versions-local-addition">Searchsploit Versions (<code>searchsploit-versions</code>) — local addition</h3>
+<p>Runs the local <code>searchsploit --nmap</code> against each Nmap XML file AutoRecon wrote for the target and saves the matches as leads.</p>
+<p><strong>Type:</strong> Report · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>report</code> · <strong>Review:</strong> <code>local-report</code></p>
+<p><strong>Automatic behavior:</strong> Local only — reads <code>scans/xml/*.xml</code> and queries the offline Exploit-DB copy; nothing is sent to the target and nothing is executed against it. Writes <code>scans/_searchsploit_versions.txt</code>.</p>
+<p><strong>Cautions:</strong> Matches are by product/version text, so expect false positives and misses. Confirm the exact version, prerequisites and target OS, and read the exploit before using it. Metasploit-module hits are still subject to the one-target rule.</p>
+<p><strong>Fallback:</strong> <code>searchsploit --disable-colour --nmap results/IP/scans/xml/_full_tcp_nmap.xml</code>, or <code>searchsploit PRODUCT VERSION</code> by hand.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/reporting-searchsploit.py</code> · SHA-256 <code>aa28cfd8e13e26533a904d2caae104e852f7d220720b99c6a612f3ab3cd10279</code></p>
+<h3 id="rpcclient-rpcclient">rpcclient (<code>rpcclient</code>)</h3>
+<p>Writes a null-user RPC client connection suggestion; does not run it.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>rpc</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> RPC Client: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use explicit rpcclient queries or a corresponding LDAP query after confirming access.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/rpcclient.py</code> · SHA-256 <code>161181c9450f3d2192eaa5c070c5ead779ed67e46cd4ddd1131e3e3eded4d098</code></p>
+<h3 id="rpcdump-rpcdump">rpcdump (<code>rpcdump</code>)</h3>
+<p>Queries RPC endpoint information using Impacket rpcdump.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>rpc</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">impacket-rpcdump -port {port} {address}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use a single reviewed RPC endpoint query or existing service-detection results.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/rpcdump.py</code> · SHA-256 <code>3c3111cabe05dd7f31bb0f95f745935cd53f32ea3cb2b6fddf81537ad45955e7</code></p>
+<h3 id="rsync-list-files-rsync-list-files">Rsync List Files (<code>rsync-list-files</code>)</h3>
+<p>Lists rsync modules/files using --list-only; it does not request file copying.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>rsync</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">rsync -av --list-only rsync://{addressv6}:{port}
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use rsync --list-only against one known scoped module.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/rsync-list-files.py</code> · SHA-256 <code>836f069abd8a180f1a33fed37b646725da73703ebf65ca306d0ed61ac56fe03f</code></p>
+<h3 id="showmount-showmount">showmount (<code>showmount</code>)</h3>
+<p>Lists NFS exports using showmount -e.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>nfs</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">showmount -e {address} 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use showmount -e for the one scoped host; do not automatically mount every export.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/showmount.py</code> · SHA-256 <code>15c7b1a1abb9b5847f9e79cb4aa50b98f6dd69b0b48834f2d096bd93e536d124</code></p>
+<h3 id="sipvicious-sipvicious">SIPVicious (<code>sipvicious</code>)</h3>
+<p>Writes a SIP extension enumeration suggestion using INVITE messages; does not run it.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>sip</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> svwar: These are not automatically run.</p>
+<p><strong>Cautions:</strong> The suggested INVITE method can trigger endpoint behavior/calls; prefer a smaller explicitly reviewed protocol check.</p>
+<p><strong>Fallback:</strong> Use a reviewed SIP OPTIONS query rather than immediately generating INVITE traffic.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/sipvicious.py</code> · SHA-256 <code>c482a1f099646cf34498536c40b642b029f98975db7a3c1583507893c303b744</code></p>
+<h3 id="smb-vulnerabilities-smb-vulnerabilities">SMB Vulnerabilities (<code>smb-vulnerabilities</code>)</h3>
+<p>Runs a wildcard SMB vulnerability NSE set with unsafe=1, and suggests a separate DoS-inclusive variant.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>unsafe</code>, <code>smb</code>, <code>active-directory</code> · <strong>Review:</strong> <code>avoid-automatic-execution</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">nmap {nmap_extra} -sV -p {port} --script=&quot;smb-vuln-*&quot; --script-args=&quot;unsafe=1&quot; -oN &quot;{scandir}/{protocol}_{port}_smb_vulnerabilities.txt&quot; -oX &quot;{scandir}/xml/{protocol}_{port}_smb_vulnerabilities.xml&quot; {address}
+</code></pre>
+<p><strong>Manual suggestions:</strong> Nmap scans for SMB vulnerabilities that could potentially cause a DoS if scanned (according to Nmap). Be careful: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Wildcard vulnerability scripts plus unsafe=1 can be intrusive or disruptive; manual suggestions explicitly include dos. Exclude automatic use.</p>
+<p><strong>Fallback:</strong> Inspect the specific issue manually and choose an individually reviewed check; do not substitute another broad vulnerability bundle.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/smb-vuln.py</code> · SHA-256 <code>a03c7c0cfb20c214f6f91a77106cbe6772cf613fb52c7b6fb7a7b661f420f320</code></p>
+<h3 id="smbclient-smbclient">SMBClient (<code>smbclient</code>)</h3>
+<p>Attempts an anonymous SMB share listing with smbclient -L -N.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>smb</code>, <code>active-directory</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">smbclient -L //{address} -N -I {address} 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use an explicit smbclient share listing, with one known identity if anonymous access fails.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/smbclient.py</code> · SHA-256 <code>ef638c5b734c5a6aa098c8c0ddc137a570f8b087970a645b3121d6c35ca6ac7d</code></p>
+<h3 id="smbmap-smbmap">SMBMap (<code>smbmap</code>)</h3>
+<p>Attempts anonymous/null-user share listing, recursive listing, and remote execution of ipconfig /all.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>smb</code>, <code>active-directory</code> · <strong>Review:</strong> <code>avoid-automatic-execution</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">smbmap -H {address} -P {port} 2&gt;&amp;1 / smbmap -u null -p &quot;&quot; -H {address} -P {port} 2&gt;&amp;1 / smbmap -H {address} -P {port} -r 2&gt;&amp;1 / smbmap -u null -p &quot;&quot; -H {address} -P {port} -r 2&gt;&amp;1 / smbmap -H {address} -P {port} -x &quot;ipconfig /all&quot; 2&gt;&amp;1 / smbmap -u null -p &quot;&quot; -H {address} -P {port} -x &quot;ipconfig /all&quot; 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Automatic -x ipconfig /all is remote execution, not merely share enumeration. Exclude this plugin from conservative automatic enumeration.</p>
+<p><strong>Fallback:</strong> Use smbclient -L for listing or nxc smb --shares without write-check/remote-execution options.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/smbmap.py</code> · SHA-256 <code>2b59733fc0a7809e9f4ebd3750bd83a3d09012ac264ebe26ac21042e133982ab</code></p>
+<h3 id="smtp-user-enum-smtp-user-enum">SMTP-User-Enum (<code>smtp-user-enum</code>)</h3>
+<p>Runs SMTP VRFY and EXPN username enumeration with Hydra; suggests RCPT enumeration separately.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>smtp</code>, <code>email</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">'hydra smtp-enum://{addressv6}:{port}/vrfy -L &quot;' + self.get_global('username_wordlist', default='/usr/share/seclists/Usernames/top-usernames-shortlist.txt') + '&quot; 2&gt;&amp;1' / 'hydra smtp-enum://{addressv6}:{port}/expn -L &quot;' + self.get_global('username_wordlist', default='/usr/share/seclists/Usernames/top-usernames-shortlist.txt') + '&quot; 2&gt;&amp;1'
+</code></pre>
+<p><strong>Manual suggestions:</strong> Try User Enumeration using &quot;RCPT TO&quot;. Replace &lt;TARGET-DOMAIN&gt; with the target's domain name: These are not automatically run.</p>
+<p><strong>Cautions:</strong> Measured on the wire 2026-12-10 against a logging SMTP listener: each of the two calls sends 17 <code>HELO</code> and 17 <code>VRFY</code> (or <code>EXPN</code>) commands, one per name in the 17-entry shortlist -- 34 commands over 34 short connections in all. No <code>AUTH</code>, <code>USER</code> or <code>PASS</code> is ever sent, so it cannot lock an account, and no <code>MAIL FROM</code>, <code>RCPT TO</code> or <code>DATA</code>, so it cannot send or relay mail. Hydra is only driving VRFY/EXPN here; the traffic is what <code>nmap --script smtp-enum-users</code> sends.</p>
+<p><strong>Do not read the output as findings.</strong> A server that answers <code>252 cannot verify</code> to every VRFY -- a common default -- makes Hydra treat every name as a hit, and it prints the total as &quot;valid passwords found&quot; although no password was tried. On such a server <code>*_smtp_user-enum_hydra_vrfy.txt</code> holds 17 invented usernames. Confirm a name against a second source (RCPT TO, Kerberos, LDAP, SMB) before spraying it.</p>
+<p><strong>Fallback:</strong> Use a few deliberate protocol queries after understanding server behavior and target scope.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/smtp-user-enum.py</code> · SHA-256 <code>4bcd910658c71c0321f8e66e5762dcdc0d6c2817b308ec14cd0effc6be612deb</code></p>
+<h3 id="snmpwalk-snmpwalk">SNMPWalk (<code>snmpwalk</code>)</h3>
+<p>Queries public-community SNMPv1 system, process, account, storage and TCP-port OIDs.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>snmp</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">snmpwalk -c public -v 1 {address} 2&gt;&amp;1 / snmpwalk -c public -v 1 {address} 1.3.6.1.2.1.25.1.6.0 2&gt;&amp;1 / snmpwalk -c public -v 1 {address} 1.3.6.1.2.1.25.4.2.1.2 2&gt;&amp;1 / snmpwalk -c public -v 1 {address} 1.3.6.1.2.1.25.4.2.1.4 2&gt;&amp;1 / snmpwalk -c public -v 1 {address} 1.3.6.1.2.1.25.2.3.1.4 2&gt;&amp;1 / snmpwalk -c public -v 1 {address} 1.3.6.1.2.1.25.2.3.1.4 2&gt;&amp;1 / snmpwalk -c public -v 1 {address} 1.3.6.1.4.1.77.1.2.25 2&gt;&amp;1 / snmpwalk -c public -v 1 {address} 1.3.6.1.2.1.6.13.1.3 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Reads potentially sensitive process/account data using the hardcoded public community. Two differently named output files use the same storage OID; do not trust output filenames as semantics.</p>
+<p><strong>Fallback:</strong> Use snmpget or a narrow snmpwalk OID with a known authorized community.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/snmpwalk.py</code> · SHA-256 <code>c364eaf2ba24f82daf6f9cbeaa16fd16d94554c4cb2cc0bce4f202dd9123e077</code> (extended version installed 2026-11-04; 23 automatic walks)</p>
+<h3 id="ssl-scan-ssl-scan">SSL Scan (<code>ssl-scan</code>)</h3>
+<p>Enumerates TLS protocol/cipher/certificate behavior on the target port.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>ssl</code>, <code>tls</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">sslscan --show-certificate --no-colour {addressv6}:{port} 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Use openssl s_client for a selected TLS service/certificate check.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/sslscan.py</code> · SHA-256 <code>77f8f34a398d16d5f20a3c1411dab3f7e0834c6a9b09833a6f198dfad052a987</code></p>
+<h3 id="subdomain-enumeration-subdomain-enum">Subdomain Enumeration (<code>subdomain-enum</code>)</h3>
+<p>Uses Gobuster DNS with a configured domain and wordlists to discover subdomains.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>long</code>, <code>dns</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">'gobuster dns -d ' + domain + ' -r {addressv6} -w ' + wordlist + ' -o &quot;{scandir}/{protocol}_{port}_' + domain + '_subdomains_' + name + '.txt&quot;'
+</code></pre>
+<p><strong>Options:</strong> <code>--subdomain-enum.domain</code>, <code>--subdomain-enum.wordlist</code>, <code>--subdomain-enum.threads</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> Names discovered in DNS do not extend authorized target scope. This is DNS wordlist guessing, not password guessing.</p>
+<p><strong>Fallback:</strong> Use dig for known names and a short scoped wordlist; discovered names are not automatically in scope.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/subdomain-enumeration.py</code> · SHA-256 <code>a62c4927d364215b1c65bb4e1af467b0ffe247c3da48ff34ae991e5a31f1d711</code></p>
+<h3 id="virtual-host-enumeration-vhost-enum">Virtual Host Enumeration (<code>vhost-enum</code>)</h3>
+<p>Measures a random Host-header baseline then fuzzes HTTP Host values with ffuf. Single-label machine names are skipped unless a DNS base is supplied with <code>--vhost-enum.hostname</code> or <code>--global.domain</code>. Single-label machine names are skipped unless a DNS base is supplied with <code>--vhost-enum.hostname</code> or <code>--global.domain</code>. Single-label machine names are skipped unless a DNS base is supplied with <code>--vhost-enum.hostname</code> or <code>--global.domain</code>.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>http</code>, <code>long</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">('https' if service.secure else 'http') + '://' + service.target.address + ':' + str(service.port) + '/' / 'ffuf -u {http_scheme}://' + hostname + ':{port}/ -t ' + str(self.get_option('threads')) + ' -w ' + wordlist + ' -H &quot;Host: FUZZ.' + hostname + '&quot; -mc all -fs ' + size + ' -r -noninteractive -s | tee &quot;{scandir}/{protocol}_{port}_{http_scheme}_' + hostname + '_vhosts_' + name + '.txt&quot;'
+</code></pre>
+<p><strong>Options:</strong> <code>--vhost-enum.hostname</code>, <code>--vhost-enum.wordlist</code>, <code>--vhost-enum.threads</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> The ffuf invocation uses -r and a hostname URL. Confirm DNS destination and redirect scope; discovered names may belong elsewhere.</p>
+<p><strong>Fallback:</strong> Use curl with one Host header or a narrowly scoped ffuf request; compare status, length and body.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/virtual-host-enumeration.py</code> · SHA-256 <code>282ef42dee2662414e9fc6cea447ac65c876bae1f094ebd30a7ab4e6dbaf2e59</code></p>
+<h3 id="whatweb-whatweb">whatweb (<code>whatweb</code>)</h3>
+<p>Fingerprints web technologies using WhatWeb aggression level 3.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>http</code> · <strong>Review:</strong> <code>active-enumeration</code></p>
+<p><strong>Automatic behavior (source templates; not copy-paste commands):</strong></p>
+<pre><button class="copy" type="button">copy</button><code class="language-text">whatweb --color=never --no-errors -a 3 -v {http_scheme}://{address}:{port} 2&gt;&amp;1
+</code></pre>
+<p><strong>Cautions:</strong> Active queries still contact the target and may expose sensitive data. Confirm scope and request behavior; a source review is not official exam approval.</p>
+<p><strong>Fallback:</strong> Inspect headers, HTML and browser developer tools manually.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/whatweb.py</code> · SHA-256 <code>e383b4a34aedaad56ee7e633b6c1ed17a727fa9887a96571f1203aa9e7832b28</code></p>
+<h3 id="winrm-detection-winrm-detection">WinRM Detection (<code>winrm-detection</code>)</h3>
+<p>Writes a local WinRM-detection note and manual login/guessing suggestions; the plugin itself does not attempt authentication.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>winrm</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> Bruteforce logins:; Check login (requires credentials):; Evil WinRM (gem install evil-winrm): These are not automatically run.</p>
+<p><strong>Cautions:</strong> Generated commands still name crackmapexec; this workstation uses nxc. Do not copy guessing examples as a routine login test.</p>
+<p><strong>Fallback:</strong> Use a single scoped HTTP /wsman inspection, then one known-account nxc winrm or Evil-WinRM login if authorized.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/winrm-detection.py</code> · SHA-256 <code>0382ff3c3974c7a9b1d6402368916296dafbe451f9c7a717d93b918320e6a572</code></p>
+<h3 id="wpscan-wpscan">WPScan (<code>wpscan</code>)</h3>
+<p>Writes an aggressive WordPress enumeration command, optionally using an API token; it does not run it.</p>
+<p><strong>Type:</strong> ServiceScan · <strong>Tags:</strong> <code>default</code>, <code>safe</code>, <code>http</code> · <strong>Review:</strong> <code>manual-suggestions-only</code></p>
+<p><strong>Automatic behavior:</strong> No shell/HTTP calls extracted from run(); local report/note writing may still occur.</p>
+<p><strong>Manual suggestions:</strong> (wpscan) WordPress Security Scanner (useful if WordPress is found): These are not automatically run.</p>
+<p><strong>Options:</strong> <code>--wpscan.api-token</code>. Defaults/details are in the JSON catalog.</p>
+<p><strong>Cautions:</strong> Suggestion uses aggressive enumeration. An API token introduces an external service dependency and possible data disclosure; omit it unless the service use is permitted and appropriate.</p>
+<p><strong>Fallback:</strong> Inspect WordPress paths and version evidence manually in the browser or curl; do not call external APIs automatically.</p>
+<p><strong>Source:</strong> <code>~/.local/share/AutoRecon/plugins/wpscan.py</code> · SHA-256 <code>c7ea1a7f2d7a68d8061788e5e1917cd12b3353f30e0ec2582bbe0ebaee3661e2</code></p>
+<h2 id="verification-boundaries">Verification boundaries</h2>
+<p>No target was contacted for this catalog. Static extraction records code present, not proof that every branch runs or all dependencies are compatible. NSE script contents and plugin source can change after upgrades. Rebuild/review this catalog after drift; retain the version receipt. Feature reviews here should not be relabeled as official exam approval.</p>
+<h2 id="speed-settings">Speed settings</h2>
+<p><em>First-pass defaults reviewed 1 December 2026.</em></p>
+<p>Nmap stays at AutoRecon's stock timing (<code>-T4</code>, no <code>--min-rate</code>) for accuracy. The default web and DNS lists finish sooner and leave the larger searches as deliberate follow-ups:</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>What</th>
+<th>Stock</th>
+<th>Now</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directory busting threads</td>
+<td>10</td>
+<td>40</td>
+<td><code>[dirbuster] threads</code> in <code>~/.config/AutoRecon/config.toml</code></td>
+</tr>
+<tr>
+<td>Directory wordlists</td>
+<td><code>dirbuster.txt</code> (119k) × 6 extensions ≈ 833k requests/port</td>
+<td>seclists <code>common.txt</code> × 6 extensions, then 30k <code>raft-medium-directories.txt</code> plain ≈ 63k requests/port</td>
+<td><code>[dirbuster] wordlist</code>; local <code>dirbuster.py</code> extension limit; larger list is a later manual pass</td>
+</tr>
+<tr>
+<td>Virtual-host fuzzing</td>
+<td>10 threads, 114k names</td>
+<td>30 threads, 5k names</td>
+<td><code>[vhost-enum]</code>; check wildcard response before expanding</td>
+</tr>
+<tr>
+<td>Subdomain search</td>
+<td>10 threads, 114k names (thread setting not passed to gobuster)</td>
+<td>25 threads, 5k names</td>
+<td><code>[subdomain-enum]</code>; local gobuster flag fix</td>
+</tr>
+<tr>
+<td>kerbrute</td>
+<td>10 threads and optional plugin's prior 316k format expansion</td>
+<td>25 threads, 10,713 first names; format expansion off</td>
+<td><code>[kerberos-user-enumeration]</code>; enable <code>--kerberos-user-enumeration.formats</code> only when justified</td>
+</tr>
+<tr>
+<td><code>autorecon-exam --udp</code></td>
+<td>UDP scan after AutoRecon</td>
+<td>UDP scan in parallel (sudo asked first), reports rebuilt afterwards</td>
+<td>launcher</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lower one per run if a target struggles: <code>--dirbuster.threads 20</code>. The user launcher uses the reviewed files. Root (<code>sudo autorecon</code>) uses separate config/plugins; run the current fork installer for root and verify plugin hashes before using it after these changes.</p>
+<h3 id="coverage-summary-coverage-summary">Coverage Summary (<code>coverage-summary</code>)</h3>
+<p>Default report plugin: writes <code>_coverage.md</code> and <code>_coverage.json</code> per completed target, recording TCP/UDP Nmap commands, XML completion, errors, exclusions, unmatched services, and root ownership. If a run is canceled before report plugins, the missing coverage file itself is a gap.</p>
+<h2 id="additions-2026-12-09-exam-safe-enumeration">Additions 2026-12-09 (exam-safe enumeration)</h2>
+<p>All are enumeration only: no exploitation, no password attacks, no third-party lookups. Each one is cited automatically in the SysReptor import when it produces output (curated row in &quot;Tools and Custom Scripts&quot;, source in &quot;Custom Tool Source Code&quot;).</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Runs on</th>
+<th>What it does</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ident-enum</code></td>
+<td>tcp/113</td>
+<td>For every open TCP port, asks ident which local account owns it (helper <code>ident-query</code>, pre-cited in the template). Re-run by hand after the full TCP scan.</td>
+<td><code>*_ident_owners.txt</code>, <code>ident_users.txt</code></td>
+</tr>
+<tr>
+<td><code>finger-user-enum</code></td>
+<td>finger</td>
+<td>Tests <code>--global.username-wordlist</code> names against finger; confirmed accounts saved.</td>
+<td><code>*_finger_user_enum.txt</code>, <code>finger_users.txt</code></td>
+</tr>
+<tr>
+<td><code>ssh-auth-methods</code></td>
+<td>ssh</td>
+<td>nmap <code>ssh-auth-methods</code> (one unauthenticated &quot;none&quot; request): is password auth even offered?</td>
+<td><code>*_ssh_auth_methods.txt</code></td>
+</tr>
+<tr>
+<td><code>wordpress-enum</code></td>
+<td>http (WordPress only)</td>
+<td>Two GETs detect WordPress, then wpscan <code>-e ap,at,u,cb,dbe --plugins-detection mixed</code>. No <code>-P</code>, no API token, <code>--no-update</code>.</td>
+<td><code>*_wpscan_enum.txt</code>, <code>wordpress_users.txt</code></td>
+</tr>
+<tr>
+<td><code>joomla-enum</code></td>
+<td>http (Joomla only)</td>
+<td>Joomla markers, then <code>joomscan -ec</code>.</td>
+<td><code>*_joomscan.txt</code></td>
+</tr>
+<tr>
+<td><code>ike-scan</code></td>
+<td>udp/500</td>
+<td>Main-mode fingerprint and backoff. Aggressive mode (PSK hash) stays manual. Skipped under <code>--proxychains</code> (UDP).</td>
+<td><code>*_ike_scan_main.txt</code></td>
+</tr>
+<tr>
+<td><code>cewl-wordlist</code></td>
+<td>http</td>
+<td>Same-site CeWL wordlist (depth 2, 5 min) for <code>john --wordlist=</code>.</td>
+<td><code>*_cewl.txt</code></td>
+</tr>
+<tr>
+<td><code>arjun-params</code></td>
+<td>http, <strong>opt-in</strong></td>
+<td>Hidden GET parameters on <code>/</code>. Enable with <code>--tags default,param-discovery</code>. Never <code>--passive</code> (third-party archives).</td>
+<td><code>*_arjun.txt</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>New usernames (ident, finger, WordPress) flow into <code>_harvest_usernames.txt</code> / <code>_all_users.txt</code>. WordPress, Joomla and CeWL show up on the per-port web summary in <code>_triage.md</code>.</p>
+<p><strong>Proxychains:</strong> <code>kerberos-user-enumeration</code> (kerbrute) and <code>http-crawl</code> (katana) are Go programs that ignore proxychains, so under <code>--proxychains</code> they now skip with a warning instead of failing silently. With ligolo-ng you don't need proxychains at all: add the route and run AutoRecon normally.</p>
+<h2 id="optional-features-and-tested-baseline">Optional features and tested baseline</h2>
+<h3 id="options-worth-rehearsing">Options worth rehearsing</h3>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Tool/feature</th>
+<th>Why it can help</th>
+<th>Limit / fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Penelope <code>-O</code> / <code>--oscp-safe</code></td>
+<td>Disables its Meterpreter, Traitor and ngrok integrations in the inspected version</td>
+<td>Not a universal permission flag. Prefer the established listener/session workflow; <code>rlwrap</code> with an appropriate existing shell transport is a simpler fallback.</td>
+</tr>
+<tr>
+<td>NetExec modules</td>
+<td>Focused protocol queries and operations</td>
+<td>Read the chosen module's source/help. Some modules modify directory objects or execute commands; do not equate all modules with enumeration.</td>
+</tr>
+<tr>
+<td>BloodHound <code>DCOnly</code></td>
+<td>Initial directory relationships without member-host collection</td>
+<td>Scope still includes directory/DC queries. Host/session edges require a separately scoped pass; use the dedicated guide.</td>
+</tr>
+<tr>
+<td>SharpHound/Python host allowlist</td>
+<td>Narrows member-computer enumeration</td>
+<td>Directory discovery can still query DCs. NetExec's generic host flags do not guarantee the embedded collector's host scope.</td>
+</tr>
+<tr>
+<td>HTTP recursion and extensions</td>
+<td>Finds additional relevant content</td>
+<td>Workload multiplies quickly. Start small, validate soft-404 behavior, then increase deliberately.</td>
+</tr>
+<tr>
+<td>Nmap NSE</td>
+<td>Specific service tests</td>
+<td>Review the named script and dependencies. Broad wildcard/default selections can include intrusive behavior.</td>
+</tr>
+<tr>
+<td>SOCKS / ProxyChains</td>
+<td>TCP clients through a pivot</td>
+<td>Raw packets and UDP frequently need another design; explicit DNS/TCP support and FQDN behavior must be tested.</td>
+</tr>
+<tr>
+<td>Metasploit</td>
+<td>A separately restricted exam capability</td>
+<td>Keep a written target-use record and follow current restrictions; no automatic fallback to another target.</td>
+</tr>
+<tr>
+<td>SQLmap / automatic exploitation / spoofing</td>
+<td>Lab-only study capabilities where authorized</td>
+<td>Do not include prohibited exam functions in the exam workflow. Installation is not permission to use a feature.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-software-cannot-finish-for-you">What software cannot finish for you</h3>
+<p>The local file/reporting rehearsal is automated. VM snapshot creation/restoration, physical backup media, proctoring, live VPN routing, real domain collection/import and Windows runtime compatibility require the actual host or an authorized lab. The guides contain acceptance checklists; these remain explicitly unverified until performed there.</p>
+
+</main>
+<script src="offline-support.js" defer></script>
+<script src="resilience.js"></script>
+<script src="storage.js"></script>
+<script src="scope.js"></script>
+<script src="reference.js"></script>
+<script src="sitemap.js"></script>
+<script src="study-registry.js"></script>
+<script src="study-core.js"></script>
+<script src="study-modes.js"></script>
+<script src="study-index.js"></script>
+<script src="navigation.js"></script><script src="interface-enhancements.js"></script>
+<script src="study-progress.js"></script>
+<script src="copy.js"></script>
+<script src="fill.js"></script>
+<script src="collapse.js"></script>
+<script src="codeface.js"></script>
+</body>
+</html>

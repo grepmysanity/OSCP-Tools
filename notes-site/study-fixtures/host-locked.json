@@ -1,0 +1,44 @@
+{
+  "principal": {
+    "user": "analyst",
+    "uid": 1000,
+    "groups": [
+      "analyst"
+    ]
+  },
+  "files": [
+    {
+      "path": "/etc/shadow",
+      "owner": "root",
+      "group": "shadow",
+      "mode": "0640"
+    },
+    {
+      "path": "/opt/app/config.yml",
+      "owner": "root",
+      "group": "root",
+      "mode": "0640"
+    },
+    {
+      "path": "/usr/local/bin/backup",
+      "owner": "root",
+      "group": "root",
+      "mode": "0755"
+    },
+    {
+      "path": "/srv/data",
+      "owner": "analyst",
+      "group": "analyst",
+      "mode": "0750"
+    }
+  ],
+  "sudo_rules": [],
+  "listeners": [
+    {
+      "proto": "tcp",
+      "address": "127.0.0.1",
+      "port": 8080,
+      "process": "app"
+    }
+  ]
+}

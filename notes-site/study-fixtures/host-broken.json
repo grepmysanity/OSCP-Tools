@@ -1,0 +1,16 @@
+{
+  "principal": {
+    "user": "analyst",
+    "groups": [
+      "analyst"
+    ]
+  },
+  "files": [
+    {
+      "path": "/x",
+      "owner": "root",
+      "group": "root",
+      "mode": "97xx"
+    }
+  ]
+}

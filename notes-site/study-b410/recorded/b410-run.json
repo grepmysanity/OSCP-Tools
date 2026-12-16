@@ -1,0 +1,1047 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checked_at": "2026-10-06T10:22:50+00:00",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "python": "3.12.14",
+    "effective_uid": 0,
+    "effective_gid": 0,
+    "capability_status": [
+      "CapInh:\t0000000000000000",
+      "CapPrm:\t0000000000000000",
+      "CapEff:\t0000000000000000",
+      "CapBnd:\t0000000000000000",
+      "CapAmb:\t0000000000000000",
+      "NoNewPrivs:\t1",
+      "Seccomp:\t2",
+      "Seccomp_filters:\t1"
+    ]
+  },
+  "source_files": {
+    "ManagedMarker.cs": "085dc59e09186084e8c90ef20ef48b04c1a0e2d88d2f6433f8c883e4c84309e8",
+    "OfficeMarker.bas": "e107cf1fc346a6fab1a915e17155933b419328dc773f114c1cf138a37560ec17",
+    "abi_probe.c": "f79713ea061429e6376ca7b1c540e1a7b7b9540eb52d835d206b793adfdd8ea2",
+    "chain.S": "d188cc6872548ebd572ba243535f8dc45611f3cadf0745cb23f55cd3d9247ae2",
+    "client_context.ps1": "2f9561c3b61e26b7e0b4620511a54ee7db750e8c228d7f5751618e0f6f3c0bdf",
+    "crypto_lab.py": "b1d2dd4ee9cd81b90602d9e53abfb7824a67a3346ee445ec80cf01486fd12683",
+    "loopback_lab.py": "b44b76d7d0fb86e82eb9c19771ec7e06b5031bb8cfc4db00f1a8b293e4ef83a8",
+    "memory_probe.c": "d0dc6451817b9c1b5b764142d8e2e4b372ebddd421fb9f798ec325d876dc775a",
+    "metadata_lab.py": "75c29ce720aeb5c5e4ecda8d1596bcfe9c5d82d4f643b3c5375a83cf410a9e5f",
+    "pe_marker.c": "cf89fa4bc18ea8bfd4c75e9bf369e4d3817bddbca33528afd1dee7651e93026f",
+    "policy_lab.py": "fab119969845b6f0f8d92fb7c4aee721aba6148a2e43e53ece552850e703ce0c",
+    "run_lab.py": "aa77a6f5e6d26473cfcc2355776020b8de39ba0e719defe05d5cd9b6a1fbfadb",
+    "windows_probe.c": "d71cb197acf606d40265d46c9fcc7db909a3bb7491bd2483394d59faa72f4adc"
+  },
+  "native": {
+    "status": "passed",
+    "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+    "flags": [
+      "-std=c11",
+      "-g",
+      "-O0",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fstack-protector-strong",
+      "-fPIE",
+      "-pie",
+      "-Wl,-z,noexecstack",
+      "-Wl,-z,relro,-z,now"
+    ],
+    "build_hashes": {
+      "abi-probe": "a936c7e3b38d1efdd0e6c8df218be565f6ea8306bd25c757c5deaabe466d78e3",
+      "memory-probe": "00ee91db8a5b73774f69351ed97fa473914325aa6e9655a5c7345f23887d3431"
+    },
+    "cases": {
+      "abi": {
+        "exit_code": 0,
+        "stdout": "ms_abi=55 sysv_abi=55\n",
+        "stderr": ""
+      },
+      "original_boundary": {
+        "exit_code": 0,
+        "stdout": "length=8 selector=0 marker=0\n",
+        "stderr": ""
+      },
+      "original_changed": {
+        "exit_code": 0,
+        "stdout": "length=9 selector=42 marker=42\n",
+        "stderr": ""
+      },
+      "fixed_changed": {
+        "exit_code": 10,
+        "stdout": "capacity-rejected marker=0\n",
+        "stderr": ""
+      },
+      "fixed_boundary": {
+        "exit_code": 0,
+        "stdout": "length=8 selector=0 marker=0\n",
+        "stderr": ""
+      },
+      "malformed_length": {
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": ""
+      },
+      "rx": {
+        "exit_code": 0,
+        "stdout": "mapping=rx bytes=b82a000000c3 pid=25\nmachine_code_result=42 unmapped=1\n",
+        "stderr": ""
+      },
+      "nx": {
+        "exit_code": -11,
+        "stdout": "mapping=nx bytes=b82a000000c3 pid=26\n",
+        "stderr": ""
+      },
+      "chain_replays": [
+        {
+          "exit_code": 0,
+          "stdout": "synthetic_chain_result=42 restored_stack=1\n",
+          "stderr": ""
+        },
+        {
+          "exit_code": 0,
+          "stdout": "synthetic_chain_result=42 restored_stack=1\n",
+          "stderr": ""
+        },
+        {
+          "exit_code": 0,
+          "stdout": "synthetic_chain_result=42 restored_stack=1\n",
+          "stderr": ""
+        }
+      ],
+      "chain_changed": {
+        "exit_code": 0,
+        "stdout": "synthetic_chain_result=41 restored_stack=1\n",
+        "stderr": ""
+      }
+    },
+    "debugger": {
+      "status": "blocked",
+      "version": "GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1",
+      "attempt": {
+        "exit_code": 1,
+        "stdout": "Breakpoint 1 at 0x11e9: file <source>/abi_probe.c, line 6.\nNo shared libraries loaded at this time.\n",
+        "stderr": "warning: Could not trace the inferior process.\nwarning: ptrace: Operation not permitted\nDuring startup program exited with code 127.\nThe program has no registers now.\nNo registers.\nThe program is not being run.\n"
+      },
+      "trace": "native/gdb-abi.txt",
+      "reason": "Actual own-child GDB launch rejected by host ptrace restrictions. No live registers, mappings, breakpoint or fault trace observed."
+    },
+    "pe": {
+      "status": "passed",
+      "compiler": "Ubuntu clang version 17.0.6 (9ubuntu1)",
+      "linker": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "header": {
+        "machine": "AMD64",
+        "format": "PE32+",
+        "entry_rva": 4176,
+        "preferred_image_base": 5368709120,
+        "preferred_entry_va": 5368713296,
+        "dll_characteristics": 352,
+        "dynamic_base_flag": true,
+        "nx_compat_flag": true,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 168,
+            "raw_size": 512,
+            "raw_offset": 1024,
+            "characteristics": 1610612768
+          },
+          {
+            "name": ".pdata",
+            "rva": 8192,
+            "virtual_size": 24,
+            "raw_size": 512,
+            "raw_offset": 1536,
+            "characteristics": 1073741888
+          },
+          {
+            "name": ".xdata",
+            "rva": 12288,
+            "virtual_size": 16,
+            "raw_size": 512,
+            "raw_offset": 2048,
+            "characteristics": 1073741888
+          },
+          {
+            "name": ".bss",
+            "rva": 16384,
+            "virtual_size": 8,
+            "raw_size": 0,
+            "raw_offset": 0,
+            "characteristics": 3221225600
+          },
+          {
+            "name": ".idata",
+            "rva": 20480,
+            "virtual_size": 24,
+            "raw_size": 512,
+            "raw_offset": 2560,
+            "characteristics": 3221225536
+          }
+        ],
+        "runtime_execution": "unexecuted on Windows",
+        "entry_file_offset": 1104
+      },
+      "sha256": "5bcb727cf7dfb41907d8af71bb6f4e830e24694b2d5390d3c720091db1407fe2",
+      "scope": "Actual COFF/PE compilation and static parsing. No SDK imports, native loading, WinDbg, mitigation enforcement or Windows reliability result."
+    },
+    "limits": "Logical field overwrite remains inside the complete C object. Synthetic ROP intentionally pivots a supplied stack to own gadgets; no arbitrary memory exploit, address discovery, ASLR/canary/CET/CFG bypass or Windows execution. RW to RX request may be denied on another policy."
+  },
+  "crypto": {
+    "schema_version": 1,
+    "status": "passed",
+    "checked_at": "2026-10-06T10:22:50+00:00",
+    "environment": {
+      "system": "Linux",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "cryptography": "46.0.0",
+      "crypto_backend": "OpenSSL 3.5.3 16 Sep 2025",
+      "effective_uid": 0
+    },
+    "source_files": {
+      "crypto_lab.py": "b1d2dd4ee9cd81b90602d9e53abfb7824a67a3346ee445ec80cf01486fd12683"
+    },
+    "fixture_only": "All keys, nonces, messages and tokens are public deterministic teaching material. Never use this key/nonce policy for deployment.",
+    "construction": {
+      "original_plaintext": "role=user;quota=0100",
+      "intended_changed_plaintext": "role=user;quota=0900",
+      "ctr_ciphertext_hex": "75918311dca0700be2359f64e1e0f3aea2f3f534",
+      "ctr_forged_ciphertext_hex": "75918311dca0700be2359f64e1e0f3aea2fbf534",
+      "ctr_changed_plaintext": "role=user;quota=0900",
+      "ctr_reused_iv_known_plaintext_recovery": "role=user;quota=0900",
+      "aead_cases": {
+        "unchanged": {
+          "status": "accepted",
+          "consumer_calls": 1,
+          "plaintext_hex": "726f6c653d757365723b71756f74613d30313030",
+          "plaintext_text": "role=user;quota=0100"
+        },
+        "ciphertext-byte": {
+          "status": "integrity-rejected",
+          "consumer_calls": 0,
+          "exception": "InvalidTag"
+        },
+        "tag-byte": {
+          "status": "integrity-rejected",
+          "consumer_calls": 0,
+          "exception": "InvalidTag"
+        },
+        "wrong-context": {
+          "status": "integrity-rejected",
+          "consumer_calls": 0,
+          "exception": "InvalidTag"
+        },
+        "wrong-key": {
+          "status": "integrity-rejected",
+          "consumer_calls": 0,
+          "exception": "InvalidTag"
+        },
+        "wrong-nonce": {
+          "status": "integrity-rejected",
+          "consumer_calls": 0,
+          "exception": "InvalidTag"
+        },
+        "truncated": {
+          "status": "integrity-rejected",
+          "consumer_calls": 0,
+          "exception": "InvalidTag"
+        }
+      },
+      "api_misuse": {
+        "status": "inconclusive-api-input",
+        "exception": "ValueError"
+      },
+      "gcm_repeated_nonce_was_accepted_by_encrypt": true,
+      "gcm_repeated_nonce_known_plaintext_recovery": "role=user;quota=0900",
+      "fresh_nonce_same_xor_recovery_matches": false,
+      "limit": "Actual confidentiality/integrity consequences on public teaching constructions; no key recovery, GCM tag forgery, target-app permission or universal mode inference."
+    },
+    "padding_oracles": [
+      {
+        "plaintext_hex": "6163636f756e743d64656d6f",
+        "iv_hex": "101112131415161718191a1b1c1d1e1f",
+        "ciphertext_hex": "068819d7e8b29bdc3e9acd1c3be4db42",
+        "valid_padding_control": true,
+        "invalid_padding_control": false,
+        "recovered_padded_block_hex": "6163636f756e743d64656d6f04040404",
+        "recovered_plaintext_hex": "6163636f756e743d64656d6f",
+        "recovered_plaintext_text": "account=demo",
+        "oracle_queries": 1408,
+        "query_budget": 5000,
+        "recovery_steps": [
+          {
+            "position": 15,
+            "padding_value": 1,
+            "chosen_probe_byte": 26
+          },
+          {
+            "position": 14,
+            "padding_value": 2,
+            "chosen_probe_byte": 24
+          },
+          {
+            "position": 13,
+            "padding_value": 3,
+            "chosen_probe_byte": 26
+          },
+          {
+            "position": 12,
+            "padding_value": 4,
+            "chosen_probe_byte": 28
+          },
+          {
+            "position": 11,
+            "padding_value": 5,
+            "chosen_probe_byte": 113
+          },
+          {
+            "position": 10,
+            "padding_value": 6,
+            "chosen_probe_byte": 113
+          },
+          {
+            "position": 9,
+            "padding_value": 7,
+            "chosen_probe_byte": 123
+          },
+          {
+            "position": 8,
+            "padding_value": 8,
+            "chosen_probe_byte": 116
+          },
+          {
+            "position": 7,
+            "padding_value": 9,
+            "chosen_probe_byte": 35
+          },
+          {
+            "position": 6,
+            "padding_value": 10,
+            "chosen_probe_byte": 104
+          },
+          {
+            "position": 5,
+            "padding_value": 11,
+            "chosen_probe_byte": 112
+          },
+          {
+            "position": 4,
+            "padding_value": 12,
+            "chosen_probe_byte": 109
+          },
+          {
+            "position": 3,
+            "padding_value": 13,
+            "chosen_probe_byte": 113
+          },
+          {
+            "position": 2,
+            "padding_value": 14,
+            "chosen_probe_byte": 127
+          },
+          {
+            "position": 1,
+            "padding_value": 15,
+            "chosen_probe_byte": 125
+          },
+          {
+            "position": 0,
+            "padding_value": 16,
+            "chosen_probe_byte": 97
+          }
+        ],
+        "authentic_etm_control": {
+          "status": "accepted",
+          "consumer_calls": 1,
+          "plaintext_hex": "6163636f756e743d64656d6f"
+        },
+        "fixed_mutations": {
+          "modified-iv": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "modified-ciphertext": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "modified-tag": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "changed-context": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "missing-tag": {
+            "status": "rejected",
+            "consumer_calls": 0
+          }
+        },
+        "modified_records_decrypted_before_rejection": 0,
+        "authenticated_oracle_attempt": {
+          "status": "no-recovery",
+          "reason": "No usable padding distinction at position 15",
+          "queries": 256,
+          "decrypt_calls_during_attack": 0
+        },
+        "limit": "One mutable IV/one CBC block, PKCS7, reliable boolean oracle. No network, TLS/general-product exploit, timing-channel measurement or complete protocol assurance."
+      },
+      {
+        "plaintext_hex": "71756f74613d30323030",
+        "iv_hex": "101112131415161718191a1b1c1d1e1f",
+        "ciphertext_hex": "e7df4fb03a091905c36007943775b3d9",
+        "valid_padding_control": true,
+        "invalid_padding_control": false,
+        "recovered_padded_block_hex": "71756f74613d30323030060606060606",
+        "recovered_plaintext_hex": "71756f74613d30323030",
+        "recovered_plaintext_text": "quota=0200",
+        "oracle_queries": 934,
+        "query_budget": 5000,
+        "recovery_steps": [
+          {
+            "position": 15,
+            "padding_value": 1,
+            "chosen_probe_byte": 24
+          },
+          {
+            "position": 14,
+            "padding_value": 2,
+            "chosen_probe_byte": 26
+          },
+          {
+            "position": 13,
+            "padding_value": 3,
+            "chosen_probe_byte": 24
+          },
+          {
+            "position": 12,
+            "padding_value": 4,
+            "chosen_probe_byte": 30
+          },
+          {
+            "position": 11,
+            "padding_value": 5,
+            "chosen_probe_byte": 24
+          },
+          {
+            "position": 10,
+            "padding_value": 6,
+            "chosen_probe_byte": 26
+          },
+          {
+            "position": 9,
+            "padding_value": 7,
+            "chosen_probe_byte": 46
+          },
+          {
+            "position": 8,
+            "padding_value": 8,
+            "chosen_probe_byte": 32
+          },
+          {
+            "position": 7,
+            "padding_value": 9,
+            "chosen_probe_byte": 44
+          },
+          {
+            "position": 6,
+            "padding_value": 10,
+            "chosen_probe_byte": 44
+          },
+          {
+            "position": 5,
+            "padding_value": 11,
+            "chosen_probe_byte": 35
+          },
+          {
+            "position": 4,
+            "padding_value": 12,
+            "chosen_probe_byte": 121
+          },
+          {
+            "position": 3,
+            "padding_value": 13,
+            "chosen_probe_byte": 106
+          },
+          {
+            "position": 2,
+            "padding_value": 14,
+            "chosen_probe_byte": 115
+          },
+          {
+            "position": 1,
+            "padding_value": 15,
+            "chosen_probe_byte": 107
+          },
+          {
+            "position": 0,
+            "padding_value": 16,
+            "chosen_probe_byte": 113
+          }
+        ],
+        "authentic_etm_control": {
+          "status": "accepted",
+          "consumer_calls": 1,
+          "plaintext_hex": "71756f74613d30323030"
+        },
+        "fixed_mutations": {
+          "modified-iv": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "modified-ciphertext": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "modified-tag": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "changed-context": {
+            "status": "rejected",
+            "consumer_calls": 0
+          },
+          "missing-tag": {
+            "status": "rejected",
+            "consumer_calls": 0
+          }
+        },
+        "modified_records_decrypted_before_rejection": 0,
+        "authenticated_oracle_attempt": {
+          "status": "no-recovery",
+          "reason": "No usable padding distinction at position 15",
+          "queries": 256,
+          "decrypt_calls_during_attack": 0
+        },
+        "limit": "One mutable IV/one CBC block, PKCS7, reliable boolean oracle. No network, TLS/general-product exploit, timing-channel measurement or complete protocol assurance."
+      }
+    ],
+    "cleanup": "No network/process/service/system changes; only this new output folder is written."
+  },
+  "channel": {
+    "status": "passed",
+    "health": {
+      "status": 200,
+      "body": {
+        "authenticated_session": false,
+        "listener": "reachable"
+      },
+      "body_sha256": "5117a49fe3e4aeddd859a34528d5ed2cbb61cf1247807ff5f75709b4ed278506"
+    },
+    "wrong_key": {
+      "status": 403,
+      "body": {
+        "result": "authentication-rejected"
+      },
+      "body_sha256": "04d3e55efae10d873870aa478157ee28a00e0a7a686387d6da3e09d415367df8"
+    },
+    "malformed": {
+      "status": 400,
+      "body": {
+        "result": "input-error"
+      },
+      "body_sha256": "92476543aef8b51ae9eb6c46bdd22a933bf92ae59f545a6246ac80d360509527"
+    },
+    "session": {
+      "status": 200,
+      "body": {
+        "result": "session-open",
+        "session": "owned-session-42"
+      },
+      "body_sha256": "25298f65b74823a44398343e02ccfa89a53b01a2a81313f4b5ecead58c26d731"
+    },
+    "task": {
+      "status": 200,
+      "body": {
+        "task": {
+          "id": "task-42",
+          "input": "TEACH-42",
+          "operation": "sha256"
+        }
+      },
+      "body_sha256": "413187487fff86424eea9c516ec969fa33a3638d94895f5b8ad42405a50a07f6"
+    },
+    "completed": {
+      "status": 200,
+      "body": {
+        "result": "completed",
+        "unique_completions": 1
+      },
+      "body_sha256": "d1dd60c7a7f5025edc6761bea9dbb245d6f8b33a9e5c513ffc82d638b82419f4"
+    },
+    "replay": {
+      "status": 409,
+      "body": {
+        "result": "sequence-rejected"
+      },
+      "body_sha256": "82273f3600ce9fb65a0d46fe890c11e5d2c0ed07791ad9fbc8024982de21cfc6"
+    },
+    "duplicate": {
+      "status": 200,
+      "body": {
+        "result": "duplicate-ack",
+        "unique_completions": 1
+      },
+      "body_sha256": "67512d75de53b48df2270807abceb52d7669ed6936957d7ad2870c8c7a806f39"
+    },
+    "wrong_evidence": {
+      "status": 422,
+      "body": {
+        "result": "task-evidence-rejected"
+      },
+      "body_sha256": "84d09c90a2b4a61104d0f198728f75fe9cf101cb35cad29f5eb096762d63cf18"
+    },
+    "unique_completions": 1,
+    "agent_hash_evaluations": 1,
+    "events": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200,
+        "body_sha256": "5117a49fe3e4aeddd859a34528d5ed2cbb61cf1247807ff5f75709b4ed278506"
+      },
+      {
+        "method": "POST",
+        "path": "/session",
+        "status": 403,
+        "body_sha256": "04d3e55efae10d873870aa478157ee28a00e0a7a686387d6da3e09d415367df8"
+      },
+      {
+        "method": "POST",
+        "path": "/session",
+        "status": 400,
+        "body_sha256": "92476543aef8b51ae9eb6c46bdd22a933bf92ae59f545a6246ac80d360509527"
+      },
+      {
+        "method": "POST",
+        "path": "/session",
+        "status": 200,
+        "body_sha256": "25298f65b74823a44398343e02ccfa89a53b01a2a81313f4b5ecead58c26d731"
+      },
+      {
+        "method": "POST",
+        "path": "/task",
+        "status": 200,
+        "body_sha256": "413187487fff86424eea9c516ec969fa33a3638d94895f5b8ad42405a50a07f6"
+      },
+      {
+        "method": "POST",
+        "path": "/result",
+        "status": 200,
+        "body_sha256": "d1dd60c7a7f5025edc6761bea9dbb245d6f8b33a9e5c513ffc82d638b82419f4"
+      },
+      {
+        "method": "POST",
+        "path": "/result",
+        "status": 409,
+        "body_sha256": "82273f3600ce9fb65a0d46fe890c11e5d2c0ed07791ad9fbc8024982de21cfc6"
+      },
+      {
+        "method": "POST",
+        "path": "/result",
+        "status": 200,
+        "body_sha256": "67512d75de53b48df2270807abceb52d7669ed6936957d7ad2870c8c7a806f39"
+      }
+    ],
+    "listener_closed": true,
+    "server_thread_stopped": true,
+    "transport": "cleartext loopback HTTP, not TLS",
+    "framework_execution": "None; original protocol only."
+  },
+  "enterprise": {
+    "status": "passed",
+    "build_change": "Only object-tenant authorization predicate; all principals and generated records unchanged.",
+    "builds": {
+      "original": {
+        "cases": {
+          "alice_own": {
+            "status": 200,
+            "body": {
+              "id": "a1",
+              "tenant": "A",
+              "value": "PUBLIC-ALPHA"
+            },
+            "body_sha256": "888d787592c60a637702294537f6bab74601bb303596a5d5ebbf4d00699e4d0f"
+          },
+          "alice_other": {
+            "status": 200,
+            "body": {
+              "id": "b1",
+              "tenant": "B",
+              "value": "PUBLIC-BETA"
+            },
+            "body_sha256": "49a32d5dcf6c2b574388426937a483023564663404754fe9fa6aa2eceefaf172"
+          },
+          "bob_own": {
+            "status": 200,
+            "body": {
+              "id": "b1",
+              "tenant": "B",
+              "value": "PUBLIC-BETA"
+            },
+            "body_sha256": "49a32d5dcf6c2b574388426937a483023564663404754fe9fa6aa2eceefaf172"
+          },
+          "wrong_token": {
+            "status": 401,
+            "body": {
+              "result": "authentication-rejected"
+            },
+            "body_sha256": "04d3e55efae10d873870aa478157ee28a00e0a7a686387d6da3e09d415367df8"
+          },
+          "missing": {
+            "status": 404,
+            "body": {
+              "result": "not-found-or-not-authorized"
+            },
+            "body_sha256": "5ea81714804951ee5eef8cd110e89f096202eb7a7d10778219910dc9db71d461"
+          }
+        },
+        "events": [
+          {
+            "method": "GET",
+            "path": "/records/a1",
+            "status": 200,
+            "body_sha256": "888d787592c60a637702294537f6bab74601bb303596a5d5ebbf4d00699e4d0f"
+          },
+          {
+            "method": "GET",
+            "path": "/records/b1",
+            "status": 200,
+            "body_sha256": "49a32d5dcf6c2b574388426937a483023564663404754fe9fa6aa2eceefaf172"
+          },
+          {
+            "method": "GET",
+            "path": "/records/b1",
+            "status": 200,
+            "body_sha256": "49a32d5dcf6c2b574388426937a483023564663404754fe9fa6aa2eceefaf172"
+          },
+          {
+            "method": "GET",
+            "path": "/records/a1",
+            "status": 401,
+            "body_sha256": "04d3e55efae10d873870aa478157ee28a00e0a7a686387d6da3e09d415367df8"
+          }
+        ],
+        "decisions": [
+          {
+            "principal": "alice",
+            "principal_tenant": "A",
+            "object": "a1",
+            "policy": "authenticated-only"
+          },
+          {
+            "principal": "alice",
+            "principal_tenant": "A",
+            "object": "b1",
+            "policy": "authenticated-only"
+          },
+          {
+            "principal": "bob",
+            "principal_tenant": "B",
+            "object": "b1",
+            "policy": "authenticated-only"
+          },
+          {
+            "principal": "alice",
+            "principal_tenant": "A",
+            "object": null,
+            "policy": "authenticated-only"
+          }
+        ],
+        "listener_closed": true
+      },
+      "fixed": {
+        "cases": {
+          "alice_own": {
+            "status": 200,
+            "body": {
+              "id": "a1",
+              "tenant": "A",
+              "value": "PUBLIC-ALPHA"
+            },
+            "body_sha256": "888d787592c60a637702294537f6bab74601bb303596a5d5ebbf4d00699e4d0f"
+          },
+          "alice_other": {
+            "status": 404,
+            "body": {
+              "result": "not-found-or-not-authorized"
+            },
+            "body_sha256": "5ea81714804951ee5eef8cd110e89f096202eb7a7d10778219910dc9db71d461"
+          },
+          "bob_own": {
+            "status": 200,
+            "body": {
+              "id": "b1",
+              "tenant": "B",
+              "value": "PUBLIC-BETA"
+            },
+            "body_sha256": "49a32d5dcf6c2b574388426937a483023564663404754fe9fa6aa2eceefaf172"
+          },
+          "wrong_token": {
+            "status": 401,
+            "body": {
+              "result": "authentication-rejected"
+            },
+            "body_sha256": "04d3e55efae10d873870aa478157ee28a00e0a7a686387d6da3e09d415367df8"
+          },
+          "missing": {
+            "status": 404,
+            "body": {
+              "result": "not-found-or-not-authorized"
+            },
+            "body_sha256": "5ea81714804951ee5eef8cd110e89f096202eb7a7d10778219910dc9db71d461"
+          }
+        },
+        "events": [
+          {
+            "method": "GET",
+            "path": "/records/a1",
+            "status": 200,
+            "body_sha256": "888d787592c60a637702294537f6bab74601bb303596a5d5ebbf4d00699e4d0f"
+          },
+          {
+            "method": "GET",
+            "path": "/records/b1",
+            "status": 404,
+            "body_sha256": "5ea81714804951ee5eef8cd110e89f096202eb7a7d10778219910dc9db71d461"
+          },
+          {
+            "method": "GET",
+            "path": "/records/b1",
+            "status": 200,
+            "body_sha256": "49a32d5dcf6c2b574388426937a483023564663404754fe9fa6aa2eceefaf172"
+          },
+          {
+            "method": "GET",
+            "path": "/records/a1",
+            "status": 401,
+            "body_sha256": "04d3e55efae10d873870aa478157ee28a00e0a7a686387d6da3e09d415367df8"
+          },
+          {
+            "method": "GET",
+            "path": "/records/absent",
+            "status": 404,
+            "body_sha256": "5ea81714804951ee5eef8cd110e89f096202eb7a7d10778219910dc9db71d461"
+          }
+        ],
+        "decisions": [
+          {
+            "principal": "alice",
+            "principal_tenant": "A",
+            "object": "a1",
+            "policy": "tenant-check"
+          },
+          {
+            "principal": "alice",
+            "principal_tenant": "A",
+            "object": "b1",
+            "policy": "tenant-check"
+          },
+          {
+            "principal": "bob",
+            "principal_tenant": "B",
+            "object": "b1",
+            "policy": "tenant-check"
+          },
+          {
+            "principal": "alice",
+            "principal_tenant": "A",
+            "object": null,
+            "policy": "tenant-check"
+          }
+        ],
+        "listener_closed": true
+      }
+    }
+  },
+  "metadata": {
+    "status": "passed",
+    "docx": [
+      {
+        "file": "current.docx",
+        "bytes": 1533,
+        "sha256": "1173b7d717c7de40094be41e7d06425d72ea3c66aa091134ec3f1cfbb5e2b2fa",
+        "creator_claim": "PUBLIC-AUTHOR",
+        "created_claim": "2022-01-01T00:00:00Z",
+        "hyperlinks": [
+          "https://api.teaching.invalid/catalog"
+        ],
+        "host_leads": [
+          "api.teaching.invalid"
+        ],
+        "links_followed": 0,
+        "register_checks": {
+          "api.teaching.invalid": {
+            "owner": "Owned fixture A",
+            "status": "current",
+            "observed_at": "2026-10-06"
+          }
+        }
+      },
+      {
+        "file": "stale.docx",
+        "bytes": 1537,
+        "sha256": "9efe4a790d47fcd9316884605528ac63065c680ea39b944237928037caef09b9",
+        "creator_claim": "PREVIOUS-EDITOR",
+        "created_claim": "2022-01-01T00:00:00Z",
+        "hyperlinks": [
+          "https://archive.teaching.invalid/catalog"
+        ],
+        "host_leads": [
+          "archive.teaching.invalid"
+        ],
+        "links_followed": 0,
+        "register_checks": {
+          "archive.teaching.invalid": {
+            "owner": "Archived fixture",
+            "status": "retired",
+            "observed_at": "2026-10-06"
+          }
+        }
+      }
+    ],
+    "pdf": {
+      "file": "teaching.pdf",
+      "sha256": "539cf1e7ec86bf54f5c42935ba4063dbb856d562940818365390773b2b3191ed",
+      "author_claim": "PUBLIC-AUTHOR",
+      "title_claim": "Generated provenance fixture"
+    },
+    "owned_asset_register": {
+      "api.teaching.invalid": {
+        "owner": "Owned fixture A",
+        "status": "current",
+        "observed_at": "2026-10-06"
+      },
+      "archive.teaching.invalid": {
+        "owner": "Archived fixture",
+        "status": "retired",
+        "observed_at": "2026-10-06"
+      }
+    },
+    "external_requests": 0,
+    "limit": "Register is original teaching ground truth, not DNS or independent organization verification. Author/date fields can be copied or edited."
+  },
+  "policy": {
+    "status": "passed",
+    "kind": "offline narrow model only",
+    "rules": [
+      {
+        "id": "allow-teaching",
+        "action": "allow",
+        "path": "C:\\Teaching\\*",
+        "except": [
+          "C:\\Teaching\\Untrusted\\*"
+        ],
+        "principal": "Everyone"
+      },
+      {
+        "id": "deny-probe",
+        "action": "deny",
+        "path": "C:\\Teaching\\Denied\\*",
+        "except": [],
+        "principal": "TEACHING-USER"
+      }
+    ],
+    "cases": {
+      "allow": {
+        "result": "model-allow",
+        "enforcement": "enforced",
+        "matched": [
+          "allow-teaching"
+        ],
+        "would_block": false,
+        "actual_execution": "unexecuted",
+        "reason": "Explicit allow"
+      },
+      "exception": {
+        "result": "model-deny",
+        "enforcement": "enforced",
+        "matched": [],
+        "would_block": true,
+        "actual_execution": "unexecuted",
+        "reason": "No allow in this modeled nonempty collection"
+      },
+      "deny_precedes_allow": {
+        "result": "model-deny",
+        "enforcement": "enforced",
+        "matched": [
+          "allow-teaching",
+          "deny-probe"
+        ],
+        "would_block": true,
+        "actual_execution": "unexecuted",
+        "reason": "Explicit deny precedence"
+      },
+      "audit": {
+        "result": "model-deny",
+        "enforcement": "audit",
+        "matched": [
+          "allow-teaching",
+          "deny-probe"
+        ],
+        "would_block": true,
+        "actual_execution": "unexecuted",
+        "reason": "Explicit deny precedence"
+      },
+      "unsupported_publisher": {
+        "result": "inconclusive",
+        "reason": "Only explicit path rules are modeled; no publisher/hash/collection/token engine."
+      },
+      "different_principal": {
+        "result": "model-allow",
+        "enforcement": "enforced",
+        "matched": [
+          "allow-teaching"
+        ],
+        "would_block": false,
+        "actual_execution": "unexecuted",
+        "reason": "Explicit allow"
+      }
+    },
+    "unsupported": [
+      "native Windows enforcement",
+      "publisher/hash rules",
+      "real token groups",
+      "path alias/reparse points",
+      "App Control",
+      "CLM",
+      "AMSI",
+      "Office trust decisions"
+    ],
+    "policy_changes": 0
+  },
+  "managed": {
+    "status": "passed",
+    "runtime": "Mono JIT compiler version 6.8.0.105 (Debian 6.8.0.105+dfsg-3.6ubuntu2 Sun Mar 31 02:55:28 UTC 2024)",
+    "compiler": "Mono C# compiler version 6.8.0.105",
+    "assembly_sha256": "72bc44df8756904140da228cad85eec819ef7b7c543c12d219526ad3982fffa0",
+    "accepted": {
+      "exit_code": 0,
+      "stdout": "marker=42 pid=69 pointer_bytes=8 platform=Unix sha256=014cdaccb92ab3d00220bded49867f4423098723f54425272fa2102922133d72\nwin32_api=unexecuted-on-this-platform\n",
+      "stderr": ""
+    },
+    "rejected": {
+      "exit_code": 2,
+      "stdout": "input-rejected\n",
+      "stderr": ""
+    },
+    "scope": "Actual Mono managed execution on Linux; no Windows API, AppLocker, Office, PowerShell, AMSI or endpoint enforcement executed."
+  },
+  "unexecuted": {
+    "native_windows": "Windows kernel, WinDbg/MSVC build, native PE loader, SEH and protection/ROP retests unexecuted.",
+    "client_policy": "Windows AppLocker/App Control, PowerShell, Office origin/trust, token and detection-layer retests unexecuted. Offline path-rule model is separate.",
+    "framework": "No real Metasploit/C2 framework run, proxy/egress/TLS or production detection stack.",
+    "learner": "No independent timed, immediate/delayed learner or physical paper-only lookup trial."
+  },
+  "cleanup": "All finite owned children exited, loopback listeners/server threads closed; successful anonymous RX mapping unmapped. Faulted NX child mapping reclaimed at process exit. No services, policies or global installation changed."
+}

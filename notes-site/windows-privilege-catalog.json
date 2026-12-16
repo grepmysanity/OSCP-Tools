@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "date": "2026-10-27",
+  "authority": "https://learn.microsoft.com/en-us/windows/win32/secauthz/privilege-constants",
+  "baseline_disclaimer": "Indicative user/service context; NOT guaranteed policy defaults or evidence of elevation. Check effective token and host policy.",
+  "records": [
+    {
+      "name": "SeAssignPrimaryTokenPrivilege",
+      "tier": "HIGH",
+      "baseline": "Often assigned to service identities and elevated administrators; unusual for an ordinary user",
+      "conditions": "Must control a suitable primary token handle, target process context and often additional process rights.",
+      "pathway": "Token-based process creation / replacement; examine CreateProcessAsUser conditions and RunasCs or service execution. Not sufficient alone.",
+      "verify": "whoami /all; inspect intended logon account and process token",
+      "reference": "runascs-reference.html"
+    },
+    {
+      "name": "SeAuditPrivilege",
+      "tier": "LOW",
+      "baseline": "Security authority or auditing components; rare in ordinary user tokens",
+      "conditions": "Allows generating audit events, not changing audit policy.",
+      "pathway": "Check whether auditing software assumes only trusted producers; no inherent local privilege escalation.",
+      "verify": "whoami /priv; check audit policy (read-only): auditpol /get /category:*",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeBackupPrivilege",
+      "tier": "HIGH",
+      "baseline": "Backup Operators, elevated admins, backup service tokens; abnormal on ordinary user",
+      "conditions": "Backup-aware API / software and accessible source; privilege may be disabled until specifically enabled.",
+      "pathway": "Backup-mode file and registry reads even where ordinary read ACL fails; test non-destructive read capability. Sensitive credential material may be readable but SYSTEM execution is not automatic.",
+      "verify": "whoami /priv; whoami /groups; confirm backup-capable API and file context",
+      "reference": "privesc.html#windows-privilege-escalation-token-privileges"
+    },
+    {
+      "name": "SeChangeNotifyPrivilege",
+      "tier": "COMMON",
+      "baseline": "Usually enabled for standard users, services and administrators",
+      "conditions": "Bypasses directory traversal access checks; does not bypass final object read/write permissions.",
+      "pathway": "No standalone escalation: follow normal filesystem ACL and object access checks.",
+      "verify": "whoami /priv; icacls \"C:\\Path\\To\\Object\"",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeCreateGlobalPrivilege",
+      "tier": "CONDITIONAL",
+      "baseline": "Common in service / administrative contexts; may appear in specific user service tokens",
+      "conditions": "Shared named object with a privileged consumer and unsafe ACL or namespace logic.",
+      "pathway": "Investigate namespace collisions / writable shared sections only with a proven privileged consumer; the right alone is not an escalation.",
+      "verify": "whoami /priv; inspect mapped object consumers and their DACLs",
+      "reference": "dll-hijack-workflow.html"
+    },
+    {
+      "name": "SeCreatePagefilePrivilege",
+      "tier": "LOW",
+      "baseline": "Elevated administrators/system maintenance identities; unusual on users",
+      "conditions": "Pagefile modification requires supported system configuration and admin control plane.",
+      "pathway": "System-availability / disk-state concern; no dependable standalone escalation.",
+      "verify": "whoami /priv; systeminfo",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeCreatePermanentPrivilege",
+      "tier": "HIGH",
+      "baseline": "Trusted system/service components; exceptionally rare in ordinary users",
+      "conditions": "Creating permanent object-manager objects is specialized and OS-version-dependent.",
+      "pathway": "Investigate privileged object namespace consumers and token boundaries; no generic exploit recipe.",
+      "verify": "whoami /priv; whoami /all",
+      "reference": "privesc.html"
+    },
+    {
+      "name": "SeCreateSymbolicLinkPrivilege",
+      "tier": "CONDITIONAL",
+      "baseline": "Administrators, selected developer / service contexts; developer mode can change symlink creation conditions",
+      "conditions": "A privileged operation follows or creates an attacker-influenced filesystem path; path redirection must cross an actual trust boundary.",
+      "pathway": "Symlink/file-race or DLL/file replacement only if the privileged consumer follows the link insecurely; Developer Mode is not proof of privilege escalation.",
+      "verify": "whoami /priv; fsutil behavior query symlinkevaluation; icacls \"C:\\Path\\To\\Dir\"",
+      "reference": "dll-hijack-workflow.html"
+    },
+    {
+      "name": "SeCreateTokenPrivilege",
+      "tier": "CRITICAL",
+      "baseline": "Trusted subsystem only; essentially never on ordinary users",
+      "conditions": "Specialized token creation code, authorized handle and OS protections.",
+      "pathway": "Token creation can cross major security boundaries; verify its presence and account legitimacy before a carefully bounded lab test.",
+      "verify": "whoami /priv; whoami /all",
+      "reference": "privesc.html#windows-privilege-escalation-token-privileges"
+    },
+    {
+      "name": "SeDebugPrivilege",
+      "tier": "HIGH",
+      "baseline": "Elevated administrators/debugging services; frequently absent from filtered admin tokens",
+      "conditions": "Enabled privilege, process access and mitigations (PPL, Credential Guard, protected process policies).",
+      "pathway": "Read/debug higher-privilege processes or inspect service memory; may expose secrets/tokens depending on protections, not an automatic LSASS dump.",
+      "verify": "whoami /priv; tasklist /v; verify process protections before access",
+      "reference": "mimikatz-reference.html"
+    },
+    {
+      "name": "SeDelegateSessionUserImpersonatePrivilege",
+      "tier": "HIGH",
+      "baseline": "Session and broker components on supported versions; unusual for ordinary users",
+      "conditions": "Another user in the same applicable session and usable impersonation token; distinct from SeImpersonatePrivilege.",
+      "pathway": "Assess cross-user impersonation within a session under the exact API and session boundaries; not a general potato prerequisite.",
+      "verify": "whoami /priv; query user; whoami /logonid",
+      "reference": "runascs-reference.html"
+    },
+    {
+      "name": "SeEnableDelegationPrivilege",
+      "tier": "HIGH",
+      "baseline": "Domain controllers / highly privileged domain administrators; uncommon local user token",
+      "conditions": "Domain object permissions and trusted-for-delegation policy; DC and domain context required.",
+      "pathway": "AD delegation configuration may create credential exposure paths when coupled with relevant object rights; not a ticket by itself.",
+      "verify": "whoami /priv; whoami /groups; domain identity inspection",
+      "reference": "identity-workflows.html"
+    },
+    {
+      "name": "SeImpersonatePrivilege",
+      "tier": "HIGH",
+      "baseline": "Common in local service, network service, IIS/app-pool and service-like identities; rare for ordinary interactive users",
+      "conditions": "A privileged client authenticates to a controlled or usable endpoint; token type, integrity and OS protections matter.",
+      "pathway": "Client-impersonation / token-based escalation family; compare PrintSpoofer and related methods by OS build and actual trigger. OffSec spoofing restriction applies to the implemented behavior, not the privilege name.",
+      "verify": "whoami /priv; whoami /all; systeminfo",
+      "reference": "privesc.html#windows-privilege-escalation-token-privileges"
+    },
+    {
+      "name": "SeIncreaseBasePriorityPrivilege",
+      "tier": "LOW",
+      "baseline": "Elevated users and select services; can differ by Windows edition",
+      "conditions": "Process scheduler access and target process rights.",
+      "pathway": "Priority manipulation / availability issue; no independent elevation.",
+      "verify": "whoami /priv; tasklist /v",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeIncreaseQuotaPrivilege",
+      "tier": "CONDITIONAL",
+      "baseline": "Elevated administrators, some services; often used together with process-creation APIs",
+      "conditions": "Process or token handles and cooperating privileges when assigning or creating processes.",
+      "pathway": "A possible prerequisite for CreateProcessAsUser and token assignment, not a standalone escalation path.",
+      "verify": "whoami /priv; whoami /all",
+      "reference": "runascs-reference.html"
+    },
+    {
+      "name": "SeIncreaseWorkingSetPrivilege",
+      "tier": "COMMON",
+      "baseline": "May be assigned to ordinary interactive users; policy dependent",
+      "conditions": "Working set changes remain subject to process access.",
+      "pathway": "Memory-management operation, no standalone privilege escalation.",
+      "verify": "whoami /priv; tasklist /v",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeLoadDriverPrivilege",
+      "tier": "HIGH",
+      "baseline": "Elevated admins and driver management roles; abnormal on ordinary users",
+      "conditions": "Driver image policy, signing, code integrity/HVCI and permitted install/loading pathway.",
+      "pathway": "Driver loading can cross kernel boundary when a vulnerable or insecure driver is involved; privilege alone does not bypass driver-signing controls. High system risk.",
+      "verify": "whoami /priv; driverquery /v; systeminfo",
+      "reference": "privesc.html"
+    },
+    {
+      "name": "SeLockMemoryPrivilege",
+      "tier": "LOW",
+      "baseline": "Specialized services/databases and administrators via policy",
+      "conditions": "Memory lock APIs and working-set constraints.",
+      "pathway": "Performance/availability risk only in isolation; no reliable LPE.",
+      "verify": "whoami /priv; tasklist /v",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeMachineAccountPrivilege",
+      "tier": "CONDITIONAL",
+      "baseline": "AD Authenticated Users may be granted machine creation subject to MAQ/policy; not a local admin right",
+      "conditions": "Domain context, ms-DS-MachineAccountQuota, effective LDAP object permissions and domain restrictions.",
+      "pathway": "Machine account creation may be a prerequisite for specific delegation/AD paths; nonzero MAQ does not itself grant DC access or RBCD rights.",
+      "verify": "whoami /all; nltest /dsgetdc:YOURDOMAIN; directory-policy check",
+      "reference": "ad.html"
+    },
+    {
+      "name": "SeManageVolumePrivilege",
+      "tier": "HIGH",
+      "baseline": "Volume-management administrators and service identities; abnormal on users",
+      "conditions": "Volume operation, target file system and OS-specific control API.",
+      "pathway": "Some vulnerable volume/ACL-maintenance workflows affect protected files; investigate exact supported volume action and rollback, not an assumed universal ACL bypass.",
+      "verify": "whoami /priv; fsutil fsinfo drives; mountvol",
+      "reference": "privesc.html#windows-privilege-escalation-token-privileges"
+    },
+    {
+      "name": "SeProfileSingleProcessPrivilege",
+      "tier": "LOW",
+      "baseline": "Administrators and profiling services; user policy varies",
+      "conditions": "Supported profiling interfaces and target process access.",
+      "pathway": "Profiling / possible information disclosure; no deterministic token escalation.",
+      "verify": "whoami /priv; tasklist",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeRelabelPrivilege",
+      "tier": "HIGH",
+      "baseline": "Security services / trusted admins; rare on ordinary users",
+      "conditions": "Mandatory integrity label operation and object ownership/control; DACL checks remain.",
+      "pathway": "Change object integrity labels in relevant contexts; evaluate integrity + ACL together, not as an arbitrary write bypass.",
+      "verify": "whoami /priv; icacls \"C:\\Path\\To\\Object\"",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeRemoteShutdownPrivilege",
+      "tier": "LOW",
+      "baseline": "Administrators and delegated operators; not standard ordinary user behavior",
+      "conditions": "Network reachability and target shutdown policy/rights.",
+      "pathway": "Can disrupt remote hosts; no native local privilege escalation.",
+      "verify": "whoami /priv; gpresult /r",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeRestorePrivilege",
+      "tier": "HIGH",
+      "baseline": "Backup Operators, elevated admins, restore services; anomalous for ordinary users",
+      "conditions": "Restore-aware operations, enabled token and a file/registry object usable by privileged service.",
+      "pathway": "Restore-mode writes and owner/security changes bypass certain file ACL checks. A privilege-escalation chain still needs a safe, verified privileged consumer; replacing system binaries is destructive.",
+      "verify": "whoami /priv; icacls \"C:\\Path\\To\\Object\"; inspect service command line",
+      "reference": "vault-technique-review.html"
+    },
+    {
+      "name": "SeSecurityPrivilege",
+      "tier": "HIGH",
+      "baseline": "Elevated security administrators and audit services; uncommon standard user",
+      "conditions": "Specific SACL/audit access requested by the API and audit-policy controls.",
+      "pathway": "Read/change security auditing information; tampering/visibility impact, no guaranteed execution as SYSTEM.",
+      "verify": "whoami /priv; auditpol /get /category:*",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeShutdownPrivilege",
+      "tier": "LOW",
+      "baseline": "Can be present for interactive local users depending on policy; also administrators",
+      "conditions": "Interactive vs remote shutdown rights are distinct.",
+      "pathway": "Can power down system; not privilege escalation.",
+      "verify": "whoami /priv; gpresult /r",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeSyncAgentPrivilege",
+      "tier": "CRITICAL",
+      "baseline": "Domain controller trusted identities including DC Administrator and LocalSystem; unusual elsewhere",
+      "conditions": "Domain controller and LDAP directory synchronization service context; separate from AD replication extended rights used by DCSync.",
+      "pathway": "May allow wide directory reads by trusted synchronization agent. Investigate server role and scope; do NOT treat as automatically equivalent to Get-Changes-All or DCSync permission.",
+      "verify": "whoami /priv; nltest /dsgetdc:YOURDOMAIN; verify server role",
+      "reference": "identity-workflows.html"
+    },
+    {
+      "name": "SeSystemEnvironmentPrivilege",
+      "tier": "HIGH",
+      "baseline": "Elevated admins and firmware-management agents; not ordinary users",
+      "conditions": "Supported firmware/UEFI interface and platform policy.",
+      "pathway": "Firmware/boot configuration modifications are sensitive and disruptive; no generic local escalation without additional flaws.",
+      "verify": "whoami /priv; systeminfo",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeSystemProfilePrivilege",
+      "tier": "LOW",
+      "baseline": "Administrators and profiling services",
+      "conditions": "System profiling interface and sampling permission.",
+      "pathway": "Information exposure / performance only; not a direct privilege-escalation mechanism.",
+      "verify": "whoami /priv; typeperf -qx",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeSystemtimePrivilege",
+      "tier": "LOW",
+      "baseline": "Administrators and certain service contexts; policy dependent",
+      "conditions": "System clock changes, requiring relevant setting.",
+      "pathway": "Time skew may disrupt Kerberos, logs and TLS; not a direct escalation.",
+      "verify": "whoami /priv; w32tm /query /status",
+      "reference": "kerberos-workflows.html"
+    },
+    {
+      "name": "SeTakeOwnershipPrivilege",
+      "tier": "HIGH",
+      "baseline": "Elevated administrators, delegated operators; rare for ordinary users",
+      "conditions": "Object exists and is securable; owner change may permit DACL modification, depending on object type and protection.",
+      "pathway": "Take ownership of file/registry/object, then assess whether changing DACL exposes a privileged consumer; no unconditional write/execute rights on all objects.",
+      "verify": "whoami /priv; icacls \"C:\\Path\\To\\Object\"",
+      "reference": "privesc.html#windows-privilege-escalation-token-privileges"
+    },
+    {
+      "name": "SeTcbPrivilege",
+      "tier": "CRITICAL",
+      "baseline": "Trusted computing base components (e.g., LSA/trusted services); almost never normal interactive users",
+      "conditions": "Trusted security subsystem and intended token/logon API; possession is unusually powerful.",
+      "pathway": "Potential ability to act as OS or manipulate identity/logon context. Treat unexpected assignment as high severity; do not conflate with simple Administrator membership.",
+      "verify": "whoami /priv; whoami /all",
+      "reference": "privesc.html#windows-privilege-escalation-token-privileges"
+    },
+    {
+      "name": "SeTimeZonePrivilege",
+      "tier": "COMMON",
+      "baseline": "Often permitted to interactive users depending on group policy",
+      "conditions": "Time-zone changes do not alter UTC clock itself.",
+      "pathway": "No standalone escalation; useful distinction when diagnosing Kerberos clock errors.",
+      "verify": "whoami /priv; tzutil /g; w32tm /query /status",
+      "reference": "kerberos-workflows.html"
+    },
+    {
+      "name": "SeTrustedCredManAccessPrivilege",
+      "tier": "CRITICAL",
+      "baseline": "Trusted credential services; very unusual outside tightly controlled subsystems",
+      "conditions": "Credential Manager trusted caller interface and API restrictions.",
+      "pathway": "Can expose privileged credential-management interfaces if functional; privilege name does not imply arbitrary password export from vaults.",
+      "verify": "whoami /priv; cmdkey /list (lists entries, not passwords)",
+      "reference": "credentials.html"
+    },
+    {
+      "name": "SeUndockPrivilege",
+      "tier": "LOW",
+      "baseline": "Legacy/mobile interactive policies; not commonly relevant to modern servers",
+      "conditions": "Physical docking policy/device.",
+      "pathway": "No usable local elevation in normal circumstances.",
+      "verify": "whoami /priv; systeminfo",
+      "reference": "windows-native-fallbacks.html"
+    },
+    {
+      "name": "SeUnsolicitedInputPrivilege",
+      "tier": "LEGACY",
+      "baseline": "Legacy / not applicable to modern Windows deployments",
+      "conditions": "Old terminal-device facilities not present in most environments.",
+      "pathway": "Historical constant only; no practical modern standalone escalation.",
+      "verify": "whoami /priv; verify OS build",
+      "reference": "windows-native-fallbacks.html"
+    }
+  ]
+}

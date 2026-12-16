@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "reviewed": "2026-10-27",
+  "sources": [
+    "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+    "https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ"
+  ],
+  "records": [
+    {
+      "name": "Token and logon discovery",
+      "example": "whoami /all; whoami /priv; whoami /groups; whoami /logonid",
+      "status": "PERMITTED",
+      "check": "Read-only; scope to an exam host.",
+      "reference": "windows-token-effective-access.html"
+    },
+    {
+      "name": "Object ACL inspection",
+      "example": "icacls; Get-Acl; service configuration reads",
+      "status": "PERMITTED",
+      "check": "Read only; paths exist; no ACL mutation.",
+      "reference": "windows-token-effective-access.html#effective-rights"
+    },
+    {
+      "name": "Backup-aware read",
+      "example": "SeBackup plus documented backup API",
+      "status": "CONDITIONAL",
+      "check": "Manual, scoped; sensitive files may contain credentials; does not prove execution.",
+      "reference": "windows-privilege-playbooks.html#SeBackupPrivilege"
+    },
+    {
+      "name": "Restore-aware protected write",
+      "example": "SeRestore with backup/restore-aware API",
+      "status": "CONDITIONAL",
+      "check": "State-changing; verify target, restore permission, exact flags and rollback.",
+      "reference": "windows-privilege-playbooks.html#SeRestorePrivilege"
+    },
+    {
+      "name": "Service token impersonation",
+      "example": "SeImpersonate with explicitly selected client technique",
+      "status": "CONDITIONAL",
+      "check": "Verify selected trigger and feature behavior; spoofing is explicitly prohibited if performed.",
+      "reference": "windows-privilege-playbooks.html#SeImpersonatePrivilege"
+    },
+    {
+      "name": "Primary token process creation",
+      "example": "CreateProcessAsUser / CreateProcessWithToken",
+      "status": "CONDITIONAL",
+      "check": "Token handle rights; manual operation and logged outcome.",
+      "reference": "windows-privilege-playbooks.html#SeAssignPrimaryTokenPrivilege"
+    },
+    {
+      "name": "Process introspection",
+      "example": "SeDebug process listing/legitimate debugger",
+      "status": "PERMITTED",
+      "check": "Manual process/rights queries only, no mass dump.",
+      "reference": "windows-privilege-playbooks.html#SeDebugPrivilege"
+    },
+    {
+      "name": "Sensitive process memory extraction",
+      "example": "Mimikatz/other per-process acquisition options",
+      "status": "CONDITIONAL",
+      "check": "Only manual, scoped use; distinguish PPL and credential material; review exact operation.",
+      "reference": "mimikatz-reference.html"
+    },
+    {
+      "name": "File ownership modification",
+      "example": "takeown / reviewed API",
+      "status": "CONDITIONAL",
+      "check": "Object mutation with ACL consequences; snapshot and rollback.",
+      "reference": "windows-privilege-playbooks.html#SeTakeOwnershipPrivilege"
+    },
+    {
+      "name": "Kernel driver change",
+      "example": "SeLoadDriver driver loading or replacement",
+      "status": "CONDITIONAL",
+      "check": "Can crash targets; signing/code-integrity and prohibited automation constraints.",
+      "reference": "windows-privilege-playbooks.html#SeLoadDriverPrivilege"
+    },
+    {
+      "name": "Volume changes",
+      "example": "SeManageVolume FSCTL operation",
+      "status": "CONDITIONAL",
+      "check": "Filesystem integrity risk; no automatic escalation.",
+      "reference": "windows-privilege-playbooks.html#SeManageVolumePrivilege"
+    },
+    {
+      "name": "GPO read-only review",
+      "example": "Get-GPO/Get-GPPermission/Get-GPInheritance/gpresult",
+      "status": "PERMITTED",
+      "check": "Requires authorized directory access and optional RSAT.",
+      "reference": "gpo-control-workflow.html#read-only"
+    },
+    {
+      "name": "GPO change or SharpGPOAbuse",
+      "example": "Individual manual GPO setting update",
+      "status": "CONDITIONAL",
+      "check": "State-changing; link/scope/ACL/replication/rollback; check tool feature.",
+      "reference": "gpo-control-workflow.html#proof-and-rollback"
+    },
+    {
+      "name": "RunasCs normal child process",
+      "example": "explicit supplied credentials; no special bypass option",
+      "status": "CONDITIONAL",
+      "check": "Credential handling/logon type rights; inspect API selected, output.",
+      "reference": "runascs-failure-matrix.html"
+    },
+    {
+      "name": "RunasCs --bypass-uac",
+      "example": "token filtering workaround",
+      "status": "CONDITIONAL",
+      "check": "Higher-impact feature; not automatically banned, but test eligibility by exact implementation.",
+      "reference": "runascs-failure-matrix.html#logon-types"
+    },
+    {
+      "name": "RunasCs --remote-impersonation",
+      "example": "thread impersonation",
+      "status": "CONDITIONAL",
+      "check": "Token and process semantics; require justified target and eligibility review.",
+      "reference": "runascs-failure-matrix.html#selection"
+    },
+    {
+      "name": "RunasCs -r",
+      "example": "remote stdin/stdout redirection",
+      "status": "CONDITIONAL",
+      "check": "Check intended endpoint and network rules; mere redirection not blanket banned.",
+      "reference": "runascs-failure-matrix.html"
+    },
+    {
+      "name": "PowerUp Invoke-AllChecks",
+      "example": "aggregate manual enumeration",
+      "status": "CONDITIONAL",
+      "check": "Check all invoked functions for forbidden auto-exploitation/changes.",
+      "reference": "powerup-reference.html"
+    },
+    {
+      "name": "PowerUp Set-ServiceBinaryPath",
+      "example": "service modification helper",
+      "status": "CONDITIONAL",
+      "check": "Manual state change, explicit service and rollback; verify exact function.",
+      "reference": "powerup-reference.html"
+    },
+    {
+      "name": "Impacket manual Kerberos service query",
+      "example": "getST/getTGT on a specified authorized principal",
+      "status": "CONDITIONAL",
+      "check": "Credential and service scope; acquisition does not automatically permit impersonation.",
+      "reference": "impacket-reference.html"
+    },
+    {
+      "name": "Nmap targeted checks",
+      "example": "bounded Nmap service probes/scripts",
+      "status": "PERMITTED",
+      "check": "Do not turn into a mass vulnerability scanner.",
+      "reference": "enumeration.html"
+    },
+    {
+      "name": "Responder passive capture",
+      "example": "listening without poisoning",
+      "status": "CONDITIONAL",
+      "check": "Inspect specific enabled modules: no spoofing/poisoning.",
+      "reference": "oscp-tool-safety.html"
+    },
+    {
+      "name": "Responder LLMNR/NBNS poisoning",
+      "example": "spoofed protocol replies",
+      "status": "PROHIBITED",
+      "check": "OffSec spoofing restriction.",
+      "reference": "oscp-tool-safety.html"
+    },
+    {
+      "name": "Generic IP/ARP/DNS/NBNS spoofing",
+      "example": "forged network identity replies",
+      "status": "PROHIBITED",
+      "check": "Explicitly prohibited regardless of tool.",
+      "reference": "exam-tool-rules.html"
+    },
+    {
+      "name": "Automatic exploit chains",
+      "example": "auto exploit/pwn/spray exploit modules",
+      "status": "PROHIBITED",
+      "check": "OffSec excludes automatic exploitation tools.",
+      "reference": "exam-tool-rules.html"
+    },
+    {
+      "name": "Mass vulnerability scanning",
+      "example": "Nessus/OpenVAS-type mass scanning",
+      "status": "PROHIBITED",
+      "check": "Explicitly prohibited.",
+      "reference": "exam-tool-rules.html"
+    },
+    {
+      "name": "Metasploit against multiple targets",
+      "example": "auxiliary/exploit/post or Meterpreter against additional targets",
+      "status": "PROHIBITED",
+      "check": "One target selection rule, including check modules.",
+      "reference": "exam-tool-rules.html"
+    },
+    {
+      "name": "Interactive AI use during exam",
+      "example": "ChatGPT/other LLM help for exam or reporting",
+      "status": "PROHIBITED",
+      "check": "Explicitly prohibited during both exam and reporting phase.",
+      "reference": "exam-tool-rules.html"
+    }
+  ]
+}

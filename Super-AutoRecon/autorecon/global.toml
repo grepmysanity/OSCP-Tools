@@ -1,0 +1,84 @@
+[global.username-wordlist]
+default = '/usr/share/seclists/Usernames/top-usernames-shortlist.txt'
+help = 'A wordlist of usernames, useful for bruteforcing. Default: %(default)s'
+
+[global.password-wordlist]
+# The placeholder below is replaced with the real wordlists directory when this file is installed,
+# by install.sh or by AutoRecon itself when it seeds the config directory. See README.md; AutoRecon
+# expands neither ~ nor $HOME inside a config value, so a portable path is not possible here.
+default = '@WORDLISTS@/darkweb2017-top100.txt'
+help = 'A wordlist of passwords, useful for bruteforcing. Default: %(default)s'
+
+[global.domain]
+help = 'The domain to use (if known). Used for DNS and/or Active Directory. Default: %(default)s'
+
+[global.cookie]
+help = "Session cookie(s) for the authenticated HTTP pass (http-auth plugin), copied from the browser after a manual login. 'NAME=VALUE; N2=V2' for every HTTP port, 'PORT:NAME=VALUE' for one port, several joined with |. Default: none"
+
+[global.ab-creds]
+help = "Assumed-breach credential file for the assumed-breach-* plugins (SMB, LDAP, WinRM, MSSQL, RDP checks with one given account). Lines user=, pass= (or hash=), optional domain=; mode 0600 (e.g. install -m 600 /dev/null FILE, then edit it). Use an absolute path. The values never appear in commands or logs. Default: none (pass off)"
+
+[global.ab-max-failed-hosts]
+default = 2
+help = 'Stop the assumed-breach pass on every host after this many hosts reject the credential (lockout guard). Default: %(default)s'
+
+# Configure global pattern matching here.
+[[pattern]]
+description = 'Nmap script found a potential vulnerability. ({match})'
+pattern = 'State: (?:(?:LIKELY\_?)?VULNERABLE)'
+
+[[pattern]]
+pattern = '(?i)unauthorized'
+
+[[pattern]]
+description = 'CVE Identified: {match}'
+pattern = '(CVE-\d{4}-\d{4,7})'
+
+# Local additions: things worth a line in _patterns.log whichever plugin saw them.
+[[pattern]]
+description = 'Anonymous / guest access allowed'
+pattern = '(?i)(anonymous|guest) (ftp )?(login|access|bind|session) (is )?(allowed|accepted|granted|ok|successful)'
+
+[[pattern]]
+description = 'Directory listing enabled'
+pattern = '(?i)<title>Index of /|Directory listing for /'
+
+[[pattern]]
+description = 'SMBv1 enabled'
+pattern = '(?i)SMBv1\) \[dangerous'
+
+[[pattern]]
+description = 'SMB signing not required (relay possible)'
+pattern = '(?i)message_signing:\s*disabled|Message signing (is )?(disabled|not required)|signing:False'
+
+[[pattern]]
+description = 'HTTP PUT or DELETE allowed'
+pattern = '(?i)Allowed Methods:[^\n]*\b(PUT|DELETE)\b'
+
+[[pattern]]
+description = 'Risky HTTP methods'
+pattern = '(?i)Potentially risky methods:'
+
+[[pattern]]
+description = 'WebDAV enabled'
+pattern = '(?i)WebDAV (type|is enabled)|http-webdav-scan:'
+
+[[pattern]]
+description = 'NFS export without root squash'
+pattern = '(?i)no_root_squash'
+
+[[pattern]]
+description = 'X11 access granted'
+pattern = '(?i)X server access is granted'
+
+[[pattern]]
+description = 'Password/credential string in output: {match}'
+pattern = '(?i)\b(password|passwd|pwd|secret|api[_-]?key|connectionstring)\s*[=:]\s*["\x27]?[A-Za-z0-9!@#$%^&*()_+\-={}\[\]|;<>,.?/]{4,}'
+
+[[pattern]]
+description = 'Private key material'
+pattern = '-----BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----'
+
+[[pattern]]
+description = 'Default credentials mentioned: {match}'
+pattern = '(?i)default (credentials|password|login)[^\n]{0,60}'

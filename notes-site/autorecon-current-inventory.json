@@ -1,0 +1,1698 @@
+{
+  "scope": "Installed user-local source only. sudo autorecon uses the root copy; compare after sync.",
+  "directory": "~/.local/share/AutoRecon/plugins",
+  "python_files": 126,
+  "plugin_entries": 125,
+  "helper_files": 1,
+  "files": [
+    {
+      "file": "_oscp_report_support.py",
+      "sha256": "cdb752d5085356f2fd275169fc749d61286e68c1c0a1841a05c79819010abcd8",
+      "kind": "helper",
+      "name": null,
+      "slug": null,
+      "slug_source": null,
+      "tags": []
+    },
+    {
+      "file": "arjun-params.py",
+      "sha256": "bff691b96e4c8f7b1e6c5cd8c6406675b12e29aa86929985b5e17aed4cedf297",
+      "kind": "ServiceScan",
+      "name": "Arjun Parameter Discovery",
+      "slug": "arjun-params",
+      "slug_source": "declared",
+      "tags": [
+        "safe",
+        "http",
+        "param-discovery",
+        "long",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "assumed-breach.py",
+      "sha256": "96ea1a93fc5955fd8305130b0cf827aaa661920b5d67db3e0385c3baa7cbe439",
+      "kind": "ServiceScan",
+      "name": "Assumed breach: SMB",
+      "slug": "assumed-breach-smb",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "smb",
+        "assumed-breach",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "bruteforce-ftp.py",
+      "sha256": "bb9b3682d7444db4f800751eb9d7de2704e8ed9879f6efc72599b9ff7dce5e8d",
+      "kind": "ServiceScan",
+      "name": "Bruteforce FTP",
+      "slug": "bruteforce-ftp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "ftp"
+      ]
+    },
+    {
+      "file": "bruteforce-http.py",
+      "sha256": "50286ba376530a2fa99e4db2fc9c6b5b633a377c18a1ff1fa718d309add48548",
+      "kind": "ServiceScan",
+      "name": "Bruteforce HTTP",
+      "slug": "bruteforce-http",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "http"
+      ]
+    },
+    {
+      "file": "bruteforce-rdp.py",
+      "sha256": "b86eecebd9ec749d6210c35fe74b6d414aef876175dee50cc5f6e95aef19bf63",
+      "kind": "ServiceScan",
+      "name": "Bruteforce RDP",
+      "slug": "bruteforce-rdp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "rdp"
+      ]
+    },
+    {
+      "file": "bruteforce-smb.py",
+      "sha256": "f080b7efd8fd0cc5b2cd571e11e2e3efb116a7da83f44b49163e02393fd3fe23",
+      "kind": "ServiceScan",
+      "name": "Bruteforce SMB",
+      "slug": "bruteforce-smb",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "bruteforce-ssh.py",
+      "sha256": "e2467a3877ad0184727d00e8344b6bc861a43fd0331441bfe5d867bb379367c6",
+      "kind": "ServiceScan",
+      "name": "Bruteforce SSH",
+      "slug": "bruteforce-ssh",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "ssh"
+      ]
+    },
+    {
+      "file": "cewl-wordlist.py",
+      "sha256": "4447e90a7361158302aa4dd83cbdb3deb5c13fb4f1f8936c152b37abc9b08d9b",
+      "kind": "ServiceScan",
+      "name": "CeWL Site Wordlist",
+      "slug": "cewl-wordlist",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "http",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "cms-scan.py",
+      "sha256": "01451fa4b3a7b5a29bd32b6f0ec0a879dd56bf3f716c6f1257dbb73d7db7d168",
+      "kind": "ServiceScan",
+      "name": "CMS Scan (droopescan)",
+      "slug": "cms-scan",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "http",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "curl-known-security.py",
+      "sha256": "e605e63a86c8a4c40b06a602def1ee388a7885a6713e0a790e92ec60b74089cd",
+      "kind": "ServiceScan",
+      "name": "Known Security",
+      "slug": "known-security",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "http"
+      ]
+    },
+    {
+      "file": "curl-robots.py",
+      "sha256": "55f943d487b70a5956a469bafd55018d4ac68372a009da7edba9a9ca36954ba1",
+      "kind": "ServiceScan",
+      "name": "Curl Robots",
+      "slug": "curl-robots",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "http"
+      ]
+    },
+    {
+      "file": "curl.py",
+      "sha256": "0b3ffcae27764fb1540547bba4089d5436d53cdd97426c73d5618befffcb48b2",
+      "kind": "ServiceScan",
+      "name": "Curl",
+      "slug": "curl",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "http"
+      ]
+    },
+    {
+      "file": "dirbuster.py",
+      "sha256": "fb6e46939fd7399051deaf91a9bfe734f281e0fc679d8e3a0bdfceb9987a8107",
+      "kind": "ServiceScan",
+      "name": "Directory Buster",
+      "slug": "dirbuster",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "http"
+      ]
+    },
+    {
+      "file": "dns-reverse-lookup.py",
+      "sha256": "33a0da64ecbb67c5bf6f9f5f1422f71778606ea53885e798a18c0e360806f760",
+      "kind": "ServiceScan",
+      "name": "DNS Reverse Lookup",
+      "slug": "dns-reverse-lookup",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "dns"
+      ]
+    },
+    {
+      "file": "dns-zone-transfer.py",
+      "sha256": "594f93c0d1a69511b510fc2bfbb97f8b9fc4d21e85972b23d681c2c7c7dcbc10",
+      "kind": "ServiceScan",
+      "name": "DNS Zone Transfer",
+      "slug": "dns-zone-transfer",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "dns"
+      ]
+    },
+    {
+      "file": "dnsrecon-subdomain-bruteforce.py",
+      "sha256": "52fd43ef26f11b26759907e7d3736b09d1afd7e6bec967611dbd72e93e5aad25",
+      "kind": "ServiceScan",
+      "name": "DnsRecon Bruteforce Subdomains",
+      "slug": "dnsrecon-brute",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "dns"
+      ]
+    },
+    {
+      "file": "dnsrecon.py",
+      "sha256": "8c819c9fe66533d6d5b0e3fd9a2c038e8a5ec78b113b3fbe6c58d69e9c38a7f7",
+      "kind": "ServiceScan",
+      "name": "DnsRecon Default Scan",
+      "slug": "dnsrecon",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "dns"
+      ]
+    },
+    {
+      "file": "enum4linux.py",
+      "sha256": "7571d35dfd34b92aea36a3f0f4d5e44f720f6c12b8b5a7167c13d3121d72a5e8",
+      "kind": "ServiceScan",
+      "name": "Enum4Linux",
+      "slug": "enum4linux",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "exposed-api.py",
+      "sha256": "a9121ab4b732ea2666527b940d7c38996cdea1230e4c913804c8957e99baee49",
+      "kind": "ServiceScan",
+      "name": "Exposed API Check",
+      "slug": "exposed-api",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "http",
+        "api",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "finger-user-enum.py",
+      "sha256": "0c0b5d5624c1cb5d5dee44b82ba9c2bfa27dab58d50db10baf424d1a3c2f5f23",
+      "kind": "ServiceScan",
+      "name": "Finger User Enumeration",
+      "slug": "finger-user-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "finger",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "ftp-anon-tree.py",
+      "sha256": "01286aa2f51a9816548177441e6c283398719239e219e06e89c06940585fce34",
+      "kind": "ServiceScan",
+      "name": "FTP Anonymous Tree",
+      "slug": "ftp-anonymous-tree",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ftp",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "get-arch.py",
+      "sha256": "96db6974cebd6a8c457897cc91dc860db983e629bdd7504217c94bd148cc3d46",
+      "kind": "ServiceScan",
+      "name": "get-arch",
+      "slug": "get-arch",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "rpc"
+      ]
+    },
+    {
+      "file": "http-auth.py",
+      "sha256": "59b844b1f475fe7b2173fe039660b6c1020f768c8bed6c8f0b458616686844ef",
+      "kind": "ServiceScan",
+      "name": "HTTP Authenticated Pass",
+      "slug": "http-auth",
+      "slug_source": "declared",
+      "tags": [
+        "auth-pass",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "http-cookies.py",
+      "sha256": "8e72703f750dd6d0eebcd58cc55b96174c1bc44fac3e3d00b082f786d84e61d3",
+      "kind": "ServiceScan",
+      "name": "HTTP Cookies",
+      "slug": "http-cookies",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "http",
+        "cookies",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "http-crawl.py",
+      "sha256": "8b856106fb142ddbd97a1eec889ebcaaa9b9b248a087581e3081bf0cf609dfd6",
+      "kind": "ServiceScan",
+      "name": "HTTP Crawl",
+      "slug": "http-crawl",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "http",
+        "crawl",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "http-git-recon.py",
+      "sha256": "237d036737fcb243ef29408c1072264144d5cd675d42435c6806001307d9917e",
+      "kind": "ServiceScan",
+      "name": "HTTP Exposed .git Recon",
+      "slug": "http-git-recon",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "http",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "http-sensitive-files.py",
+      "sha256": "98a6dff4da533b1e8b21cf4be45993489f51e9ea045519f29a2a969c57830bb8",
+      "kind": "ServiceScan",
+      "name": "HTTP Sensitive Files",
+      "slug": "http-sensitive-files",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "http",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "ident-enum.py",
+      "sha256": "a351e9e8774bada9d8b457db11ee42fcf36e5dd909a9f309e65eb0c939202ae1",
+      "kind": "ServiceScan",
+      "name": "Ident User Enumeration",
+      "slug": "ident-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "ident",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "ike-scan.py",
+      "sha256": "fcd7476108ee4313abc779af04eadecea7f9642d692c28ba84967be7ffc0874b",
+      "kind": "ServiceScan",
+      "name": "IKE Scan",
+      "slug": "ike-scan",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "ike",
+        "vpn",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "joomla-enum.py",
+      "sha256": "d7610a87746684985bf0d19a6117d5c29511929cafe561347ca383c1bb9eba48",
+      "kind": "ServiceScan",
+      "name": "Joomla Enumeration (joomscan)",
+      "slug": "joomla-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "http",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "kerberos-userenum.py",
+      "sha256": "7f4a673349ce21d9f7dfa5cd925a31f1dcd11705ffe01bf99de97be5bda3a6ba",
+      "kind": "ServiceScan",
+      "name": "Kerberos User Enumeration",
+      "slug": "kerberos-user-enumeration",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "kerberos",
+        "active-directory",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "ldap-anon.py",
+      "sha256": "34dd510480475565ff589d7b07e7839ffbaed6409f77bc7a999db38a8e7df521",
+      "kind": "ServiceScan",
+      "name": "LDAP Anonymous",
+      "slug": "ldap-anonymous",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ldap",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "ldap-search.py",
+      "sha256": "4a60721fd146aa7e85173b9bdb8975091185532f5a159f68dcbb0b6b3f64355f",
+      "kind": "ServiceScan",
+      "name": "LDAP Search",
+      "slug": "ldap-search",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ldap",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "lookup-sid.py",
+      "sha256": "6991d4ba210fdeadc9deef5a9e98d78e2ec019dfc8970f285cfbcd1412ec8484",
+      "kind": "ServiceScan",
+      "name": "lookupsid",
+      "slug": "lookupsid",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "mail-enum.py",
+      "sha256": "c4cde69a832f04c74d5aeb29f39737ed3ba5f8eb73b91359fcccf9e6c8f65870",
+      "kind": "ServiceScan",
+      "name": "Mail Enumeration (IMAP/POP3)",
+      "slug": "mail-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "imap",
+        "pop3",
+        "email",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "nbtscan.py",
+      "sha256": "b7bc747c3119feb87a11fc7ed639d77338133f9b09293abd30eb535fa9127d95",
+      "kind": "ServiceScan",
+      "name": "nbtscan",
+      "slug": "nbtscan",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "netbios",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "nikto.py",
+      "sha256": "37921762bd6ea52f3e9f9561d058efa3b7607d2a93af29a19f097bd2f44ef014",
+      "kind": "ServiceScan",
+      "name": "nikto",
+      "slug": "nikto",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "http"
+      ]
+    },
+    {
+      "file": "nmap-ajp.py",
+      "sha256": "5990a453b425dc7c13feabead27199de5ed66828924603ddfc62bdd8c5865c8a",
+      "kind": "ServiceScan",
+      "name": "Nmap AJP",
+      "slug": "nmap-ajp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ajp"
+      ]
+    },
+    {
+      "file": "nmap-cassandra.py",
+      "sha256": "91fd89a5d8608d27dc95cb53cc1b243748c9e71128941797b3bed509be20d6ab",
+      "kind": "ServiceScan",
+      "name": "Nmap Cassandra",
+      "slug": "nmap-cassandra",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "cassandra"
+      ]
+    },
+    {
+      "file": "nmap-cups.py",
+      "sha256": "ece70e90404162c0394431fcd2c5f738e775e88b4e5e9f97e3855310fa33389f",
+      "kind": "ServiceScan",
+      "name": "Nmap CUPS",
+      "slug": "nmap-cups",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "cups"
+      ]
+    },
+    {
+      "file": "nmap-distccd.py",
+      "sha256": "6a72e628e5a6a940be63392529a551c4603c5de613359b07d4f6381716f4bc12",
+      "kind": "ServiceScan",
+      "name": "Nmap distccd",
+      "slug": "nmap-distccd",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "distccd"
+      ]
+    },
+    {
+      "file": "nmap-dns.py",
+      "sha256": "507cdc99804193b9e2b1e64c145dba398c84e199c739bee357cfe665c42e5a7b",
+      "kind": "ServiceScan",
+      "name": "Nmap DNS",
+      "slug": "nmap-dns",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "dns"
+      ]
+    },
+    {
+      "file": "nmap-finger.py",
+      "sha256": "5c8bb3a866db115472c8645882804985c49702d17695ce7ab2b0d04d94ba17d6",
+      "kind": "ServiceScan",
+      "name": "Nmap finger",
+      "slug": "nmap-finger",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "finger"
+      ]
+    },
+    {
+      "file": "nmap-ftp.py",
+      "sha256": "3ad0a09fc8639153fbf8fa23a08d79c38e356e10be5044e135c2eddc174e7ab7",
+      "kind": "ServiceScan",
+      "name": "Nmap FTP",
+      "slug": "nmap-ftp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ftp"
+      ]
+    },
+    {
+      "file": "nmap-http.py",
+      "sha256": "4a93026e3950b5f4a20298fa7a67543e7aa6b5b2a55428632ed8553d3be60849",
+      "kind": "ServiceScan",
+      "name": "Nmap HTTP",
+      "slug": "nmap-http",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "http"
+      ]
+    },
+    {
+      "file": "nmap-imap.py",
+      "sha256": "136519793275f4a8b338c7c254da3070770e963e716ec1a2517bca668124a8fb",
+      "kind": "ServiceScan",
+      "name": "Nmap IMAP",
+      "slug": "nmap-imap",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "imap",
+        "email"
+      ]
+    },
+    {
+      "file": "nmap-irc.py",
+      "sha256": "6a8cb244e0fde7c046eed12865fdde4aba9a772782d7cadfaa7f97516f1e30c9",
+      "kind": "ServiceScan",
+      "name": "Nmap IRC",
+      "slug": "nmap-irc",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "irc"
+      ]
+    },
+    {
+      "file": "nmap-kerberos.py",
+      "sha256": "fa5d8dd47a7ba2ed3509191f71aba22e5aa5186700a2db92e06ddb798a152c47",
+      "kind": "ServiceScan",
+      "name": "Nmap Kerberos",
+      "slug": "nmap-kerberos",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "kerberos",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "nmap-ldap.py",
+      "sha256": "3af6b988beb6b6fde6b0553aae9a117642c65037b652b2d6ffade7da854f412d",
+      "kind": "ServiceScan",
+      "name": "Nmap LDAP",
+      "slug": "nmap-ldap",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ldap",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "nmap-mongodb.py",
+      "sha256": "4988eabf8e064fd3c2cc4ccb3b8b7d68cd69eaacf8ef3fb825ff044f097bd61e",
+      "kind": "ServiceScan",
+      "name": "Nmap MongoDB",
+      "slug": "nmap-mongodb",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "databases"
+      ]
+    },
+    {
+      "file": "nmap-mountd.py",
+      "sha256": "2aec12bac187c141d128db35462e1d0f272f4fe10e96106d4b8151c74437b7e3",
+      "kind": "ServiceScan",
+      "name": "Nmap Mountd",
+      "slug": "nmap-mountd",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "nfs"
+      ]
+    },
+    {
+      "file": "nmap-msrpc.py",
+      "sha256": "4c5888ba57e6e6c43927cbb07dc8510e0740853d6f0767102b5f3a288ac0d25a",
+      "kind": "ServiceScan",
+      "name": "Nmap MSRPC",
+      "slug": "nmap-msrpc",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "rpc"
+      ]
+    },
+    {
+      "file": "nmap-mssql.py",
+      "sha256": "b466e527a0b6d5aa95d15cbd722a5d3085fa3aa7d5d61de521010e2345fd7d32",
+      "kind": "ServiceScan",
+      "name": "Nmap MSSQL",
+      "slug": "nmap-mssql",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "databases"
+      ]
+    },
+    {
+      "file": "nmap-multicast-dns.py",
+      "sha256": "ad123a550c7c61861f62d80e05ad383f291102cd77eff1d47503e498d76f23fb",
+      "kind": "ServiceScan",
+      "name": "Nmap Multicast DNS",
+      "slug": "nmap-multicast-dns",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "dns"
+      ]
+    },
+    {
+      "file": "nmap-mysql.py",
+      "sha256": "f32a9310dbd49ea547d0102cebe0f8e9381b87fc6fb6ebe906fd7807d7f2a354",
+      "kind": "ServiceScan",
+      "name": "Nmap MYSQL",
+      "slug": "nmap-mysql",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "databases"
+      ]
+    },
+    {
+      "file": "nmap-nfs.py",
+      "sha256": "f7995ad69a22b26846dc6f211281a97c0e9b6c2a09afd368f39b297405ee2d52",
+      "kind": "ServiceScan",
+      "name": "Nmap NFS",
+      "slug": "nmap-nfs",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "nfs"
+      ]
+    },
+    {
+      "file": "nmap-nntp.py",
+      "sha256": "6d7edefaec60b43467458c71c9794b73b3658c64d79b695a5f36546d7b6913ae",
+      "kind": "ServiceScan",
+      "name": "Nmap NNTP",
+      "slug": "nmap-nntp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "nntp"
+      ]
+    },
+    {
+      "file": "nmap-ntp.py",
+      "sha256": "458c210aad1e98e53bcc31bfbf7e3599c0e7212a5b2327158e4f6d9724a72022",
+      "kind": "ServiceScan",
+      "name": "Nmap NTP",
+      "slug": "nmap-ntp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ntp"
+      ]
+    },
+    {
+      "file": "nmap-oracle.py",
+      "sha256": "d6adfe735cadd5c70dbf429d3b219c2ba96acb87e439b42124bccdb9f2408df4",
+      "kind": "ServiceScan",
+      "name": "Nmap Oracle",
+      "slug": "nmap-oracle",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "databases"
+      ]
+    },
+    {
+      "file": "nmap-pop3.py",
+      "sha256": "1fb181e9139ec0e4a6b7bae8556e44bee35db5fd8b38a3a1177a303172ed2373",
+      "kind": "ServiceScan",
+      "name": "Nmap POP3",
+      "slug": "nmap-pop3",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "pop3",
+        "email"
+      ]
+    },
+    {
+      "file": "nmap-rdp.py",
+      "sha256": "4e4e0582f4c513d9fd6588a05860a943813b6dee487971a3aeea091b74e6ebb4",
+      "kind": "ServiceScan",
+      "name": "Nmap RDP",
+      "slug": "nmap-rdp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "rdp"
+      ]
+    },
+    {
+      "file": "nmap-redis.py",
+      "sha256": "7d9e83544fa63486ef65d1cc3bb6269eef7cefa201a5f59c99a4bec5295f1866",
+      "kind": "ServiceScan",
+      "name": "Nmap Redis",
+      "slug": "nmap-redis",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "redis"
+      ]
+    },
+    {
+      "file": "nmap-rmi.py",
+      "sha256": "6708265f3e45c70046f22722777e2a3e78d312018db1caa9beb3148cbdeca07f",
+      "kind": "ServiceScan",
+      "name": "Nmap RMI",
+      "slug": "nmap-rmi",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "rmi"
+      ]
+    },
+    {
+      "file": "nmap-rsync.py",
+      "sha256": "7b2f6ab45a78d2867612a7748ddcdb25cd605187e8ec3dd5d7acb277dd948d79",
+      "kind": "ServiceScan",
+      "name": "Nmap Rsync",
+      "slug": "nmap-rsync",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "rsync"
+      ]
+    },
+    {
+      "file": "nmap-safe-extra.py",
+      "sha256": "32207d6129e2f8a0dfcaef426d1f670a05284e8e9c0fa22937b9dc7c9d8fd997",
+      "kind": "ServiceScan",
+      "name": "Nmap Safe Scripts (long-tail services)",
+      "slug": "nmap-safe-extra",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long-tail",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "nmap-sip.py",
+      "sha256": "fcd71388f5c3369f78c598dde98e7bf6e81d17b4cbc196bc055e17156e82c15c",
+      "kind": "ServiceScan",
+      "name": "Nmap SIP",
+      "slug": "nmap-sip",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "sip"
+      ]
+    },
+    {
+      "file": "nmap-smb.py",
+      "sha256": "dd33e29f5d31c0207dc89bdd5ffed8631b02621c541e1a6a6071b0ec2b74f6a3",
+      "kind": "ServiceScan",
+      "name": "Nmap SMB",
+      "slug": "nmap-smb",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "smb",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "nmap-smtp.py",
+      "sha256": "ef7f7d6c4208dce88ba51350c4d7607164047067ad548c1b8249a04fc6f5f0b3",
+      "kind": "ServiceScan",
+      "name": "Nmap SMTP",
+      "slug": "nmap-smtp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "smtp",
+        "email"
+      ]
+    },
+    {
+      "file": "nmap-snmp.py",
+      "sha256": "e71f175e3394f9c8731a1924feaa061dd15773e3df4e90873cbcd5d706d06c8a",
+      "kind": "ServiceScan",
+      "name": "Nmap SNMP",
+      "slug": "nmap-snmp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "snmp"
+      ]
+    },
+    {
+      "file": "nmap-ssh.py",
+      "sha256": "7a43dcbe111a6b623ffb195fc17b82afda945125027b2074fecaf68609600d1d",
+      "kind": "ServiceScan",
+      "name": "Nmap SSH",
+      "slug": "nmap-ssh",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ssh"
+      ]
+    },
+    {
+      "file": "nmap-telnet.py",
+      "sha256": "03b9c84e21d5ca52d0c9789b8f68c36c4deccd30fbc070c0ea427a3a44bae59f",
+      "kind": "ServiceScan",
+      "name": "Nmap Telnet",
+      "slug": "nmap-telnet",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "telnet"
+      ]
+    },
+    {
+      "file": "nmap-tftp.py",
+      "sha256": "1311193cf8bdb9ea867b4e962882460beaaca347bdec9c7db39af9427c27b296",
+      "kind": "ServiceScan",
+      "name": "Nmap TFTP",
+      "slug": "nmap-tftp",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "tftp"
+      ]
+    },
+    {
+      "file": "nmap-vnc.py",
+      "sha256": "606ef688c230af71622ed48189ab55ee9e3eb8b4ca1bb4587e59f5349e7147b2",
+      "kind": "ServiceScan",
+      "name": "Nmap VNC",
+      "slug": "nmap-vnc",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "vnc"
+      ]
+    },
+    {
+      "file": "nxc-smb.py",
+      "sha256": "7e9fb0db2b2c2fff4d044cc367fe9d086924f2158919f6eff9f0fec7c09e351d",
+      "kind": "ServiceScan",
+      "name": "NetExec SMB",
+      "slug": "netexec-smb",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "smb",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "onesixtyone.py",
+      "sha256": "cd8a41a7aa174718590fff12c37a24315d30884346436e231890a153d6d62b13",
+      "kind": "ServiceScan",
+      "name": "OneSixtyOne",
+      "slug": "onesixtyone",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "snmp"
+      ]
+    },
+    {
+      "file": "oracle-odat.py",
+      "sha256": "662ef3cb41e8182e4d2c6814576ea04c51ba87af65bc865dfd393bbd7c2ad830",
+      "kind": "ServiceScan",
+      "name": "Oracle ODAT",
+      "slug": "oracle-odat",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "databases"
+      ]
+    },
+    {
+      "file": "oracle-patator.py",
+      "sha256": "3802a2fa16fee105dde3c80acdde8930c2b1885fdd8068083f0a1677433ae9d9",
+      "kind": "ServiceScan",
+      "name": "Oracle Patator",
+      "slug": "oracle-patator",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "databases"
+      ]
+    },
+    {
+      "file": "oracle-scanner.py",
+      "sha256": "d8197e073af2ef90aa5eb64465e21e6aaf4f2462161ece46c0ed40f6d4dc0d2b",
+      "kind": "ServiceScan",
+      "name": "Oracle Scanner",
+      "slug": "oracle-scanner",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "databases"
+      ]
+    },
+    {
+      "file": "oracle-tnscmd.py",
+      "sha256": "34a8b53477c0e34bd97a1ac2a59dada6e3585395a27a2da5e6b2b73bcfce6b6d",
+      "kind": "ServiceScan",
+      "name": "Oracle TNScmd",
+      "slug": "oracle-tnscmd",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "databases"
+      ]
+    },
+    {
+      "file": "portscan-all-tcp-ports.py",
+      "sha256": "81aefdc176aabf25cbf7ece8e635b0d519bdaf5e8a0629af6aefb07586f7a283",
+      "kind": "PortScan",
+      "name": "All TCP Ports",
+      "slug": "all-tcp-ports",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "default-port-scan",
+        "long"
+      ]
+    },
+    {
+      "file": "portscan-guess-tcp-ports.py",
+      "sha256": "58d0071b4aff8e2a1e4b4c2265e11992502c6267f8e8916528a6f6ad059466ad",
+      "kind": "PortScan",
+      "name": "Guess TCP Ports",
+      "slug": "guess-tcp-ports",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "guess-port-scan",
+        "long"
+      ]
+    },
+    {
+      "file": "portscan-top-100-udp-ports.py",
+      "sha256": "565157c7d4e9c087a31f6df3e45285935fe6f1e37b320194d9bea2f045e6be5c",
+      "kind": "PortScan",
+      "name": "Top 100 UDP Ports",
+      "slug": "top-100-udp-ports",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "default-port-scan",
+        "long"
+      ]
+    },
+    {
+      "file": "portscan-top-tcp-ports.py",
+      "sha256": "7176b2ad3b722b5878ec1976fbbb7b9f5c09fb90db57571e8a97ed80d61d9681",
+      "kind": "PortScan",
+      "name": "Top TCP Ports",
+      "slug": "top-tcp-ports",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "default-port-scan"
+      ]
+    },
+    {
+      "file": "redirect-host-discovery.py",
+      "sha256": "0248cee9fe0effab6e60365cb324a8d3958ee2fd9262d9368d82291366031726",
+      "kind": "ServiceScan",
+      "name": "Redirect Hostname Discovery",
+      "slug": "redirect-host-discovery",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "http",
+        "quick"
+      ]
+    },
+    {
+      "file": "redis-cli.py",
+      "sha256": "a675f0665c6c7191ac5cc52b171ebdd751470ae8a99dda122c4188b238d1e5a9",
+      "kind": "ServiceScan",
+      "name": "Redis Cli",
+      "slug": "redis-cli",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "redis"
+      ]
+    },
+    {
+      "file": "reporting-cherrytree.py",
+      "sha256": "9251338ff159bbbaa98ad200dcddf68a1b4775439fcb6365fd054d3ad8a37200",
+      "kind": "Report",
+      "name": "CherryTree",
+      "slug": "cherrytree",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": []
+    },
+    {
+      "file": "reporting-coverage.py",
+      "sha256": "eeaa8ca65e4c007ff76c69decb63fc07a3ef3522644215b9d0bee1963565a90d",
+      "kind": "Report",
+      "name": "Coverage Summary",
+      "slug": "coverage-summary",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-evidence-consistency.py",
+      "sha256": "4637d0f392a9f489b356f08a9384798aa542ee72a84193df281a606ac61cd392",
+      "kind": "Report",
+      "name": "Evidence Consistency",
+      "slug": "evidence-consistency",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-host-identity-evidence.py",
+      "sha256": "cc9fe4e86c7c670f2a5667bf27e92f9d476e8ac468d2dad8af391b9845c45cf6",
+      "kind": "Report",
+      "name": "Host Identity Evidence",
+      "slug": "host-identity-evidence",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-import-preflight.py",
+      "sha256": "7af91e731f460907432bd30cd977320b8fd9b0a973a630b80403ffb78d148439",
+      "kind": "Report",
+      "name": "Import Preflight",
+      "slug": "import-preflight",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-markdown.py",
+      "sha256": "df9eb5ba985d4dbb0190ad9bf5cf313fda22ba90da596255f42015bd6432c50c",
+      "kind": "Report",
+      "name": "Markdown",
+      "slug": "markdown",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": null
+    },
+    {
+      "file": "reporting-names.py",
+      "sha256": "284fcb6f6716047f3f682baead6b57f0415dd1c5cc38c772bf8ed7de0a17cc38",
+      "kind": "Report",
+      "name": "Names Harvest",
+      "slug": "names-harvest",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-run-comparison.py",
+      "sha256": "b67e51b889e5a2426d5096810d02070b4274bf64de6998da67f7e27c0e8cf1e0",
+      "kind": "Report",
+      "name": "Run Comparison",
+      "slug": "run-comparison",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-searchsploit.py",
+      "sha256": "aa28cfd8e13e26533a904d2caae104e852f7d220720b99c6a612f3ab3cd10279",
+      "kind": "Report",
+      "name": "Searchsploit Versions",
+      "slug": "searchsploit-versions",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-service-check-ledger.py",
+      "sha256": "7fe3d578305d30016e75143a8d5b6968003edf0bbbd35244d114b5d109100ad9",
+      "kind": "Report",
+      "name": "Service Check Ledger",
+      "slug": "service-check-ledger",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-sysreptor.py",
+      "sha256": "3dff2c68eb78992a68832c1d2ae24337ba7d1835dca7caa85bf430da6ef7488f",
+      "kind": "Report",
+      "name": "SysReptor Overview",
+      "slug": "sysreptor-overview",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-triage.py",
+      "sha256": "b2de2efd50aeb2faa58dd1807312700cb121f4336c4abeaf99b3ee67396393bc",
+      "kind": "Report",
+      "name": "Triage Summary",
+      "slug": "triage-summary",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-zz-overview.py",
+      "sha256": "e00bb5519b3343bcbc614930b0347b1c4eda6293ecefca56d4c54cf6e15271e8",
+      "kind": "Report",
+      "name": "Engagement Overview",
+      "slug": "engagement-overview",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "reporting-zzz-start-here.py",
+      "sha256": "e9e13964007fac1bf3bfde95887c08df1bc1e36ba637331f13ac3dfcbb994b32",
+      "kind": "Report",
+      "name": "Start Here Index",
+      "slug": "start-here",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "rmi-registry.py",
+      "sha256": "97de5e2b48bcfb188396b2420d020aa5eab7ec5f915e291da2d7013a53983a16",
+      "kind": "ServiceScan",
+      "name": "RMI Registry (safe)",
+      "slug": "rmi-registry-safe",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "rmi",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "rpcclient.py",
+      "sha256": "161181c9450f3d2192eaa5c070c5ead779ed67e46cd4ddd1131e3e3eded4d098",
+      "kind": "ServiceScan",
+      "name": "rpcclient",
+      "slug": "rpcclient",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "rpc"
+      ]
+    },
+    {
+      "file": "rpcdump.py",
+      "sha256": "3c3111cabe05dd7f31bb0f95f745935cd53f32ea3cb2b6fddf81537ad45955e7",
+      "kind": "ServiceScan",
+      "name": "rpcdump",
+      "slug": "rpcdump",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "rpc"
+      ]
+    },
+    {
+      "file": "rsync-list-files.py",
+      "sha256": "836f069abd8a180f1a33fed37b646725da73703ebf65ca306d0ed61ac56fe03f",
+      "kind": "ServiceScan",
+      "name": "Rsync List Files",
+      "slug": "rsync-list-files",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "rsync"
+      ]
+    },
+    {
+      "file": "showmount.py",
+      "sha256": "15c7b1a1abb9b5847f9e79cb4aa50b98f6dd69b0b48834f2d096bd93e536d124",
+      "kind": "ServiceScan",
+      "name": "showmount",
+      "slug": "showmount",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "nfs"
+      ]
+    },
+    {
+      "file": "sipvicious.py",
+      "sha256": "c482a1f099646cf34498536c40b642b029f98975db7a3c1583507893c303b744",
+      "kind": "ServiceScan",
+      "name": "SIPVicious",
+      "slug": "sipvicious",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "sip"
+      ]
+    },
+    {
+      "file": "smb-share-listing.py",
+      "sha256": "cf7c0abbf4cba68039fc95dc67a0d53d5ec9a8f40eb76aa63480b98aac428cf6",
+      "kind": "ServiceScan",
+      "name": "SMB Share Listing",
+      "slug": "smb-share-listing",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "smb",
+        "active-directory",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "smb-vuln.py",
+      "sha256": "a03c7c0cfb20c214f6f91a77106cbe6772cf613fb52c7b6fb7a7b661f420f320",
+      "kind": "ServiceScan",
+      "name": "SMB Vulnerabilities",
+      "slug": "smb-vulnerabilities",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "unsafe",
+        "smb",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "smbclient.py",
+      "sha256": "ef638c5b734c5a6aa098c8c0ddc137a570f8b087970a645b3121d6c35ca6ac7d",
+      "kind": "ServiceScan",
+      "name": "SMBClient",
+      "slug": "smbclient",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "smb",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "smbmap.py",
+      "sha256": "2b59733fc0a7809e9f4ebd3750bd83a3d09012ac264ebe26ac21042e133982ab",
+      "kind": "ServiceScan",
+      "name": "SMBMap",
+      "slug": "smbmap",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "smb",
+        "active-directory"
+      ]
+    },
+    {
+      "file": "smtp-user-enum.py",
+      "sha256": "4bcd910658c71c0321f8e66e5762dcdc0d6c2817b308ec14cd0effc6be612deb",
+      "kind": "ServiceScan",
+      "name": "SMTP-User-Enum",
+      "slug": "smtp-user-enum",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "smtp",
+        "email"
+      ]
+    },
+    {
+      "file": "snmp-community-walk.py",
+      "sha256": "7fc256ee0f02355ff185c6cf3faf5f7953f65c2ae6e23fef5a5b2a4e5a4366b3",
+      "kind": "ServiceScan",
+      "name": "SNMP Discovered Community Walk",
+      "slug": "snmp-discovered-community-walk",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "snmp",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "snmpwalk.py",
+      "sha256": "c364eaf2ba24f82daf6f9cbeaa16fd16d94554c4cb2cc0bce4f202dd9123e077",
+      "kind": "ServiceScan",
+      "name": "SNMPWalk",
+      "slug": "snmpwalk",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "snmp"
+      ]
+    },
+    {
+      "file": "ssh-auth-methods.py",
+      "sha256": "78253b3f0ed8cd4f691366699702b83c47a51a272c7f6527c7c5b6cdd27a7dd3",
+      "kind": "ServiceScan",
+      "name": "SSH Auth Methods",
+      "slug": "ssh-auth-methods",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "ssh",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "sslscan.py",
+      "sha256": "77f8f34a398d16d5f20a3c1411dab3f7e0834c6a9b09833a6f198dfad052a987",
+      "kind": "ServiceScan",
+      "name": "SSL Scan",
+      "slug": "ssl-scan",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "ssl",
+        "tls"
+      ]
+    },
+    {
+      "file": "subdomain-enumeration.py",
+      "sha256": "637743d00d6db18d84a51cf09ab3a74b15d6645f5d328ce773d7ff7bb4c64776",
+      "kind": "ServiceScan",
+      "name": "Subdomain Enumeration",
+      "slug": "subdomain-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "dns"
+      ]
+    },
+    {
+      "file": "sudo-owner.py",
+      "sha256": "97b63548e40f480b0cab7db8a6941d6304262cf24309c153d27368785a57a05c",
+      "kind": "Report",
+      "name": "Output owner (sudo)",
+      "slug": "sudo-owner",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "report",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "tftp-enum.py",
+      "sha256": "baf5da6ddfb65e1bf66e0818bae2d5d1f4a9b58db3d71b1871ecf213a8124a1f",
+      "kind": "ServiceScan",
+      "name": "TFTP File Enumeration",
+      "slug": "tftp-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "tftp",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "unmatched-service.py",
+      "sha256": "d74cb3ed786d3d43dfa9cea2889e33fa86eabb01fa348f5c5ba46fb1fe2d0234",
+      "kind": "ServiceScan",
+      "name": "Unmatched Service Probe",
+      "slug": "unmatched-service",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "unmatched",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "virtual-host-enumeration.py",
+      "sha256": "282ef42dee2662414e9fc6cea447ac65c876bae1f094ebd30a7ab4e6dbaf2e59",
+      "kind": "ServiceScan",
+      "name": "Virtual Host Enumeration",
+      "slug": "vhost-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "http",
+        "long"
+      ]
+    },
+    {
+      "file": "vnc-info.py",
+      "sha256": "a33eac931f29de386d43e42b08975218c7e5d03caf221af1eb85014a5a34f488",
+      "kind": "ServiceScan",
+      "name": "VNC Info (safe)",
+      "slug": "vnc-info-safe",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "vnc",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "web-screenshot.py",
+      "sha256": "0ca94157986e1e6e2a159fd5127b6fbe0f6834fb9f95a65fffab01845850e37d",
+      "kind": "ServiceScan",
+      "name": "Web Screenshot",
+      "slug": "web-screenshot",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "http",
+        "screenshot",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "whatweb.py",
+      "sha256": "e383b4a34aedaad56ee7e633b6c1ed17a727fa9887a96571f1203aa9e7832b28",
+      "kind": "ServiceScan",
+      "name": "whatweb",
+      "slug": "whatweb",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "http"
+      ]
+    },
+    {
+      "file": "winrm-detection.py",
+      "sha256": "0382ff3c3974c7a9b1d6402368916296dafbe451f9c7a717d93b918320e6a572",
+      "kind": "ServiceScan",
+      "name": "WinRM Detection",
+      "slug": "winrm-detection",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "winrm"
+      ]
+    },
+    {
+      "file": "wordpress-enum.py",
+      "sha256": "21e77c9509c4555b259495ca36714f111204abcaa5043dc8e48107b1455f21dc",
+      "kind": "ServiceScan",
+      "name": "WordPress Enumeration (wpscan, no brute force)",
+      "slug": "wordpress-enum",
+      "slug_source": "declared",
+      "tags": [
+        "default",
+        "safe",
+        "long",
+        "http",
+        "local-addition"
+      ]
+    },
+    {
+      "file": "wpscan.py",
+      "sha256": "c7ea1a7f2d7a68d8061788e5e1917cd12b3353f30e0ec2582bbe0ebaee3661e2",
+      "kind": "ServiceScan",
+      "name": "WPScan",
+      "slug": "wpscan",
+      "slug_source": "reviewed November 9 snapshot",
+      "tags": [
+        "default",
+        "safe",
+        "http"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "files": {
+    "ManagedMarker.cs": {
+      "bytes": 1061,
+      "sha256": "085dc59e09186084e8c90ef20ef48b04c1a0e2d88d2f6433f8c883e4c84309e8"
+    },
+    "OfficeMarker.bas": {
+      "bytes": 406,
+      "sha256": "e107cf1fc346a6fab1a915e17155933b419328dc773f114c1cf138a37560ec17"
+    },
+    "README.md": {
+      "bytes": 5358,
+      "sha256": "45bd78657070533e2248d0eddf4f150cdc42852c4ffa07a08d23815497c86b19"
+    },
+    "abi_probe.c": {
+      "bytes": 1435,
+      "sha256": "f79713ea061429e6376ca7b1c540e1a7b7b9540eb52d835d206b793adfdd8ea2"
+    },
+    "chain.S": {
+      "bytes": 517,
+      "sha256": "d188cc6872548ebd572ba243535f8dc45611f3cadf0745cb23f55cd3d9247ae2"
+    },
+    "client_context.ps1": {
+      "bytes": 1632,
+      "sha256": "2f9561c3b61e26b7e0b4620511a54ee7db750e8c228d7f5751618e0f6f3c0bdf"
+    },
+    "crypto_lab.py": {
+      "bytes": 13374,
+      "sha256": "b1d2dd4ee9cd81b90602d9e53abfb7824a67a3346ee445ec80cf01486fd12683"
+    },
+    "loopback_lab.py": {
+      "bytes": 9977,
+      "sha256": "b44b76d7d0fb86e82eb9c19771ec7e06b5031bb8cfc4db00f1a8b293e4ef83a8"
+    },
+    "memory_probe.c": {
+      "bytes": 1617,
+      "sha256": "d0dc6451817b9c1b5b764142d8e2e4b372ebddd421fb9f798ec325d876dc775a"
+    },
+    "metadata_lab.py": {
+      "bytes": 5796,
+      "sha256": "75c29ce720aeb5c5e4ecda8d1596bcfe9c5d82d4f643b3c5375a83cf410a9e5f"
+    },
+    "pe_marker.c": {
+      "bytes": 300,
+      "sha256": "cf89fa4bc18ea8bfd4c75e9bf369e4d3817bddbca33528afd1dee7651e93026f"
+    },
+    "policy_lab.py": {
+      "bytes": 2999,
+      "sha256": "fab119969845b6f0f8d92fb7c4aee721aba6148a2e43e53ece552850e703ce0c"
+    },
+    "recorded/ManagedMarker.exe": {
+      "bytes": 4096,
+      "sha256": "72bc44df8756904140da228cad85eec819ef7b7c543c12d219526ad3982fffa0"
+    },
+    "recorded/acquisition.json": {
+      "bytes": 5352,
+      "sha256": "d5476f357a21e0072435ddf6c6b1efa38fb8d3018d69cb70e538980318457b50"
+    },
+    "recorded/b410-run.json": {
+      "bytes": 33082,
+      "sha256": "480532ae9045285738f0134b7638d617656352a583a5a778dbd677ddb890c7bc"
+    },
+    "recorded/crypto/crypto-run.json": {
+      "bytes": 9473,
+      "sha256": "ab80b8e6a3b71dd58abdf58ebfdb14c537b0fe18240ce5f880a74d16e5361a71"
+    },
+    "recorded/documents/asset-register.json": {
+      "bytes": 252,
+      "sha256": "6f5c01dd947ca16475431a130d92f5e8d457acff6501df654cc62808ecaa9069"
+    },
+    "recorded/documents/current.docx": {
+      "bytes": 1533,
+      "sha256": "1173b7d717c7de40094be41e7d06425d72ea3c66aa091134ec3f1cfbb5e2b2fa"
+    },
+    "recorded/documents/stale.docx": {
+      "bytes": 1537,
+      "sha256": "9efe4a790d47fcd9316884605528ac63065c680ea39b944237928037caef09b9"
+    },
+    "recorded/documents/teaching.pdf": {
+      "bytes": 1442,
+      "sha256": "539cf1e7ec86bf54f5c42935ba4063dbb856d562940818365390773b2b3191ed"
+    },
+    "recorded/native/abi-probe": {
+      "bytes": 19048,
+      "sha256": "a936c7e3b38d1efdd0e6c8df218be565f6ea8306bd25c757c5deaabe466d78e3"
+    },
+    "recorded/native/abi-probe.disassembly.txt": {
+      "bytes": 17569,
+      "sha256": "432363b503ea61ecfa5d7c62085f7177ceab5ace432051c28af14206c31baf30"
+    },
+    "recorded/native/abi-probe.elf.txt": {
+      "bytes": 5074,
+      "sha256": "f7462279f904b881a9d362cdb3baacce315513cb1ec8115f59cd94a685da04ff"
+    },
+    "recorded/native/gdb-abi.txt": {
+      "bytes": 311,
+      "sha256": "452091ad82dd1428c8e879fa693a9b7d074889d52783e2790dcd127f3a485d18"
+    },
+    "recorded/native/memory-probe": {
+      "bytes": 25960,
+      "sha256": "00ee91db8a5b73774f69351ed97fa473914325aa6e9655a5c7345f23887d3431"
+    },
+    "recorded/native/memory-probe.disassembly.txt": {
+      "bytes": 18091,
+      "sha256": "03354e68a8c0ab694a0756f120f2708aace3b9bf471d9f201fd6202279a2f3ad"
+    },
+    "recorded/native/memory-probe.elf.txt": {
+      "bytes": 5065,
+      "sha256": "4e4640fcd6530e388d0438ef3dd1d8d8b3a67a4b04d3a76b1e4eeb8b0943327e"
+    },
+    "recorded/native/pe-marker.disassembly.txt": {
+      "bytes": 2998,
+      "sha256": "583262d437f068a8ba6febc827345e11a74a3f69e6e29872446783e06502335e"
+    },
+    "recorded/native/pe-marker.exe": {
+      "bytes": 5018,
+      "sha256": "5bcb727cf7dfb41907d8af71bb6f4e830e24694b2d5390d3c720091db1407fe2"
+    },
+    "recorded/native/pe-marker.headers.txt": {
+      "bytes": 8739,
+      "sha256": "ce8d2c82dad7d5b68d3bf9b8d2d0397099c620033bed7edb473a13da8c870c84"
+    },
+    "recorded/native/pe-marker.obj": {
+      "bytes": 887,
+      "sha256": "a10d9f5bed3a557b9cb37ac8475638732ba235ebb43498d34f03359a206b8971"
+    },
+    "run_lab.py": {
+      "bytes": 14427,
+      "sha256": "aa77a6f5e6d26473cfcc2355776020b8de39ba0e719defe05d5cd9b6a1fbfadb"
+    },
+    "tool-records.json": {
+      "bytes": 3962,
+      "sha256": "ddcfc1b329158e92b9fe4f96c9e56e85f65c5cc20aa192c58e15f2550c1d5d7e"
+    },
+    "windows_probe.c": {
+      "bytes": 1581,
+      "sha256": "d71cb197acf606d40265d46c9fcc7db909a3bb7491bd2483394d59faa72f4adc"
+    }
+  },
+  "license": "CC0-1.0 original teaching sources/cases"
+}

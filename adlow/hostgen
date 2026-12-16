@@ -1,0 +1,169 @@
+#!/usr/bin/env bash
+# hostgen — grab each Windows/AD host's computer name + domain and add it to /etc/hosts, so that
+# FQDN-based tooling (Kerberos port 88 by name, certipy, BloodHound, ldap://FQDN) resolves. This is
+# the entry adlow asks for when it reports "DC01.<domain> is not in /etc/hosts".
+#
+#   hostgen IP [IP ...]        scan each IP, show the lines, append the new ones to /etc/hosts
+#   hostgen -n IP [IP ...]     dry-run: print what would be added/removed, change nothing
+#   hostgen -c IP [IP ...]     clear: remove every /etc/hosts line whose address is one of these IPs
+#
+# Enumeration only: try an unauthenticated SMB banner first, then LDAP RootDSE and
+# forward-verified DNS PTR when SMB gives no usable name. No login or exploitation.
+# Set HOSTGEN_DNS_SERVER to the assigned DNS server if the system resolver is wrong.
+# Writing /etc/hosts needs root, so run hostgen as a normal user and it
+# escalates ONLY the write with sudo (you are prompted once), or run it as root. Adding skips IPs
+# already present; clearing keeps a backup at /etc/hosts.bak. Added 2026-12-06. OSCP-safe.
+set -uo pipefail
+umask 022
+
+HOSTS=${HOSTGEN_HOSTS:-/etc/hosts}   # override only for testing; default is the real hosts file
+MODE=add
+DRY=0
+while [ $# -gt 0 ]; do
+	case "$1" in
+		-n|--dry-run) DRY=1; shift ;;
+		-c|--clear|-d|--delete) MODE=clear; shift ;;
+		-h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+		--) shift; break ;;
+		-*) echo "hostgen: unknown option $1" >&2; exit 2 ;;
+		*) break ;;
+	esac
+done
+[ $# -ge 1 ] || { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+
+for ip in "$@"; do
+	printf '%s' "$ip" | grep -qE '^([0-9]{1,3}\.){3}[0-9]{1,3}$' || { echo "hostgen: not an IPv4 address: $ip" >&2; exit 2; }
+	IFS=. read -r a b c d <<< "$ip"
+	for octet in "$a" "$b" "$c" "$d"; do
+		[ "$((10#$octet))" -le 255 ] || { echo "hostgen: not an IPv4 address: $ip" >&2; exit 2; }
+	done
+done
+
+tmpd=$(mktemp -d); trap 'rm -rf "$tmpd"' EXIT
+
+# write STDIN to $HOSTS, escalating with sudo only when the file is not already writable.
+# $1 = append | replace
+write_hosts() {
+	if [ -w "$HOSTS" ]; then
+		if [ "$1" = append ]; then cat >> "$HOSTS"; else cat > "$HOSTS"; fi
+	else
+		echo "Writing $HOSTS with sudo (you may be prompted)…" >&2
+		if [ "$1" = append ]; then sudo tee -a "$HOSTS" >/dev/null; else sudo tee "$HOSTS" >/dev/null; fi
+	fi
+}
+
+if [ "$MODE" = clear ]; then
+	printf '%s\n' "$@" > "$tmpd/ips"
+	awk -v rf="$tmpd/removed" -v kf="$tmpd/kept" '
+		FNR==NR { rm[$0]=1; next }
+		{ if (($1 in rm) && $0 !~ /^[ \t]*#/) print > rf; else print > kf }
+	' "$tmpd/ips" "$HOSTS"
+	if [ ! -s "$tmpd/removed" ]; then echo "hostgen: no $HOSTS lines match those IPs." >&2; exit 0; fi
+	echo "Removing from $HOSTS:"
+	sed 's/^/  /' "$tmpd/removed"
+	if [ "$DRY" = 1 ]; then echo "(dry-run: nothing changed)"; exit 0; fi
+	# back up, then write the kept lines back
+	if [ -w "$HOSTS" ]; then cp -f "$HOSTS" "$HOSTS.bak"; else sudo cp -f "$HOSTS" "$HOSTS.bak"; fi
+	write_hosts replace < "$tmpd/kept"
+	echo "Removed $(wc -l < "$tmpd/removed") line(s); backup at $HOSTS.bak"
+	exit 0
+fi
+
+# MODE = add
+# Only names returned by the target's RootDSE or a forward-verified PTR are accepted
+# as fallbacks. A DNS domain by itself cannot identify one machine.
+valid_fqdn() {
+	local label
+	local -a labels
+	[[ $1 == *.* && ${#1} -le 253 && $1 != *..* ]] || return 1
+	IFS=. read -r -a labels <<< "$1"
+	for label in "${labels[@]}"; do
+		[[ ${#label} -ge 1 && ${#label} -le 63 && $label =~ ^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$ ]] || return 1
+	done
+}
+
+ldap_name() {
+	local reply candidate
+	command -v ldapsearch >/dev/null 2>&1 || return 1
+	reply=$(timeout 10 ldapsearch -x -LLL -o nettimeout=4 -H "ldap://$1" -s base -b '' dnsHostName 2>/dev/null) || return 1
+	candidate=$(printf '%s\n' "$reply" | sed -n 's/^dnsHostName: //p' | head -1 | tr 'A-Z' 'a-z')
+	valid_fqdn "$candidate" || return 1
+	printf '%s' "$candidate"
+}
+
+dns_name() {
+	local candidate forward
+	command -v dig >/dev/null 2>&1 || return 1
+	local -a server=()
+	[ -z "${HOSTGEN_DNS_SERVER:-}" ] || server=("@$HOSTGEN_DNS_SERVER")
+	candidate=$(dig "${server[@]}" +time=2 +tries=1 +short -x "$1" 2>/dev/null | head -1)
+	candidate=${candidate%.}; candidate=${candidate,,}
+	valid_fqdn "$candidate" || return 1
+	forward=$(dig "${server[@]}" +time=2 +tries=1 +short A "$candidate" 2>/dev/null)
+	printf '%s\n' "$forward" | grep -qxF "$1" || return 1
+	printf '%s' "$candidate"
+}
+
+tab=$(printf '\t')
+apex_done=""
+unresolved=0
+for ip in "$@"; do
+	ipesc=${ip//./\\.}
+	if grep -qE "^[[:space:]]*${ipesc}[[:space:]]" "$HOSTS"; then
+		echo "hostgen: $ip already in $HOSTS — skipped (use -c to clear it first)" >&2
+		continue
+	fi
+	banner=""
+	if command -v nxc >/dev/null 2>&1; then
+		banner=$(timeout 30 nxc smb "$ip" 2>&1) || true
+	fi
+	name=$(printf '%s' "$banner" | grep -oE 'name:[^)[:space:]]+'   | head -1 | cut -d: -f2)
+	dom=$( printf '%s' "$banner" | grep -oE 'domain:[^)[:space:]]+' | head -1 | cut -d: -f2)
+	isdc=$(printf '%s' "$banner" | grep -oE 'DC:True' | head -1)
+	if [ -z "$name" ]; then
+		fqdn=$(ldap_name "$ip")
+		if [ -n "$fqdn" ]; then
+			name=${fqdn%%.*}; dom=${fqdn#*.}; isdc=DC:True
+			echo "hostgen: $ip — SMB unavailable; using LDAP RootDSE name $fqdn" >&2
+		else
+			fqdn=$(dns_name "$ip")
+			if [ -n "$fqdn" ]; then
+				name=${fqdn%%.*}; dom=${fqdn#*.}; isdc=""
+				echo "hostgen: $ip — SMB and LDAP unavailable; using forward-verified DNS PTR $fqdn" >&2
+			else
+				echo "hostgen: $ip — no usable SMB, LDAP RootDSE, or forward-verified DNS name; skipped" >&2
+			unresolved=$((unresolved + 1))
+			continue
+			fi
+		fi
+	fi
+	short=$(printf '%s' "$name" | tr 'A-Z' 'a-z')
+	doml=$( printf '%s' "$dom"  | tr 'A-Z' 'a-z')
+	if [ -z "$doml" ] || [ "$doml" = "$short" ] || [ "$doml" = "workgroup" ]; then
+		entry="$ip$tab$short"
+	else
+		entry="$ip$tab$short.$doml $short"
+		# Map the bare domain to the DC too (example.local -> DC IP): only for a DC, once per
+		# domain, and only if nothing already resolves that name.
+		if [ -n "$isdc" ] \
+			&& ! grep -qiE "[[:space:]]${doml//./\\.}([[:space:]]|\$)" "$HOSTS" \
+			&& ! printf '%s\n' "$apex_done" | grep -qxF "$doml"; then
+			entry="$entry $doml"
+			apex_done="$apex_done
+$doml"
+		fi
+	fi
+	printf '%s  # hostgen %s\n' "$entry" "$(date +%F)" >> "$tmpd/add"
+done
+
+if [ ! -s "$tmpd/add" ]; then
+	echo "hostgen: nothing new to add." >&2
+	[ "$unresolved" -eq 0 ] || exit 1
+	exit 0
+fi
+echo "New $HOSTS entries:"
+sed 's/^/  /' "$tmpd/add"
+if [ "$DRY" = 1 ]; then echo "(dry-run: nothing written)"; [ "$unresolved" -eq 0 ]; exit $?; fi
+write_hosts append < "$tmpd/add"
+echo "Appended to $HOSTS."
+[ "$unresolved" -eq 0 ]

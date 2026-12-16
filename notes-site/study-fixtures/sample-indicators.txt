@@ -1,0 +1,5 @@
+Synthetic triage sample.
+Contact: analyst@lab.example.test
+Fetch: https://downloads.example.test/update?id=7 from 198.51.100.22
+Encoded note: aGFybWxlc3Mgc2FtcGxlIGJsb2IgZm9yIHRyYWluaW5n
+Mentions the tokens powershell and certutil as literal strings only.

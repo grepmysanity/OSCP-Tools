@@ -1,0 +1,26 @@
+{
+  "benign.bin": {
+    "bytes": 23,
+    "sha256": "cdd8a344ac8ed979be6413c02cf3f60d91331dd18cb57e57e95d31c478a65e6e"
+  },
+  "changed-bytes.bin": {
+    "bytes": 23,
+    "sha256": "7ee342eb29f8e612712600499daa939e8d8fa3e7eaaafc50c42a4d713a91f823"
+  },
+  "long.bin": {
+    "bytes": 52,
+    "sha256": "a19b7023a72481894a66f293c32f57c4cbce75e76cb1101be4eb994f830b6fc9"
+  },
+  "broken-framing.bin": {
+    "bytes": 27,
+    "sha256": "28c6e578e728adb0d7434b25661ab14d85859d96838f6047794a8bd2c57b1550"
+  },
+  "minimized.bin": {
+    "bytes": 28,
+    "sha256": "b62df1194859f424356f3255d749a948cfdf2f71498a98996cefa988d91fcf1c"
+  },
+  "boundary.bin": {
+    "bytes": 27,
+    "sha256": "156e226cd73b9ccf455b0c4b7aa56fd594b34e7af3295d56437c8159fe867cf2"
+  }
+}

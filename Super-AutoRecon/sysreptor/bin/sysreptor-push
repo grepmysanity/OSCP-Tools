@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""sysreptor-push — send AutoRecon's SysReptor overview (_sysreptor*.json) into a local SysReptor project.
+
+  sysreptor-push login                         # store an API token (SysReptor → profile → API Tokens), verified, 0600
+  sysreptor-push projects                      # list projects and their ids
+  sysreptor-push push --project "NAME|ID" DIR... [--mode notes|findings|methodology|all] [--dry-run]
+        DIR = an AutoRecon output folder (e.g. ~/exam/evidence/a/autorecon) or one target folder.
+
+Safety model (nothing you wrote is overwritten):
+  notes        (default) adds a new notebook page tree "AutoRecon import <time>" — always additive.
+  findings     per IP: creates the target finding if none has that IP Address; otherwise only fills
+               Service Enumeration when it is still the design's TODO default, else updates a marked
+               block (<!-- autorecon:begin --> … <!-- autorecon:end -->) appended after your text.
+  methodology  Information Gathering / Service Enumeration: an untouched template gets the real target
+               list / table; edited text only gets the marked block appended (or refreshed).
+  appendix     "Tools and Custom Scripts" and "Custom Tool Source Code": the project's appendix items with
+               those titles get their marked block refreshed (or appended); missing items are added.
+  sysreptor-push template [--design ID ...] [--out FILE.md] [--dry-run]
+               pre-cites every custom tool in the SysReptor TEMPLATE (design defaults): the OSCP-Tools helpers
+               on PATH (adlow, adhigh, adreport.py, hostgen, ident-query), AutoRecon and its configuration
+               changes, with full source and SHA-256 hashes, built from the current files (no scan needed). Default: every
+               global "OffSec OSCP+ ... AutoRecon" design (--all adds the per-project copies). Text outside the AutoRecon block is kept; a JSON backup of
+               each design is written next to the config first. --out writes the same text for pasting instead.
+               Re-run it after you change one of those scripts or the AutoRecon configuration.
+  Drag-and-drop (preferred): SysReptor project menu -> AutoRecon / Nmap import, drop each scan's
+               _sysreptor_overview.json and <IP>/_sysreptor.json. Each import adds that scan's plugins.
+Local only: talks to SYSREPTOR_URL (default http://127.0.0.1:8000). Fallback: paste the _sysreptor*.md files.
+"""
+import argparse, datetime, getpass, hashlib, json, os, re, stat, sys, urllib.error, urllib.request
+from pathlib import Path
+
+CFG = Path.home() / '.config' / 'sysreptor-push' / 'config.json'
+BEGIN, END = '<!-- autorecon:begin -->', '<!-- autorecon:end -->'
+# The design template's pre-cited host-tool block uses its OWN marker namespace so a per-scan push
+# (which owns BEGIN/END) appends its plugin block BELOW the host tools instead of refreshing over them.
+TBEGIN, TEND = '<!-- autorecon-template:begin -->', '<!-- autorecon-template:end -->'
+
+def die(msg, code=1):
+    print('ERROR:', msg, file=sys.stderr); sys.exit(code)
+
+def load_cfg():
+    c = {}
+    if CFG.exists():
+        if CFG.stat().st_mode & (stat.S_IRWXG | stat.S_IRWXO):
+            die(f'{CFG} must be private (chmod 600)')
+        c = json.loads(CFG.read_text())
+    c['url'] = os.environ.get('SYSREPTOR_URL', c.get('url', 'http://127.0.0.1:8000')).rstrip('/')
+    c['token'] = os.environ.get('SYSREPTOR_TOKEN', c.get('token', ''))
+    return c
+
+class API:
+    def __init__(self, url, token):
+        if not token: die('no API token: run  sysreptor-push login')
+        self.url, self.token = url, token
+    def call(self, method, path, body=None):
+        req = urllib.request.Request(self.url + path, method=method,
+                                     data=json.dumps(body).encode() if body is not None else None,
+                                     headers={'Authorization': 'Bearer ' + self.token, 'Content-Type': 'application/json', 'Accept': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read()
+                return json.loads(raw) if raw else None
+        except urllib.error.HTTPError as e:
+            die(f'{method} {path} -> HTTP {e.code}: {e.read()[:400].decode(errors="replace")}')
+        except urllib.error.URLError as e:
+            die(f'cannot reach SysReptor at {self.url} ({e.reason}). Start it: cd ~/sysreptor/deploy && docker compose start')
+    def all(self, path):
+        out, nxt = [], path
+        while nxt:
+            r = self.call('GET', nxt)
+            if isinstance(r, list): return r
+            out += r.get('results', [])
+            n = r.get('next')
+            nxt = n[len(self.url):] if n and n.startswith(self.url) else (n or None)
+        return out
+
+def cmd_login(a):
+    url = (a.url or 'http://127.0.0.1:8000').rstrip('/')
+    tok = sys.stdin.readline().strip() if a.token_stdin else getpass.getpass('SysReptor API token (input hidden): ').strip()
+    me = API(url, tok).call('GET', '/api/v1/pentestusers/self/')
+    CFG.parent.mkdir(parents=True, exist_ok=True); os.chmod(CFG.parent, 0o700)
+    fd = os.open(CFG, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as fh: json.dump({'url': url, 'token': tok}, fh)
+    print(f'Token OK for user {me.get("username")!r}; saved to {CFG} (0600).')
+
+def cmd_projects(a):
+    c = load_cfg(); api = API(c['url'], c['token'])
+    designs = {}
+    for p in api.all('/api/v1/pentestprojects/?page_size=100'):
+        pt = p.get('project_type')
+        if pt not in designs: designs[pt] = (api.call('GET', f'/api/v1/projecttypes/{pt}/') or {}).get('name', pt)
+        print(f"{p['id']}  {p['name']!r:45}  design: {designs[pt]}{'  [read-only]' if p.get('readonly') else ''}")
+
+def resolve(api, ref):
+    ps = api.all('/api/v1/pentestprojects/?page_size=100')
+    hit = [p for p in ps if p['id'] == ref] or [p for p in ps if p['name'].lower() == ref.lower()] or [p for p in ps if p['id'].startswith(ref.lower())] or [p for p in ps if ref.lower() in p['name'].lower()]
+    if len(hit) != 1: die(f'project {ref!r} matched {len(hit)} projects; use the id from  sysreptor-push projects')
+    return hit[0]
+
+IPROW = re.compile(r'^\|\s*([0-9a-fA-F][0-9a-fA-F.:]*)\s*\|')
+def ipkey(ip): return tuple(x.zfill(5) for x in re.split(r'[.:]', ip))
+def block_of(t):
+    t = t or ''; i, j = t.find(BEGIN), t.find(END)
+    return t[i + len(BEGIN):j] if i >= 0 and j > i else ''
+def rows_from(t):
+    out = {}
+    for line in (t or '').splitlines():
+        m = IPROW.match(line)
+        if m and re.search(r'\d', m.group(1)): out[m.group(1)] = line.strip()
+    return out
+def ips_from(t): return [m.group(1) for m in (re.match(r'^\*\s+([0-9a-fA-F][0-9a-fA-F.:]*)\s*$', l) for l in (t or '').splitlines()) if m]
+def render_overview(ips, rows):
+    lst = sorted(set(ips) | set(rows), key=ipkey)
+    R = [rows[k] for k in sorted(rows, key=ipkey)]
+    return {'count': len(lst), 'infogathering': '**Exam Network:**\n' + '\n'.join(f'* {i}' for i in lst) + '\n',
+            'serviceenum': f'Review each imported run’s coverage before claiming completeness.\n\n| IP Address | Ports Open |\n| ------- | ------- |\n' + '\n'.join(R) + '\n'}
+
+SENSITIVE_REPORT = re.compile(
+    r"\b(?:authorization|proxy-authorization)\s*:\s*(?:bearer|basic)\s+[^\s`]+"
+    r"|\b(?:set-cookie|cookie)\s*:\s*[\w.-]+=[^\s;`]+"
+    r"|(?:https?|ftp)://[^/@\s:]+:[^/@\s]+@"
+    r"|--(?:global\.)?(?:cookie|password|token|api-key)(?:=|\s+)[^\s`]+", re.I)
+BENIGN_EXAMPLE = re.compile(
+    r"\b(?:redacted|omitted|example|placeholder|name=value|your[_-]?token)\b|\bftp://anonymous:anonymous@", re.I)
+
+
+def load_export(path):
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        die(f"{path.name}: unreadable or invalid import JSON")
+    if not isinstance(data, dict):
+        die(f"{path.name}: expected an AutoRecon export object")
+    for field in ("infogathering", "serviceenum"):
+        text = data.get(field)
+        if isinstance(text, str) and any(not BENIGN_EXAMPLE.search(m[0]) for m in SENSITIVE_REPORT.finditer(text)):
+            die(f"{path.name}: possible credential value in {field}; review the selected export")
+    if data.get("ip") and not data.get("run_id"):
+        print(f"warning: {path.name}: legacy export has no run ID", file=sys.stderr)
+    return data
+
+
+def collect(paths):
+    """All _sysreptor*.json under the given files/folders (recursive): one scan per host and
+    separate profile folders are fine. Overview rows are merged by IP, so nothing is lost."""
+    targets, ov_ips, ov_rows, n_ov = {}, [], {}, 0
+    appendix, template = [], None
+    for p in map(Path, paths):
+        files = [p] if p.is_file() else sorted(set(p.rglob('_sysreptor.json')) | set(p.rglob('_sysreptor_overview.json')))
+        for f in files:
+            d = load_export(f)
+            if 'infogathering' in d:
+                n_ov += 1; ov_ips += ips_from(d['infogathering']); ov_rows.update(rows_from(d['serviceenum']))
+                if d.get('appendix'):
+                    prev = {e['title']: e['content'] for e in (appendix)}
+                    appendix = [{'title': e['title'], 'content': union_block([prev.get(e['title']), e['content']])} for e in d['appendix']]
+                if d.get('template_appendix'): template = d['template_appendix']
+            elif 'serviceenum' in d and 'ip' in d:
+                ip = d['ip']
+                if ip in targets and targets[ip] != d:
+                    die(f'Conflicting files for {ip}; supply one selected run per host.')
+                targets[ip] = d
+    if targets:
+        ov_ips, ov_rows = [], {}
+        per_title = {}
+        for target in targets.values():
+            for entry in target.get('appendix') or []:
+                per_title.setdefault(entry['title'], []).append(entry['content'])
+        appendix = [{'title': title, 'content': union_block(texts)} for title, texts in per_title.items()]
+    for ip, t in targets.items():
+        udp = ', '.join(map(str, t.get('udp', []))) or ('none confirmed open' if t.get('udp_scanned') is True else 'not scanned' if t.get('udp_scanned') is False else 'status unknown')
+        ov_ips.append(ip); ov_rows[ip] = f"| {ip} | **TCP:** {', '.join(map(str, t.get('tcp', []))) or '—'} **UDP:** {udp} |"
+    overview = {'ips': ov_ips, 'rows': ov_rows, 'files': n_ov, **render_overview(ov_ips, ov_rows)} if (ov_ips or ov_rows) else None
+    if overview is not None:
+        overview['appendix'] = appendix
+        overview['template_appendix'] = template
+    return targets, overview
+
+def accumulate(cur, overview):
+    """Merge this push with what earlier imports already put in the project's marked block."""
+    prev_ips, prev_rows = ips_from(block_of(cur.get('infogathering'))), rows_from(block_of(cur.get('serviceenum')))
+    before = set(prev_ips) | set(prev_rows)
+    rows = dict(prev_rows); rows.update(overview['rows'])
+    r = render_overview(prev_ips + overview['ips'], rows)
+    r['kept'], r['added'] = len(before), len(set(overview['ips']) - before)
+    return r
+
+def marked(text): return f'{BEGIN}\n{text.rstrip()}\n{END}'
+def tmarked(text): return f'{TBEGIN}\n{text.rstrip()}\n{TEND}'
+def strip_block(s, b, e):
+    i, j = s.find(b), s.find(e)
+    return (s[:i] + s[j + len(e):]) if i >= 0 and j > i else s
+
+# AutoRecon appendix blocks add up across scans (same rules as the drag-and-drop importer): table rows keyed by the
+# first cell, source entries keyed by file name; only blocks tagged <!-- ar:v2 --> are merged (an old dump is replaced).
+V2 = '<!-- ar:v2 -->'
+ROW_RE = re.compile(r'^\| `([^`]+)` \|.*$', re.M)
+SRC_RE = re.compile(r'<!-- ar:src (\S+) -->[\s\S]*?<!-- ar:/src \1 -->')
+ANCHOR = {'Tools and Custom Scripts': 'tools-and-custom-scripts', 'Custom Tool Source Code': 'custom-tool-source-code'}
+def union_block(texts):
+    live = [t for t in texts if (t or '').strip()]
+    if not live: return ''
+    newest, v2 = live[-1], [t for t in live if V2 in t]
+    if not v2 or V2 not in newest: return newest
+    rows, srcs = {}, {}
+    for t in v2:
+        for m in ROW_RE.finditer(t): rows[m.group(1)] = m.group(0)
+        for m in SRC_RE.finditer(t): srcs[m.group(1)] = m.group(0)
+    if srcs:
+        tpl = next((t for t in reversed(v2) if '<!-- ar:src ' in t), newest)
+        return tpl[:tpl.index('<!-- ar:src ')].rstrip() + '\n\n' + '\n\n'.join(srcs.values()) + '\n'
+    if rows:
+        tpl = next((t for t in reversed(v2) if '| Plugin | Purpose |' in t), newest); k = tpl.find('| Plugin | Purpose |')
+        return (tpl[:k] if k >= 0 else tpl).rstrip() + '\n\n| Plugin | Purpose |\n| ------- | ------- |\n' + '\n'.join(rows.values()) + '\n'
+    return newest
+def with_anchor(title, v):
+    i = ANCHOR.get(title)
+    return v if not i or re.search(rf'^<span id="{i}"></span>\s*$', v, re.M) else f'<span id="{i}"></span>\n\n' + v
+
+def build_template():
+    """Pre-cited appendix entries from the current sources, using the AutoRecon report plugin's own code."""
+    import importlib.util
+    pdir = os.path.expanduser('~/.local/share/AutoRecon/plugins')
+    spec = importlib.util.spec_from_file_location('ar_sysreptor', os.path.join(pdir, 'reporting-sysreptor.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    from autorecon.config import config
+    config['plugins_dir'] = pdir
+    if not config.get('config_dir'): config['config_dir'] = os.path.expanduser('~/.config/AutoRecon')
+    return m.template_appendix()
+
+def merge(existing, new, default=None):
+    """Return (value, how). Never discards user-written text."""
+    ex = (existing or '').strip()
+    if not ex or (default is not None and ex == default.strip()): return marked(new), 'filled (field was empty/template)'
+    if BEGIN in existing and END in existing:
+        return re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda _: marked(new), existing, count=1, flags=re.S), 'refreshed marked block'
+    return existing.rstrip() + '\n\n' + marked(new), 'appended marked block after your text'
+
+def appendix_items(current, new_entries, defaults):
+    """Merge generated appendix entries into a list of {title, content} items; returns (items, notes)."""
+    items = [dict(i) for i in (current or []) if isinstance(i, dict)]
+    notes = []
+    for e in new_entries or []:
+        title, content = e.get('title', '').strip(), e.get('content', '')
+        if not title or not content: continue
+        hit = next((i for i in items if (i.get('title') or '').strip().lower() == title.lower()), None)
+        dflt = next((d.get('content') for d in defaults if isinstance(d, dict) and (d.get('title') or '').strip().lower() == title.lower()), None)
+        if hit is None:
+            items.append({'title': title, 'content': marked(content)}); notes.append(f'{title}: item added')
+        else:
+            prev = block_of(hit.get('content'))
+            add = union_block([prev, content]) if V2 in prev else content
+            hit['content'], how = merge(hit.get('content'), add, default=None)   # never replace pre-cited template text
+            hit['content'] = with_anchor(title, hit['content'])
+            notes.append(f'{title}: {how}' + (' (earlier imports kept)' if V2 in prev else ''))
+    return items, notes
+
+def cmd_template(a):
+    entries = build_template()
+    if a.out:
+        Path(a.out).write_text(''.join(f"--- {e['title']} ---\n\n{e['content']}\n" for e in entries))
+        print(f"wrote {a.out}: paste each block into the appendix item of the same name"); return
+    c = load_cfg(); api = API(c['url'], c['token'])
+    designs = api.all('/api/v1/projecttypes/?page_size=100')
+    if a.design:
+        pick = [d for ref in a.design for d in designs if d['id'] == ref or d['id'].startswith(ref.lower())]
+    else:
+        pick = [d for d in designs if 'oscp+' in d.get('name', '').lower() and 'autorecon' in d.get('name', '').lower()
+                and (a.all or d.get('scope') == 'global')]
+    if not pick: die('no design matched; list them with  sysreptor-push projects  or pass --design ID')
+    stamp = datetime.datetime.now().strftime('%Y%m%dT%H%M%S')
+    for d0 in pick:
+        design = api.call('GET', f"/api/v1/projecttypes/{d0['id']}/")
+        sec = next((s for s in design.get('report_sections', []) if s.get('id') == 'appendix'), None)
+        fld = next((f for f in (sec or {}).get('fields', []) if f.get('id') == 'appendix_sections'), None)
+        if not fld: print(f"skip {design['id'][:8]} {design.get('name')!r}: no appendix_sections list"); continue
+        items = [dict(i) for i in (fld.get('default') or [])]
+        for e in entries:
+            hit = next((i for i in items if (i.get('title') or '').strip().lower() == e['title'].lower()), None)
+            if hit is None:
+                items.append({'title': e['title'], 'content': e['content']}); how = 'item added'
+            else:
+                old = hit.get('content') or ''
+                # drop our own prior pre-cited block (new template markers, or the legacy autorecon:begin
+                # block older versions wrote here) and keep any other operator text
+                rest = strip_block(strip_block(old, TBEGIN, TEND), BEGIN, END).strip()
+                rest = re.sub(r'(?m)^> Template prefill:.*\n?', '', rest).strip()   # obsolete instruction; would render in the report
+                rest = rest if rest and rest != e['content'].strip() and e['content'].strip() not in rest and rest not in e['content'] else ''
+                hit['content'] = tmarked(e['content']) + ('\n\n' + rest + '\n' if rest else '\n')   # own marker namespace so a per-scan push appends its plugin block below instead of replacing these pre-cited tools
+                how = 'pre-cited text written' + (' (your other text kept below it)' if rest else '')
+            print(f"{'[dry-run] ' if a.dry_run else ''}{design['id'][:8]} {design.get('name')!r} / {e['title']}: {how} ({len(e['content'])} chars)")
+        if a.dry_run: continue
+        CFG.parent.mkdir(parents=True, exist_ok=True)
+        bak = CFG.parent / f"design-backup-{design['id'][:8]}-{stamp}.json"
+        bak.write_text(json.dumps(design, indent=1)); print(f'   backup: {bak}')
+        fld['default'] = items
+        api.call('PATCH', f"/api/v1/projecttypes/{design['id']}/", {'report_sections': design['report_sections']})
+    print('dry run only; nothing sent' if a.dry_run else 'template updated: new projects start with every custom tool pre-cited')
+
+def field_default(fields, fid):
+    for f in fields:
+        if f.get('id') == fid: return f.get('default') or ''
+    return ''
+
+def cmd_push(a):
+    c = load_cfg(); api = API(c['url'], c['token'])
+    targets, overview = collect(a.paths)
+    if a.only: targets = {k: v for k, v in targets.items() if k in a.only}
+    if not targets and not overview: die('no _sysreptor*.json found under ' + ', '.join(a.paths) + ' (run AutoRecon with the sysreptor-overview report first)')
+    proj = resolve(api, a.project)
+    if proj.get('readonly'): die(f'project {proj["name"]!r} is read-only (finished/archived)')
+    pid = proj['id']; design = api.call('GET', f"/api/v1/projecttypes/{proj['project_type']}/")
+    modes = {'notes', 'findings', 'methodology', 'appendix'} if a.mode == 'all' else {a.mode}
+    tag = 'DRY-RUN ' if a.dry_run else ''
+    print(f"{tag}project {proj['name']!r} ({pid}) design {design.get('name')!r}; targets: {', '.join(targets) or '—'}; overview: {'yes' if overview else 'no'}")
+
+    if 'findings' in modes:
+        fields = {f['id'] for f in design.get('finding_fields', [])}
+        if not {'ip_address', 'serviceenum'} <= fields:
+            die('This design lacks target finding fields. Use notes mode.')
+        existing = api.all(f'/api/v1/pentestprojects/{pid}/findings/')
+        for finding in existing:
+            data = finding.get('data') or {}
+            target = targets.get(data.get('ip_address', '').strip())
+            dated = re.search(r'Evidence run: [^\n]+ • (\d{4}-\d{2}-\d{2}T\S+)', data.get('serviceenum') or '')
+            if target and dated and str(target.get('generated_utc') or '') < dated[1]:
+                die('A finding already has newer dated evidence; choose that run or a later one.')
+    sections = {s['id'] for s in design.get('report_sections', [])}
+    if 'methodology' in modes and overview and 'methodology' not in sections:
+        die('This design lacks a methodology section. Use notes mode.')
+    if 'appendix' in modes and overview and overview.get('appendix') and 'appendix' not in sections:
+        die('This design lacks an appendix section. Use notes mode.')
+
+    if 'notes' in modes:
+        records = [[ip, t.get('run_id') or t.get('generated_utc') or t['serviceenum'], t['serviceenum']]
+                   for ip, t in sorted(targets.items(), key=lambda item: ipkey(item[0]))]
+        payload = json.dumps([records, overview['serviceenum'] if overview else ''],
+                             ensure_ascii=False, separators=(',', ':'))
+        note_title = 'AutoRecon import ' + hashlib.sha256(payload.encode()).hexdigest()[:20]
+        print(f'{tag}notes: create or resume "{note_title}" with {len(targets)} target page(s)')
+        if not a.dry_run:
+            path = f'/api/v1/pentestprojects/{pid}/notes/'
+            saved = api.all(path)
+            parent = next((n for n in saved if not n.get('parent') and n['title'] == note_title), None)
+            if parent is None:
+                parent = api.call('POST', path, {'title': note_title, 'text': 'Imported evidence. Review each run’s coverage and attribution.', 'icon_emoji': '📡'})
+            children = {n['title'] for n in saved if n.get('parent') == parent['id']}
+            for ip, t in targets.items():
+                title = f"{ip} ({t.get('title', ip)})"
+                if title not in children:
+                    api.call('POST', path, {'title': title, 'text': t['serviceenum'], 'parent': parent['id']})
+            if overview and 'Overview (Methodologies)' not in children:
+                api.call('POST', path, {'title': 'Overview (Methodologies)', 'text': '**Information Gathering**\n\n' + overview['infogathering'] + '\n**Service Enumeration**\n\n' + overview['serviceenum'], 'parent': parent['id']})
+
+    if 'findings' in modes:
+        ff = design.get('finding_fields', [])
+        for ip, t in targets.items():
+            match = [f for f in existing if (f.get('data') or {}).get('ip_address', '').strip() == ip]
+            ttype = a.target_type or t.get('target_type_guess', 'independent')
+            if not match:
+                print(f'{tag}finding {ip}: create (Target Name {t.get("title", ip)!r}, type {ttype}) with Service Enumeration')
+                if not a.dry_run:
+                    api.call('POST', f'/api/v1/pentestprojects/{pid}/findings/', {'data': {'title': t.get('title', ip), 'ip_address': ip, 'target_type': ttype, 'serviceenum': marked(t['serviceenum'])}})
+            else:
+                f = match[0]
+                value, how = merge(f['data'].get('serviceenum', ''), t['serviceenum'], field_default(ff, 'serviceenum'))
+                print(f'{tag}finding {ip} ({f["data"].get("title")!r}): Service Enumeration {how}')
+                if not a.dry_run:
+                    api.call('PATCH', f'/api/v1/pentestprojects/{pid}/findings/{f["id"]}/', {'data': {'serviceenum': value}})
+                if len(match) > 1: print(f'   note: {len(match)} findings share IP {ip}; only the first was updated')
+
+    if 'methodology' in modes and overview:
+        sec = next((s for s in design.get('report_sections', []) if s.get('id') == 'methodology'), None)
+        if not sec: die('this design has no "methodology" section; use --mode notes')
+        cur = api.call('GET', f'/api/v1/pentestprojects/{pid}/sections/methodology/')['data']
+        acc = accumulate(cur, overview)
+        upd = {}
+        d_info = field_default(sec['fields'], 'infogathering')
+        if (cur.get('infogathering') or '').strip() == d_info.strip() and '**Exam Network:**' in d_info:
+            upd['infogathering'] = d_info.split('**Exam Network:**')[0] + marked(acc['infogathering']); how = 'template example IPs replaced with your targets'
+        else:
+            upd['infogathering'], how = merge(cur.get('infogathering'), acc['infogathering'])
+        print(f'{tag}methodology / Information Gathering: {how}')
+        d_enum = field_default(sec['fields'], 'serviceenum')
+        if (cur.get('serviceenum') or '').strip() == d_enum.strip():
+            upd['serviceenum'] = d_enum.rstrip() + '\n\n' + marked(acc['serviceenum']); how = 'table appended after template text'
+        else:
+            upd['serviceenum'], how = merge(cur.get('serviceenum'), acc['serviceenum'])
+        print(f'{tag}methodology / Service Enumeration: {how}')
+        print(f"{tag}methodology: {acc['count']} target(s) listed ({acc['kept']} kept from earlier imports, {acc['added']} new)")
+        if not a.dry_run:
+            api.call('PATCH', f'/api/v1/pentestprojects/{pid}/sections/methodology/', {'data': upd})
+    elif 'methodology' in modes:
+        print('methodology: skipped (no _sysreptor_overview.json in the given folders)')
+    if 'appendix' in modes and overview and overview.get('appendix'):
+        sec = next((s for s in design.get('report_sections', []) if s.get('id') == 'appendix'), None)
+        fld = next((f for f in (sec or {}).get('fields', []) if f.get('id') == 'appendix_sections'), None)
+        if not fld: die('this design has no appendix section with an "appendix_sections" list field; paste _sysreptor_overview.md by hand')
+        cur = api.call('GET', f'/api/v1/pentestprojects/{pid}/sections/appendix/')['data']
+        items, notes = appendix_items(cur.get('appendix_sections') or [], overview['appendix'], fld.get('default') or [])
+        for n in notes: print(f'{tag}appendix / {n}')
+        if not a.dry_run:
+            api.call('PATCH', f'/api/v1/pentestprojects/{pid}/sections/appendix/', {'data': {'appendix_sections': items}})
+    elif 'appendix' in modes:
+        print('appendix: skipped (no appendix in the given folders; the SysReptor report writes it into each host’s _sysreptor.json)')
+    print('done' if not a.dry_run else 'dry run only; nothing sent')
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    s = sub.add_parser('login'); s.add_argument('--url'); s.add_argument('--token-stdin', action='store_true'); s.set_defaults(fn=cmd_login)
+    s = sub.add_parser('projects'); s.set_defaults(fn=cmd_projects)
+    s = sub.add_parser('push'); s.add_argument('--project', required=True); s.add_argument('paths', nargs='+')
+    s.add_argument('--mode', choices=['notes', 'findings', 'methodology', 'appendix', 'all'], default='notes')
+    s.add_argument('--target-type', choices=['independent', 'activedirectoryset'])
+    s.add_argument('--only', nargs='+', metavar='IP'); s.add_argument('--dry-run', action='store_true'); s.set_defaults(fn=cmd_push)
+    s = sub.add_parser('template', aliases=['design-appendix']); s.add_argument('--design', action='append', metavar='ID'); s.add_argument('--out', metavar='FILE.md')
+    s.add_argument('--all', action='store_true', help='also the per-project copies of the OSCP+ AutoRecon designs (default: global templates only)')
+    s.add_argument('--dry-run', action='store_true'); s.add_argument('paths', nargs='*', help=argparse.SUPPRESS); s.set_defaults(fn=cmd_template)
+    a = ap.parse_args(); a.fn(a)
+
+if __name__ == '__main__':
+    main()

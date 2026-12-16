@@ -1,0 +1,9 @@
+- hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Write only the owned public marker
+      ansible.builtin.copy:
+        content: "PUBLIC TEACHING 42\n"
+        dest: "/workspace/scratch/8c0dbd907d1a/implementation/dev/b1116-results/artifacts/managed-marker.txt"
+        mode: "0600"

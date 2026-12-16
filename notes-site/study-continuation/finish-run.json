@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-06T16:23:41+00:00",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "uid": 0
+  },
+  "source_sha256": {
+    "gss_peer.py": "4052e0198c632cb5556772a8f613d47c802006140a72537bd1dac003cb089979",
+    "kerberos_lab.py": "6451ab567f7eed27850e3ef012cd2f59cbb520152802198304cd5847199bf6cb",
+    "pki_lab.py": "0293981e6b9721ecb54779ee927cd5eea73f14b2738bc303311377e972b96d68",
+    "post_access.py": "493ce38a3ffe11ebf4144c5b008ef7efdfb7271f278daa4730db4e720a92ec49",
+    "post-access-windows.ps1": "134d0d5cf7310c25c4e3e03e9cd20a7841c094b3d41462bf77b6127191e4f12f",
+    "run_lab.py": "3369d1b1a68f07a54beba6c1b7fe6644633ba2e5f33347351698ce0472b65603"
+  },
+  "windows": {
+    "status": "passed",
+    "evidence_kind": "seven generated interpretation cases; no native Windows execution",
+    "cases": [
+      {
+        "case": "matching actor and effect",
+        "input": {
+          "host": "WINDOWS-TEACHING",
+          "build": "declared Windows fixture; not executed",
+          "requested_actor": "LAB\\learner",
+          "effective_actor": "LAB\\learner",
+          "pid": 4242,
+          "process_started": "2026-10-06T10:00:00Z",
+          "observation_started": "2026-10-06T10:00:00Z",
+          "operation": "read-owned-marker",
+          "resource": "teaching-root/marker.txt",
+          "reported_allowed": true,
+          "effect": "PUBLIC TEACHING 42",
+          "evidence_kind": "generated teaching observation"
+        },
+        "result": {
+          "disposition": "observed in model",
+          "reason": "only the named actor/resource/operation in this generated context"
+        }
+      },
+      {
+        "case": "PID reuse",
+        "input": {
+          "host": "WINDOWS-TEACHING",
+          "build": "declared Windows fixture; not executed",
+          "requested_actor": "LAB\\learner",
+          "effective_actor": "LAB\\learner",
+          "pid": 4242,
+          "process_started": "2026-10-06T10:00:00Z",
+          "observation_started": "2026-10-06T10:05:00Z",
+          "operation": "read-owned-marker",
+          "resource": "teaching-root/marker.txt",
+          "reported_allowed": true,
+          "effect": "PUBLIC TEACHING 42",
+          "evidence_kind": "generated teaching observation"
+        },
+        "result": {
+          "disposition": "stale",
+          "reason": "PID matches but process creation identity differs"
+        }
+      },
+      {
+        "case": "alternate effective actor",
+        "input": {
+          "host": "WINDOWS-TEACHING",
+          "build": "declared Windows fixture; not executed",
+          "requested_actor": "LAB\\learner",
+          "effective_actor": "LAB\\guest",
+          "pid": 4242,
+          "process_started": "2026-10-06T10:00:00Z",
+          "observation_started": "2026-10-06T10:00:00Z",
+          "operation": "read-owned-marker",
+          "resource": "teaching-root/marker.txt",
+          "reported_allowed": true,
+          "effect": "PUBLIC TEACHING 42",
+          "evidence_kind": "generated teaching observation"
+        },
+        "result": {
+          "disposition": "different actor",
+          "reason": "attribute any effect to the effective actor"
+        }
+      },
+      {
+        "case": "denied action",
+        "input": {
+          "host": "WINDOWS-TEACHING",
+          "build": "declared Windows fixture; not executed",
+          "requested_actor": "LAB\\learner",
+          "effective_actor": "LAB\\learner",
+          "pid": 4242,
+          "process_started": "2026-10-06T10:00:00Z",
+          "observation_started": "2026-10-06T10:00:00Z",
+          "operation": "read-owned-marker",
+          "resource": "teaching-root/marker.txt",
+          "reported_allowed": false,
+          "effect": null,
+          "evidence_kind": "generated teaching observation"
+        },
+        "result": {
+          "disposition": "denied in model",
+          "reason": "accepted identity does not establish this action"
+        }
+      },
+      {
+        "case": "permission only",
+        "input": {
+          "host": "WINDOWS-TEACHING",
+          "build": "declared Windows fixture; not executed",
+          "requested_actor": "LAB\\learner",
+          "effective_actor": "LAB\\learner",
+          "pid": 4242,
+          "process_started": "2026-10-06T10:00:00Z",
+          "observation_started": "2026-10-06T10:00:00Z",
+          "operation": "read-owned-marker",
+          "resource": "teaching-root/marker.txt",
+          "reported_allowed": true,
+          "effect": null,
+          "evidence_kind": "generated teaching observation"
+        },
+        "result": {
+          "disposition": "inconclusive",
+          "reason": "permission report without observed effect"
+        }
+      },
+      {
+        "case": "contradictory denied effect",
+        "input": {
+          "host": "WINDOWS-TEACHING",
+          "build": "declared Windows fixture; not executed",
+          "requested_actor": "LAB\\learner",
+          "effective_actor": "LAB\\learner",
+          "pid": 4242,
+          "process_started": "2026-10-06T10:00:00Z",
+          "observation_started": "2026-10-06T10:00:00Z",
+          "operation": "read-owned-marker",
+          "resource": "teaching-root/marker.txt",
+          "reported_allowed": false,
+          "effect": "PUBLIC TEACHING 42",
+          "evidence_kind": "generated teaching observation"
+        },
+        "result": {
+          "disposition": "inconclusive",
+          "reason": "denial conflicts with supplied effect"
+        }
+      },
+      {
+        "case": "missing process start",
+        "input": {
+          "host": "WINDOWS-TEACHING",
+          "build": "declared Windows fixture; not executed",
+          "requested_actor": "LAB\\learner",
+          "effective_actor": "LAB\\learner",
+          "pid": 4242,
+          "observation_started": "2026-10-06T10:00:00Z",
+          "operation": "read-owned-marker",
+          "resource": "teaching-root/marker.txt",
+          "reported_allowed": true,
+          "effect": "PUBLIC TEACHING 42",
+          "evidence_kind": "generated teaching observation"
+        },
+        "result": {
+          "disposition": "inconclusive",
+          "reason": "required observation absent"
+        }
+      }
+    ]
+  },
+  "pki": {
+    "status": "passed",
+    "checked_at": "2026-10-06T16:23:41+00:00",
+    "openssl_cli": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+    "verification_cases": [
+      {
+        "case": "same retired certificate accepted without CRL enforcement",
+        "argv": [
+          "openssl",
+          "verify",
+          "-CAfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/ca.pem",
+          "-purpose",
+          "sslclient",
+          "-CRLfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/current.crl.pem",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/retired.pem"
+        ],
+        "exit_code": 0,
+        "stdout": "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/retired.pem: OK\n",
+        "stderr": ""
+      },
+      {
+        "case": "same retired certificate rejected with current CRL",
+        "argv": [
+          "openssl",
+          "verify",
+          "-CAfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/ca.pem",
+          "-purpose",
+          "sslclient",
+          "-CRLfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/current.crl.pem",
+          "-crl_check",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/retired.pem"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "CN = retired\nerror 23 at 0 depth lookup: certificate revoked\nerror /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/retired.pem: verification failed\n"
+      },
+      {
+        "case": "replacement remains valid",
+        "argv": [
+          "openssl",
+          "verify",
+          "-CAfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/ca.pem",
+          "-purpose",
+          "sslclient",
+          "-CRLfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/current.crl.pem",
+          "-crl_check",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem"
+        ],
+        "exit_code": 0,
+        "stdout": "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem: OK\n",
+        "stderr": ""
+      },
+      {
+        "case": "expired status does not establish current validity",
+        "argv": [
+          "openssl",
+          "verify",
+          "-CAfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/ca.pem",
+          "-purpose",
+          "sslclient",
+          "-CRLfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/expired.crl.pem",
+          "-crl_check",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "CN = replacement\nerror 12 at 0 depth lookup: CRL has expired\nerror /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem: verification failed\n"
+      },
+      {
+        "case": "missing status fails enforced profile",
+        "argv": [
+          "openssl",
+          "verify",
+          "-CAfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/ca.pem",
+          "-purpose",
+          "sslclient",
+          "-crl_check",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "CN = replacement\nerror 3 at 0 depth lookup: unable to get certificate CRL\nerror /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem: verification failed\n"
+      },
+      {
+        "case": "wrong CRL signature rejected",
+        "argv": [
+          "openssl",
+          "verify",
+          "-CAfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/ca.pem",
+          "-purpose",
+          "sslclient",
+          "-CRLfile",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/wrong-signature.crl.pem",
+          "-crl_check",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "CN = replacement\nerror 8 at 0 depth lookup: CRL signature failure\nerror /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/pki/replacement.pem: verification failed\n40370DAF437F0000:error:0200008A:rsa routines:RSA_padding_check_PKCS1_type_1:invalid padding:../crypto/rsa/rsa_pk1.c:79:\n40370DAF437F0000:error:02000072:rsa routines:rsa_ossl_public_decrypt:padding check failed:../crypto/rsa/rsa_ossl.c:697:\n40370DAF437F0000:error:1C880004:Provider routines:rsa_verify:RSA lib:../providers/implementations/signature/rsa_sig.c:774:\n40370DAF437F0000:error:06880006:asn1 encoding routines:ASN1_item_verify_ctx:EVP lib:../crypto/asn1/a_verify.c:217:\n"
+      }
+    ],
+    "consumer_cases": [
+      {
+        "case": "revoked serial still reaches consumer without enforcement",
+        "client_serial": 201,
+        "CRL_enforcement": false,
+        "status": 200,
+        "effect": "PUBLIC TEACHING 42",
+        "tls_version": "connection closed after response",
+        "application_calls": [
+          {
+            "peer_serial": 201,
+            "method": "GET",
+            "path": "/marker",
+            "status": 200
+          }
+        ],
+        "cleanup": {
+          "listener_closed": true,
+          "thread_exited": true
+        }
+      },
+      {
+        "case": "same certificate blocked before handler with CRL enforcement",
+        "client_serial": 201,
+        "CRL_enforcement": true,
+        "status": null,
+        "effect": null,
+        "tls_error": "[SSL: SSLV3_ALERT_CERTIFICATE_REVOKED] ssl/tls alert certificate revoked (_ssl.c:2580)",
+        "application_calls": [],
+        "cleanup": {
+          "listener_closed": true,
+          "thread_exited": true
+        }
+      },
+      {
+        "case": "replacement valid positive after correction",
+        "client_serial": 202,
+        "CRL_enforcement": true,
+        "status": 200,
+        "effect": "PUBLIC TEACHING 42",
+        "tls_version": "connection closed after response",
+        "application_calls": [
+          {
+            "peer_serial": 202,
+            "method": "GET",
+            "path": "/marker",
+            "status": 200
+          }
+        ],
+        "cleanup": {
+          "listener_closed": true,
+          "thread_exited": true
+        }
+      },
+      {
+        "case": "valid certificate remains unentitled",
+        "client_serial": 203,
+        "CRL_enforcement": true,
+        "status": 403,
+        "effect": "denied",
+        "tls_version": "connection closed after response",
+        "application_calls": [
+          {
+            "peer_serial": 203,
+            "method": "GET",
+            "path": "/marker",
+            "status": 403
+          }
+        ],
+        "cleanup": {
+          "listener_closed": true,
+          "thread_exited": true
+        }
+      },
+      {
+        "case": "expired CRL blocks new valid handshake",
+        "client_serial": 202,
+        "CRL_enforcement": true,
+        "status": null,
+        "effect": null,
+        "tls_error": "[SSL: SSLV3_ALERT_CERTIFICATE_EXPIRED] ssl/tls alert certificate expired (_ssl.c:2580)",
+        "application_calls": [],
+        "cleanup": {
+          "listener_closed": true,
+          "thread_exited": true
+        }
+      },
+      {
+        "case": "valid replacement denied wrong resource",
+        "client_serial": 202,
+        "CRL_enforcement": true,
+        "status": 403,
+        "effect": "denied",
+        "tls_version": "connection closed after response",
+        "application_calls": [
+          {
+            "peer_serial": 202,
+            "method": "GET",
+            "path": "/other",
+            "status": 403
+          }
+        ],
+        "cleanup": {
+          "listener_closed": true,
+          "thread_exited": true
+        }
+      }
+    ],
+    "scope": "Actual generated X.509/CRL OpenSSL verification and six new owned loopback mutual-TLS connections. CRL enforcement is explicit; no OCSP, browser revocation, HSM, production CA or existing-session revocation is claimed. Generated private keys are public teaching material only."
+  },
+  "kerberos": {
+    "status": "passed",
+    "version": "Kerberos 5 version 1.20.1",
+    "cases": [
+      {
+        "case": "matching principal and permitted read",
+        "client": {
+          "initial_token": {
+            "bytes": 712,
+            "sha256": "f46eadd97f1265160ba91b26a690c6504335b06a2132fccc804a12083ffaa207"
+          },
+          "negotiated_flags": 318,
+          "result": {
+            "marker": "PUBLIC TEACHING 42",
+            "status": 200
+          }
+        },
+        "acceptor": {
+          "authenticated_actor": "learner@FINISH.INVALID",
+          "authorization": "allowed",
+          "business_handler_calls": 1,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "negotiated_flags": 446,
+          "operation": "read-marker",
+          "result": {
+            "marker": "PUBLIC TEACHING 42",
+            "status": 200
+          }
+        },
+        "peer_exit_code": 0
+      },
+      {
+        "case": "authenticated principal denied write",
+        "client": {
+          "initial_token": {
+            "bytes": 712,
+            "sha256": "d3cecb5616ea9d7efd5d427de812894be2c292444947f1cc6692dc0ce21d7120"
+          },
+          "negotiated_flags": 318,
+          "result": {
+            "marker": null,
+            "status": 403
+          }
+        },
+        "acceptor": {
+          "authenticated_actor": "learner@FINISH.INVALID",
+          "authorization": "denied",
+          "business_handler_calls": 1,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "negotiated_flags": 446,
+          "operation": "write-marker",
+          "result": {
+            "marker": null,
+            "status": 403
+          }
+        },
+        "peer_exit_code": 0
+      },
+      {
+        "case": "valid guest denied application read",
+        "client": {
+          "initial_token": {
+            "bytes": 708,
+            "sha256": "52a13ddacba654c0e8b9ee06933b1c6852e946a40858c268fab7d237b4148eec"
+          },
+          "negotiated_flags": 318,
+          "result": {
+            "marker": null,
+            "status": 403
+          }
+        },
+        "acceptor": {
+          "authenticated_actor": "guest@FINISH.INVALID",
+          "authorization": "denied",
+          "business_handler_calls": 1,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "negotiated_flags": 446,
+          "operation": "read-marker",
+          "result": {
+            "marker": null,
+            "status": 403
+          }
+        },
+        "peer_exit_code": 0
+      },
+      {
+        "case": "malformed authentication token",
+        "client": {
+          "sent": "malformed token"
+        },
+        "acceptor": {
+          "authenticated_actor": null,
+          "business_handler_calls": 0,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "rejected": "{\"phase\": \"accept\", \"major\": 851968, \"minor\": 100001}"
+        },
+        "peer_exit_code": 0
+      },
+      {
+        "case": "tampered protected request",
+        "client": {
+          "initial_token": {
+            "bytes": 712,
+            "sha256": "ec14b4a6e2e7f966c8374c731df6550e7059f3ca00cef996e5b27690fa6f4874"
+          },
+          "negotiated_flags": 318
+        },
+        "acceptor": {
+          "authenticated_actor": "learner@FINISH.INVALID",
+          "business_handler_calls": 0,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "negotiated_flags": 446,
+          "rejected": "{\"phase\": \"unwrap\", \"major\": 393216, \"minor\": 2529638943}"
+        },
+        "peer_exit_code": 0
+      },
+      {
+        "case": "cached pre-rotation ticket accepted by old key",
+        "client": {
+          "initial_token": {
+            "bytes": 712,
+            "sha256": "c1f2b2416d7208fc5dc6a69145c635a87107ccc91b5a5c3f0b64b587cc05eb6e"
+          },
+          "negotiated_flags": 318,
+          "result": {
+            "marker": "PUBLIC TEACHING 42",
+            "status": 200
+          }
+        },
+        "acceptor": {
+          "authenticated_actor": "learner@FINISH.INVALID",
+          "authorization": "allowed",
+          "business_handler_calls": 1,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "negotiated_flags": 446,
+          "operation": "read-marker",
+          "result": {
+            "marker": "PUBLIC TEACHING 42",
+            "status": 200
+          }
+        },
+        "peer_exit_code": 0
+      },
+      {
+        "case": "new ticket rejected by stale service key",
+        "client": {
+          "initial_token": {
+            "bytes": 712,
+            "sha256": "7df9fefd85650fadf7e33e213ee8c9ea10a7a2d60a27fc176a1befd4249bb682"
+          },
+          "rejected": "incomplete message"
+        },
+        "acceptor": {
+          "authenticated_actor": null,
+          "business_handler_calls": 0,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "rejected": "{\"phase\": \"accept\", \"major\": 851968, \"minor\": 2529638956}"
+        },
+        "peer_exit_code": 0
+      },
+      {
+        "case": "new ticket accepted by current service key",
+        "client": {
+          "initial_token": {
+            "bytes": 712,
+            "sha256": "1e5dbfb4f492c77796595ac875c740835288f04b866f0c4c6ce03e8b8c662f74"
+          },
+          "negotiated_flags": 318,
+          "result": {
+            "marker": "PUBLIC TEACHING 42",
+            "status": 200
+          }
+        },
+        "acceptor": {
+          "authenticated_actor": "learner@FINISH.INVALID",
+          "authorization": "allowed",
+          "business_handler_calls": 1,
+          "evidence_kind": "actual owned MIT GSSAPI application",
+          "negotiated_flags": 446,
+          "operation": "read-marker",
+          "result": {
+            "marker": "PUBLIC TEACHING 42",
+            "status": 200
+          }
+        },
+        "peer_exit_code": 0
+      }
+    ],
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kdb5_util",
+          "create",
+          "-r",
+          "FINISH.INVALID",
+          "-s",
+          "-P",
+          "PUBLIC-TEACHING-MASTER-42"
+        ],
+        "exit_code": 0,
+        "stdout": "Initializing database '/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/principal' for realm 'FINISH.INVALID',\nmaster key name 'K/M@FINISH.INVALID'\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "addprinc -randkey learner@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nPrincipal \"learner@FINISH.INVALID\" created.\n",
+        "stderr": "No policy specified for learner@FINISH.INVALID; defaulting to no policy\n"
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "ktadd -norandkey -k /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/learner.keytab learner@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nEntry for principal learner@FINISH.INVALID with kvno 1, encryption type aes256-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/learner.keytab.\nEntry for principal learner@FINISH.INVALID with kvno 1, encryption type aes128-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/learner.keytab.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "addprinc -randkey guest@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nPrincipal \"guest@FINISH.INVALID\" created.\n",
+        "stderr": "No policy specified for guest@FINISH.INVALID; defaulting to no policy\n"
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "ktadd -norandkey -k /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/guest.keytab guest@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nEntry for principal guest@FINISH.INVALID with kvno 1, encryption type aes256-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/guest.keytab.\nEntry for principal guest@FINISH.INVALID with kvno 1, encryption type aes128-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/guest.keytab.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "addprinc -randkey HTTP/localhost@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nPrincipal \"HTTP/localhost@FINISH.INVALID\" created.\n",
+        "stderr": "No policy specified for HTTP/localhost@FINISH.INVALID; defaulting to no policy\n"
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "ktadd -norandkey -k /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/service-old.keytab HTTP/localhost@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nEntry for principal HTTP/localhost@FINISH.INVALID with kvno 1, encryption type aes256-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/service-old.keytab.\nEntry for principal HTTP/localhost@FINISH.INVALID with kvno 1, encryption type aes128-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/service-old.keytab.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/kinit.mit",
+          "-k",
+          "-t",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/learner.keytab",
+          "learner@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/kinit.mit",
+          "-k",
+          "-t",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/guest.keytab",
+          "guest@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "cpw -randkey HTTP/localhost@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nKey for \"HTTP/localhost@FINISH.INVALID\" randomized.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/sbin/kadmin.local",
+          "-r",
+          "FINISH.INVALID",
+          "-q",
+          "ktadd -norandkey -k /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/service-new.keytab HTTP/localhost@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "Authenticating as principal root/admin@FINISH.INVALID with password.\nEntry for principal HTTP/localhost@FINISH.INVALID with kvno 2, encryption type aes256-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/service-new.keytab.\nEntry for principal HTTP/localhost@FINISH.INVALID with kvno 2, encryption type aes128-cts-hmac-sha1-96 added to keytab WRFILE:/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/service-new.keytab.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/kdestroy.mit"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/kinit.mit",
+          "-k",
+          "-t",
+          "/workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/learner.keytab",
+          "learner@FINISH.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/kdestroy.mit"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/klist.mit"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "klist.mit: No credentials cache found (filename: /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/learner.cache)\n"
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/kdestroy.mit"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private-finish/mit/usr/bin/klist.mit"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "klist.mit: No credentials cache found (filename: /workspace/scratch/8c0dbd907d1a/implementation/dev/finish-results/private-kerberos/guest.cache)\n"
+      }
+    ],
+    "cleanup": {
+      "all_peers_exited": true,
+      "kdc_exited": true,
+      "credential_caches_absent": true,
+      "loopback_closed": true
+    },
+    "scope": "Actual private MIT realm and accepting GSSAPI loopback application, mutual/protected messages, exact application authorization and service-key rotation controls. No AD, delegation, SSH login/forwarding, native SQL or production revocation observation."
+  },
+  "artifacts": {
+    "pki/ca.pem": "48714333bfab054b569e9a706ed9c114ac465775431a236b1c84b2cb216180a1",
+    "pki/current-trust.pem": "70e7e56662262b90e82561c68abea091330a7bfe900423e160e6f5913e408a0d",
+    "pki/current.crl.pem": "34e896687067867524f39b68f8e072ba61dacf1cf62340d8fbef4853283ef285",
+    "pki/expired-trust.pem": "c81af1c4386beba742b9f26fdbab5b9edd863d9d455cb0aa2f0ca97bcd71cb20",
+    "pki/expired.crl.pem": "ec40fda24a22d0ea9bc52b12e8915b5511f84132b4425c35af94924497527ad3",
+    "pki/replacement-key.pem": "be39afd0bdd25f2eb6cb4999aff2c46f59322231bf1cdce263d3728ba015c500",
+    "pki/replacement.pem": "edc27847ad8c513cb216fade6e3ad70cead42dd0e07a828297f0540948335e26",
+    "pki/retired-key.pem": "9a5c712250ed9be5a4c54d7c93ec602fea27e56b0eeeeee2ddaf303e73e021d2",
+    "pki/retired.pem": "7701a7d47666560f5802dd10bbf8964aee2d690f8dd90d11594011d488a4b6b1",
+    "pki/server-key.pem": "d53fc3a0247b82429f6726bf52090b02b6825a53bf8cab5db528c34466b59829",
+    "pki/server.pem": "b9575642ef788243ceb0b17c958854a938ec4d69646c597fa4f31b83048836e7",
+    "pki/unentitled-key.pem": "0bb90995cffc64a4cd900dedad4466f1278bcab633751d63b606c0a6e72bd0b9",
+    "pki/unentitled.pem": "1b1ff583670ca9b81c99ecef99e49f6492458c39fa63e255e62c9ed841dbd0d7",
+    "pki/wrong-signature-trust.pem": "0d9bc27dfcaa6545681014ca2294a85ceb3d2206715513375c963d68149fe665",
+    "pki/wrong-signature.crl.pem": "b19055e3ffae2a686c13ea22d6214b62d0dc49803188463fdb6ac158af52626a"
+  }
+}

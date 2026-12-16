@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Evidence, logging and report submission</title>
+<meta content="Standard workspace, tmux and command logging, screenshot naming, report checker, packaging, backup rehearsal and tool freeze." name="description"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="layout.css" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%23121318%27/%3E%3Cpath%20d=%27M15%2020l14%2012-14%2012M34%2045h15%27%20fill=%27none%27%20stroke=%27%23a49ab8%27%20stroke-width=%276%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E" rel="icon"/>
+<link href="study.css" rel="stylesheet"/>
+<link href="task-workflows.css" rel="stylesheet"/>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="masthead"><a class="brand" href="index.html"><b>offsec</b> / reference</a><nav aria-label="Main categories" class="site-groups"><a class="exam-tab" href="exam.html">Exam</a><a href="quick-cards.html">Cards</a><a href="enumeration.html#first-pass">Recon</a><a href="web-card.html#first">Web</a><a href="lpe-card.html">Host</a><a href="ad-creds-card.html#start">AD</a><a href="foundations.html">Study</a><a href="cloud-containers.html">Platforms</a></nav><button class="search-launch" data-open-search="" type="button">Search <kbd>Ctrl K</kbd></button><details class="site-directory"><summary>All pages</summary><nav aria-label="All pages and shortcuts" class="directory-grid"><div class="directory-home"><b>Home</b><a href="index.html">Offensive security reference</a></div><div><b>Exam</b><a href="exam.html">Exam card</a><a href="cheatsheet.html">Checklist</a><a href="stuck-notes.html">Stuck notes</a><a href="tracker.html">Tracker</a><a href="reporting.html">Reporting</a><a href="report-builder.html">Report builder</a><a href="reports.html">Example reports</a><a href="exam-tool-rules.html">Tool rules</a><a href="assessment.html">Assessment &amp; retest</a><a href="workflows.html">Next step &amp; fallback</a><a href="field-reporting.html">Evidence &amp; submission</a><a href="field-fallbacks.html">Exam-day fallbacks</a><a href="field-reporting-checklist.html">Reporting checklist</a></div><div><b>Quick cards</b><a href="quick-cards.html">Choose a task</a><a href="web-card.html">Web foothold</a><a href="shell-card.html">Shell and terminal</a><a href="transfer-card.html">File transfer</a><a href="lpe-card.html">Privilege escalation</a><a href="ad-creds-card.html">AD credentials</a><a href="host-creds-card.html">Standalone credentials</a><a href="access-card.html">Credential access</a><a href="creds-card.html">Credential sources</a><a  href="scripts-card.html">Run or adapt a script</a><a href="powershell-card.html">PowerShell scripts</a><a href="database-card.html">Database session</a><a href="pivot-card.html">Pivot and route</a></div><div><b>Enumerate</b><a href="enumeration.html">Enumeration</a><a href="services.html">Services</a><a href="output.html">Tool output</a><a href="recognize.html">Recognize → Verify</a><a href="field-autorecon.html">AutoRecon guide</a></div><div><b>Web</b><a href="web.html">Web decisions</a><a href="web-manual.html">Manual workbench</a><a href="browser-security.html">Browser &amp; federation</a></div><div><b>Exploit</b><a href="tools.html">Command hub</a><a href="chains.html">Chaining</a><a href="transfers.html">File movement</a><a href="privesc.html">Privilege escalation</a><a href="penelope.html">Penelope guide</a><a href="evil-winrm.html">Evil-WinRM</a><a href="tool-sources.html">Tool sources &amp; build</a><a href="credentials.html">Credentials</a><a href="pivoting.html">Pivoting</a><a href="credential-workflows.html">Credential tasks</a><a href="script-workflows.html">Script tasks</a><a href="dll-hijack-workflow.html">DLL hijacking</a></div><div><b>AD</b><a href="ad.html">Active Directory</a><a href="nxc-modules.html">NetExec modules</a><a href="kerberos-workflows.html">Kerberos tickets</a><a href="identity-workflows.html">Identity workflows</a><a href="field-bloodhound.html">BloodHound guide</a></div><div><b>Study</b><a href="foundations.html">Foundations</a><a href="study.html">PEN-200 study</a><a href="advanced.html">Specialist labs</a><a href="htb.html">HTB workflow</a><a href="references.html">References</a><a href="oscp-crosswalk.html">OSCP coverage check</a><a href="recognition-static.html">Static recognition catalog</a><a href="checklist-static.html">Static checklist</a></div><div><b>Platforms</b><a href="cloud-containers.html">Cloud &amp; containers</a><a href="source-ci.html">Source &amp; CI/CD</a><a href="platforms.html">Hosts, networks &amp; devices</a><a href="binary-forensics.html">Binary, forensics &amp; crypto</a></div><div class="directory-shortcuts"><b>Direct section shortcuts</b><a href="oscp-function-compatibility.html?study=pen200">OSCP tool function audit</a><a href="reporting.html#nav-qa">Report final QA</a><a href="study.html#nav-scanning">Vulnerability-scanning theory</a><a href="privesc.html#linux-privilege-escalation-manual-fallback">Manual Linux privilege escalation</a><a href="privesc.html#windows-privilege-escalation-manual-fallback">Manual Windows privilege escalation</a><a href="tools.html#shells-and-transfer-writable-directories">Writable-directory checks</a><a href="privesc.html#windows-privilege-escalation-mimikatz">Mimikatz</a><a href="tools.html#operator-qol">Terminal and file helpers</a><a href="enumeration.html#niche">Niche enumeration</a><a href="web-manual.html#stuck">Manual web: stuck protocol</a><a href="nxc-modules.html#nav-lsassy-under-pressure">lsassy troubleshooting</a><a href="output.html#reading-contract">How to interpret tool output</a><a href="identity-workflows.html#adcs-taxonomy">Certificate taxonomy</a><a href="oscp-crosswalk.html#bok-map">Current public OSCP crosswalk</a><a href="credential-workflows.html#ad-credential-flow">AD credential route</a><a href="credential-workflows.html#standalone-credential-flow">Standalone credential route</a><a href="script-workflows.html#run-enumerator">Run one enumerator</a><a href="transfer-card.html#verify">Verify a transferred file</a><a href="database-card.html#context">Database identity and capability</a></div><div class="directory-added"><b>Build &amp; research</b><a href="poc-build-hub.html">PoC build &amp; repair</a><a href="kali-cpp-poc-card.html">Kali C/C++ PoC build</a><a href="exploit-research.html">Exploit research</a></div><div class="directory-improvements"><b>Exam &amp; recovery</b><a href="diagnostic-hub.html">Error-first diagnostics</a><a href="oscp-command-quickcheck.html">OSCP command labels</a><a href="tool-readiness.html">Local tool preflight</a><a href="offline-use.html">Offline reference</a></div><div class="directory-privileges"><b>Windows token rights</b><a href="whoami-priv-card.html">whoami /priv quick triage</a><a href="windows-privilege-baselines.html">All 36 privileges</a><a href="runascs-reference.html">RunasCs execution</a><a href="windows-token-effective-access.html">Token and effective access</a><a href="gpo-control-workflow.html">GPO control workflow</a><a href="runascs-failure-matrix.html">RunasCs failure analysis</a><a href="oscp-workflow-eligibility.html">OSCP workflow eligibility</a><a href="windows-privilege-playbooks.html">Eight privilege playbooks</a></div><div class="directory-privilege-playbooks"><b>Privilege playbooks</b><a href="windows-privilege-playbooks.html">Eight privilege routes</a><a href="windows-token-context.html">Token and access context</a><a href="gpo-control-impact.html">GPO impact</a><a href="windows-privilege-failures.html">Failure diagnosis</a></div><div class="directory-local-labs"><b>Local services and labs</b><a href="local-service-access.html">Native clients and local services</a></div></nav></details></div><nav aria-label="Quick cards pages" class="page-tabs"><a href="quick-cards.html">Choose a task</a><a  href="scripts-card.html">Run or adapt a script</a></nav></header><div class="reference-utilities" data-layout-ui=""><details class="oscp-safety-banner" id="oscp-tool-policy-warning"><summary>OSCP tool rules</summary><div class="utility-body"><strong>Check the function and prerequisites.</strong> Tool names do not grant permission. Verify exact flags, modules, spoofing/automation restrictions, and Metasploit one-target limits. <a href="oscp-tool-safety.html?study=pen200">Review tool eligibility and command prerequisites</a>.</div></details><details class="study-settings"><summary>Study settings</summary><div class="study-bar" data-layout-ui=""><label for="study-mode-select">Study mode</label><select disabled="" id="study-mode-select"><option value="all">All content</option><option value="pen200">OSCP / PEN-200</option><option value="gxpn">GXPN</option><option value="gxcs">GXCS</option><option value="gxpt">GXPT</option><option value="osep">OSEP</option><option value="cissp">CISSP</option><option value="cpts">CPTS</option></select><button class="btn" disabled="" id="study-mode-apply" type="button">Apply</button><a href="study-hub.html">Study routes</a><a href="index.html?study=all#encyclopedia-map">All content</a><p aria-live="polite" class="study-mode-status" id="study-mode-status" role="status">Study controls need JavaScript. The static Study routes and All content links work without it.</p><div class="study-save-actions" hidden="" id="study-save-actions"><button class="btn" id="study-switch-export" type="button">Export study recovery</button><button class="btn" id="study-switch-continue" type="button">Continue after export</button><button class="btn" id="study-switch-cancel" type="button">Stay on this page</button></div></div>
+</details></div><noscript><div class="wrap script-fallback"><strong>JavaScript is disabled.</strong> This card is fully readable. Copy buttons and search need JavaScript; the deep-link anchors and browser Find work without it.</div></noscript>
+<main class="wrap task-page" id="main-content" tabindex="-1" data-study-support="pen200">
+<h1 id="reporting-and-evidence-workflow">Reporting and evidence workflow</h1>
+<p><strong>Deadline anchor:</strong> OffSec’s current Exam Guide starts the 24-hour report upload window at the <strong>scheduled exam end time</strong>, even if you end the active exam early. Record that scheduled end and the resulting upload deadline in local time and UTC before you begin the report.</p>
+<p><strong>Exam night:</strong> the <a href="field-reporting-checklist.html">one-page reporting checklist</a> has the steps in order; this guide explains them.</p>
+<h2 id="autorecon-coverage-review">AutoRecon pre-import checklist</h2>
+<p>Use the <a href="field-decision-workbook.html#run-health">run-health record</a> for each scan before importing it.</p>
+<ol>
+<li><strong>Identify the profile.</strong> Record the effective executable, active configuration and plugin inventory for the same privilege level you used. The user-local and <code>sudo</code> launchers can use different profiles.</li>
+<li><strong>Keep the run separate.</strong> Give every run a fresh evidence directory. Use the same run ID in the notes, <code>_run_manifest.json</code>, and the selected export. Confirm the account running the browser can open the export.</li>
+<li><strong>Read the coverage record.</strong> Review finished, skipped, failed and missing artifacts separately. Confirm the full TCP artifact and UDP status from the saved evidence. A wrapper exit of zero or an empty file alone cannot establish coverage.</li>
+<li><strong>Remove secrets from the export.</strong> Check command text, settings, attachments and screenshots. Keep credential values and session material in the appropriate private store. <code>_import_preflight</code> checks selected files only.</li>
+<li><strong>Preview the selected evidence.</strong> Review the run ID, date, target and coverage in the import plan. If a directory contains conflicting runs for a host, reset and select the intended export. A retry of the same notes import should resume the existing group.</li>
+</ol>
+<p>If a failure follows a VPN change, record the interface and error before restarting. Compare the same local connectivity checks after changing one thing. See the <a href="field-decision-workbook.html#network-retry-record">network retry record</a>.</p>
+<h2 id="import-enumeration-into-sysreptor">Import enumeration into SysReptor</h2>
+<p>AutoRecon's <code>coverage-summary</code> report writes <code>&lt;IP&gt;/_coverage.md</code> and <code>.json</code>. Check TCP/UDP commands, XML completion, errors, configured exclusions, unmatched services, and root ownership before importing results. A missing coverage file after cancellation is itself a gap.</p>
+<p>AutoRecon's <code>sysreptor-overview</code> report writes <code>&lt;IP&gt;/_sysreptor.json</code> + <code>.md</code> per target and <code>_sysreptor_overview.json</code> + <code>.md</code> for the output folder, in the layout of the <strong>OffSec OSCP+ Exam Report v2.2</strong> design currently staged on this workstation. Confirm the actual project design version before importing.</p>
+<p><strong>Which JSON creates a target page?</strong> <code>_sysreptor_overview.json</code> alone can update the overall target list and Methodologies, add an Overview note, and refresh the Tools citation when those options are selected; it creates <strong>zero per-target notes or findings</strong>. To create a host page, also drop that host's <code>&lt;IP&gt;/_sysreptor.json</code> and leave <strong>Notes</strong> checked for a child note or check <strong>Target findings</strong> for a report finding. <strong>Target findings is off by default.</strong> Dropping the whole AutoRecon output folder imports both JSON types. Tmux is only the terminal session; the importer reads files saved by the completed scan.</p>
+<p><strong>Start / stop SysReptor:</strong> the desktop (or applications menu) launchers <em>Start SysReptor</em> and <em>Stop SysReptor</em>, or <code>sysreptor-start</code> / <code>sysreptor-stop</code> in a terminal. Start always includes the custom plugins (it runs <code>docker compose up -d</code> in <code>~/sysreptor/deploy</code>, which merges <code>docker-compose.override.yml</code>) and opens http://127.0.0.1:8000 when it answers; stop keeps all data.</p>
+<p><strong>Drag and drop (recommended).</strong> In SysReptor open your project → sidebar <strong>Plugins → AutoRecon / Nmap import</strong>. Drop the <code>_sysreptor*.json</code> files and/or any Nmap <code>-oX</code> XML (<code>_full_tcp_nmap.xml</code>, <code>udp-top100.xml</code>), check the preview, tick what to import and press <strong>Import</strong>:</p>
+<ul>
+<li><strong>Notes</strong> (default): a new page tree &quot;AutoRecon import &lt;time&gt;&quot;; always additive.</li>
+<li><strong>Target findings</strong>: one per IP (Target Name, IP Address, Target Type, Service Enumeration). A host whose IP is not on any finding yet fills the next unused placeholder page of the same type (IP still “TODO IP Address”), in page order; a domain controller (Kerberos + LDAP open) takes the page titled “Domain Controller”. The page title is kept and the IP is set. With all placeholders used, a new finding is created. Set the Target Type of AD member servers to Active Directory Set in the preview first, or they will take an Independent page. An existing finding keeps your text; the import fills the field only while it is the template, otherwise it adds/refreshes a block between invisible <code>&lt;!-- autorecon:begin/end --&gt;</code> markers.</li>
+<li><strong>Methodologies</strong>: Information Gathering gets the real target list (the template's example IPs are replaced); Service Enumeration gets the port table appended.</li>
+<li><strong>Tools citation + source code</strong> (ticked by default): adds the AutoRecon plugins that produced output in this scan to the appendix entries <strong>Tools and Custom Scripts</strong> (one row each, with its purpose) and <strong>Custom Tool Source Code</strong> (full code, SHA-256, diff for modified stock plugins), below the custom tools the template already pre-cites. Imports of further scans add their plugins and keep the earlier ones. Needs an AutoRecon JSON in the drop (Nmap XML carries no citation). Drop a whole AutoRecon output folder: it is searched for the JSON files.</li>
+</ul>
+<p>New target findings get every template prompt of the design (Initial Access, Privilege Escalation, Post Exploitation) plus the imported fields.</p>
+<p><strong>Prefilled design.</strong> The running SysReptor has a global <strong>OffSec OSCP+ Exam Report v2.2 (AutoRecon prefill and evidence)</strong> design. Check each project’s actual design/version before relying on these defaults: a locally adapted copy of the official v2.1 design, with these defaults: your Student fields, a blank required report date, and a draft watermark; your High-Level Summary and Recommendations text; Methodologies with the example IPs, the &quot;10 out of 50 systems&quot; sentence and the Meterpreter persistence / clean-up claims turned into bracketed prompts; the Appendix with your &quot;Additional Items&quot; entry plus the Tools and Custom Scripts citation; and finding prompts that spell out the exam-guide requirements (all commands and output; exploit URL vs modified code; local.txt / proof.txt screenshots from an interactive shell with the IP shown). Create the exam project from that design; the official design stays available.</p>
+<p><strong>Before final export:</strong> set the actual report date, verify Student fields and OSID, turn the draft watermark off, replace all bracketed prompts, compare each imported host against <code>_coverage.md</code> and <code>_errors.log</code>, and in the appendix delete the row and source entry of every pre-cited tool you did not use (the AutoRecon block below them already holds only the plugins that ran). If you changed a script after creating the project, paste its fresh block from <code>sysreptor-push template --out precite.md</code> so the cited code is the version you ran. A UDP <code>open|filtered</code> state means no response, not a confirmed open port; the generated tables now show that count separately.</p>
+<p><strong>One host at a time is the intended workflow.</strong> Drop each host's <code>&lt;IP&gt;/_sysreptor.json</code> from its AutoRecon folder whenever that scan finishes — standalone hosts first, AD hosts after the pivot — or several at once. Each import adds new IPs to the Methodologies target list and port table and keeps every target from earlier imports (the preview shows &quot;N kept, M new&quot;); a re-scanned host replaces its own row and its finding's block instead of duplicating. Each import also adds a notes tree titled with its time and IPs. Whole folders can be dropped too (only <code>_sysreptor*.json</code> and Nmap XML inside are used).</p>
+<p><strong>Commands for reproducibility.</strong> Each target's Service Enumeration ends with <strong>Enumeration Commands</strong>: the exact Nmap port-scan command lines (taken from the Nmap XML; UDP shown with <code>sudo</code>) and, for each Enumeration Results bullet, the NetExec / ldapsearch / kerbrute / onesixtyone / SNMP-walk commands from AutoRecon's <code>scans/_commands.log</code>. Paths are shortened to <code>scans/…</code>. The anonymous-FTP tree is produced by local Python code, so its line is a standard-tool reproduction (<code>wget -r --spider -nd</code>) — if a report step relies on an FTP file, run that (or <code>wget</code>/<code>curl</code> to fetch the file) and screenshot its output.</p>
+<p><strong>OffSec report rules this follows</strong> (current exam guide): document all steps, commands issued and console output so attacks can be replicated; unmodified public exploits → URL only; modified exploits → modified code, original URL, shellcode-generation command, highlighted changes and why; your own scripts/PoCs used in an attack → included as text in the PDF; no LLM/AI chatbot use during the exam. The enumeration text above is supporting evidence: for every step you actually exploit, still add the console output/screenshot that shows it.</p>
+<p><strong>Check Target Type for AD member servers.</strong> The guess is &quot;Active Directory Set&quot; only when Kerberos and LDAP are open (a DC); a domain member scanned on its own (e.g. only 445/5985) is guessed &quot;Independent&quot; — switch it in the Target Type column before importing.</p>
+<p>Re-importing refreshes the same block instead of duplicating it. Markers do not appear in the PDF. The plugin lives in <code>~/sysreptor/deploy/custom_plugins/autoreconimport</code> (mounted by <code>docker-compose.override.yml</code>), survives SysReptor image updates, and works on the Community edition — the built-in <code>scanimport</code> Nmap importer is Professional-only and is skipped by SysReptor on this licence even though it is enabled.</p>
+<p><strong>Custom code citation: pre-cited template + drag and drop.</strong> Two layers, so nothing has to be assembled at the end:</p>
+<ul>
+<li><strong>Pre-cited in the template</strong> (text above the AutoRecon block in <em>Tools and Custom Scripts</em> and <em>Custom Tool Source Code</em>): the OSCP-Tools helpers found on <code>PATH</code> (<code>adlow</code>, <code>adhigh</code>, <code>adcommon.sh</code>, <code>adreport.py</code>, <code>hostgen</code>, <code>ident-query</code>), AutoRecon itself and its configuration changes (exam-safety exclusions, thread counts, Nmap options, added wordlists) — each with its purpose, full source and SHA-256. Generate and inspect the current pre-citation with <code>sysreptor-push template --out precite.md</code>; do not assume an imported design or existing project contains the current source. Existing projects may retain earlier appendix content: inspect and refresh their appendix before export. Re-run the dry run and template update after any source/configuration change. Before export, delete the row and the source entry of any tool you did not use.</li>
+<li><strong>Added per scan by the drag-and-drop import</strong> (<em>Tools citation + source code</em>, ticked by default): only the AutoRecon plugins with commands recorded for that run — custom and modified stock — as table rows and source entries. Each further import adds its plugins and keeps the earlier ones (rows merged by plugin, source entries by file name); re-importing the same scan changes nothing. Only the marked AutoRecon block is ever rewritten. <code>_tools_used.md</code> in each AutoRecon output folder lists what that scan's import will cite.</li>
+</ul>
+<p><strong>Keeping the template current.</strong> After changing adlow/adhigh or <code>config.toml</code> / <code>global.toml</code>, run <code>sysreptor-push template</code> (<code>--dry-run</code> first): it rebuilds the pre-cited text from the current files — no scan needed — writes a JSON backup of each design to <code>~/.config/sysreptor-push/</code> and updates the global OSCP+ AutoRecon designs (<code>--all</code> adds the per-project copies). The template only affects <strong>new</strong> projects: for a project created earlier, run <code>sysreptor-push template --out precite.md</code> and paste its two blocks into the matching appendix items (or use the &quot;Template&quot; blocks at the end of a run's <code>_sysreptor_overview.md</code>).</p>
+<p><strong>Terminal fallback (only if the drag-and-drop plugin is unavailable).</strong> The drag-and-drop import above is the normal path; <code>sysreptor-push</code> does the same job from a terminal when you cannot use the in-browser plugin. Once: <code>sysreptor-push login</code> (API token from your SysReptor profile — on the Community edition SysReptor only issues tokens with admin permissions, so treat it as a full-admin secret; the tool stores it 0600). Then <code>sysreptor-push push --project &quot;NAME&quot; ~/exam/evidence/&lt;profile&gt;/autorecon --mode all --dry-run</code> to preview and again without <code>--dry-run</code> to apply — same marked-block rules as the plugin. Last resort, paste the <code>_sysreptor*.md</code> files by hand.</p>
+<h2 id="package-test-and-submit-manually">Package, test and submit manually</h2>
+<p>The current official workflow requires a PDF inside an unencrypted 7z archive with the prescribed case-sensitive filename, a maximum 200 MB upload, and local/uploaded MD5 comparison before final submission. Recheck the current guide before the exam. <a href="https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide">OffSec exam guide</a></p>
+<p>Use your real OSID in place of the example. In a new staging folder containing only the final PDF:</p>
+<pre><button class="copy" type="button">copy</button><code class="language-bash">7z a -t7z OSCP-OS-12345-Exam-Report.7z OSCP-OS-12345-Exam-Report.pdf
+7z t OSCP-OS-12345-Exam-Report.7z
+md5sum OSCP-OS-12345-Exam-Report.7z
+sha256sum OSCP-OS-12345-Exam-Report.7z
+</code></pre>
+<p>Do not use a wildcard that adds logs, credentials or extra attachments. Include necessary modified code in the PDF itself. After upload, compare the website's MD5, finish the Submit File step and retain the receipt locally.</p>
+<h2 id="custom-tools-and-citations">Custom tools and citations</h2>
+<p><em>Based on OffSec support's reply of 5 November 2026.</em></p>
+<p>OffSec support confirmed: custom scripts/tools are allowed, <strong>even if built with AI assistance</strong>, as long as they break no exam restriction. Automatic enumeration is allowed; automatic exploitation is not. <strong>The report must contain the full code, the commands and the output of every custom script or tool you use.</strong> You are responsible for knowing what each tool does and which category it falls in.</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Item (location)</th>
+<th>What it is</th>
+<th>Category</th>
+<th>How to cite</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AutoRecon 2.0.36 (pipx; <code>sudo</code> uses Kali's apt build)</td>
+<td>public tool</td>
+<td>automatic enumeration</td>
+<td>name, version, URL (Tools and Custom Scripts appendix)</td>
+<td>any run</td>
+</tr>
+<tr>
+<td>Custom AutoRecon plugins (<code>~/.local/share/AutoRecon/plugins</code>, source in OSCP-Tools <code>Super-AutoRecon/autorecon/default-plugins/</code>)</td>
+<td>your code (AI-assisted)</td>
+<td>enumeration / report formatting</td>
+<td><strong>full code</strong> — added by each drag-and-drop import, only for plugins that produced output: appendix <em>Custom Tool Source Code</em> (SHA-256 per file); commands + results in each target's Service Enumeration</td>
+<td>whenever AutoRecon ran for the exam</td>
+</tr>
+<tr>
+<td><code>adlow</code>, <code>adhigh</code>, <code>adcommon.sh</code> (OSCP-Tools <code>adlow/</code>)</td>
+<td>your code (AI-assisted)</td>
+<td>AD enumeration and SMB administrative access mapping; no credential-store collection or reuse is automated</td>
+<td><strong>full code, SHA-256</strong> — pre-cited in the template; delete the entries you did not use</td>
+<td>if run during the exam</td>
+</tr>
+<tr>
+<td>Modified stock plugins: <code>dirbuster.py</code> (speed), <code>subdomain-enumeration.py</code> (threads fix), <code>snmpwalk.py</code> (your extended walks)</td>
+<td>modified public code</td>
+<td>enumeration</td>
+<td><strong>full code + diff against stock</strong> — added by the import when the plugin produced output, same appendix</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>autorecon-exam</code> launcher</td>
+<td>your script</td>
+<td>runs AutoRecon / nmap</td>
+<td>full code — cite it from OSCP-Tools <code>Super-AutoRecon/launchers/autorecon-exam</code>; its exact commands print as <code>[autorecon-exam] running: …</code> and open the Enumeration Commands block</td>
+<td>same</td>
+</tr>
+<tr>
+<td>AutoRecon configuration (<code>config.toml</code>: exam-safety exclusions, first-pass wordlists/thread counts; <code>global.toml</code>: wordlist path; added <code>darkweb2017-top100.txt</code>)</td>
+<td>your settings</td>
+<td>—</td>
+<td>diffs against stock, SHA-256 — pre-cited in the template, top of <em>Custom Tool Source Code</em>; refresh with <code>sysreptor-push template</code> after a change. The wrapper uses kali's files; sync and verify root's copy before any direct sudo run.</td>
+<td>every run</td>
+</tr>
+<tr>
+<td>SysReptor <em>AutoRecon / Nmap import</em> plugin, <code>sysreptor-push</code></td>
+<td>your scripts</td>
+<td>local reporting / workflow; never contact targets</td>
+<td>list them in <em>Tools and Custom Scripts</em> with repo/location; add the code too if you want no room for doubt (the import plugin writes report text)</td>
+<td>if used during the exam window</td>
+</tr>
+<tr>
+<td>Wrappers with built-in settings (<code>musl-gcc</code>, <code>java8</code>, <code>javac8</code>, <code>mvn</code>, <code>ysoserial</code>, <code>marshalsec</code>, <code>gcore</code>, <code>pandoc</code>, <code>bloodhound</code>, <code>gcloud</code>, <code>empire*</code>)</td>
+<td>launchers for public tools</td>
+<td>—</td>
+<td>they print <code>[name] running: &lt;exact command&gt;</code> to stderr: put <strong>that</strong> command in the report (e.g. the real <code>gcc -specs=… -static</code> line for a compiled exploit). <code>WRAPPER_QUIET=1</code> silences it</td>
+<td>when a step depends on them</td>
+</tr>
+<tr>
+<td>Service- and CVE-specific exploits (formerly <code>$TOOLS/exploits</code>, <code>$TOOLS/poc</code>, <code>$TOOLS/cve-*</code>)</td>
+<td><strong>not kept locally</strong></td>
+<td>—</td>
+<td>download each fresh during the exam: unmodified → its URL; any change → full code, original URL, highlighted changes</td>
+<td>if used</td>
+</tr>
+<tr>
+<td><code>$TOOLS/chisel-386</code>, <code>ligolo-agent-386</code></td>
+<td>unmodified upstream, built locally</td>
+<td>pivoting</td>
+<td>project URL, tag/commit and build command (<code>$TOOLS/BUILD-386-2026-11-04.txt</code>)</td>
+<td>if used</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Default: <code>autorecon-exam --udp &quot;$IP&quot;</code> after loading an evidence profile.</strong> It runs the reviewed user AutoRecon config/plugins plus a separate sudo top-100 UDP scan; inspect <code>_coverage.md</code> before claiming completion. The import records the wrapper's actual commands and cites the user config/plugin source. If a run used <code>sudo autorecon</code> directly, sync and verify root's config/plugins first and cite those exact files instead. The prefilled SysReptor design carries the pre-cited custom tools, AutoRecon's configuration and the link targets; each import adds the AutoRecon plugins that produced output.</p>
+<p><strong>Once per report, linked from each target.</strong> The full code goes in the appendix entry <em>Custom Tool Source Code</em> once (imports add to that one entry; it is never copied per target). Each target's Service Enumeration ends with a line linking to <em>Tools and Custom Scripts</em> and <em>Custom Tool Source Code</em>; the links are clickable in the PDF (checked 2026-11-05). OffSec asked for the code to be in the report, not for where it goes, so one appendix copy plus links meets that.</p>
+<p><strong>Outputs.</strong> The Service Enumeration block holds the summarised results and the commands; for every result an attack step relies on (a password in an LDAP description, a share file, an SNMP extend value, a RID-cycled user), also show that command's actual output (text or screenshot) in the step.</p>
+<p><strong>Rule-risk fixes made on 2026-11-05.</strong></p>
+<ul>
+<li><code>sudo autorecon</code> bypassed the launcher's exclusions, so <code>nmap-distccd</code> (runs <code>id</code> through CVE-2004-2687), <code>smbmap -x</code>, the IRC backdoor check and the unsafe SMB/VNC/RMI probes would have run. The exclusions now sit in the reviewed user <code>config.toml</code> used by <code>autorecon-exam</code>; a direct root run needs a verified synced copy. A <code>--exclude-tags</code> you type yourself replaces that list, so repeat these names if you pass your own.</li>
+<li>The Kerberos plugin no longer requests AS-REP hashes automatically (that obtains crackable credential material, an attack step). It writes <code>kerberos_asrep_candidates.txt</code> and suggests the <code>GetNPUsers</code> command; run it by hand and document it. <code>--kerberos-user-enumeration.asrep</code> turns the automatic request back on.</li>
+</ul>
+<h2 id="tools-launched-through-penelope">Tools launched through Penelope</h2>
+<p><em>Checked against Penelope 0.21.0 on 5 November 2026.</em></p>
+<p>Penelope (Kali package 0.21.0, <a href="https://github.com/brightio/penelope">https://github.com/brightio/penelope</a>) is a public shell handler, used unmodified; <code>~/.penelope/peneloperc</code> has no active settings. Cite it once in <em>Tools and Custom Scripts</em> (the prefilled design already has the block and a table to fill). Its <code>run &lt;module&gt;</code> commands download a third-party tool and run or upload it, so <strong>the delivered tool is what you cite</strong> in the step, with Penelope as the delivery method.</p>
+<p>In the step: tool name, project URL, the release actually delivered, the SHA-256, the Penelope command, and what it did (e.g. &quot;<code>run peass_ng</code> downloads <code>linpeas.sh</code> from the latest PEASS-ng release and runs it on the target in the background&quot;), then the output the step relies on.</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Module</th>
+<th>Delivers</th>
+<th>Version fetched</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run peass_ng</code></td>
+<td>linpeas.sh</td>
+<td>latest PEASS-ng release</td>
+</tr>
+<tr>
+<td><code>run upload_privesc_scripts winpeas</code></td>
+<td>winPEAS (also PowerUp, PrivescCheck)</td>
+<td>latest / PowerSploit master</td>
+</tr>
+<tr>
+<td><code>run lse</code></td>
+<td>lse.sh</td>
+<td>master branch</td>
+</tr>
+<tr>
+<td><code>run ligolo</code></td>
+<td>ligolo-ng agent</td>
+<td><strong>v0.8.3</strong>; your staged proxy is 0.9.2, so check the pair works before the exam</td>
+</tr>
+<tr>
+<td><code>run chisel</code></td>
+<td>chisel</td>
+<td>v1.11.3 (your staged 32-bit build is 1.13.0)</td>
+</tr>
+<tr>
+<td><code>run upload_ad_scripts</code> / <code>upload_credump_scripts</code></td>
+<td>SharpHound v2.13.0, PowerView, adPEAS / mimikatz (latest), LaZagne</td>
+<td>as listed</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Where the evidence is:</strong> <code>~/.penelope/sessions/&lt;session&gt;/scripts/</code> holds the downloaded copy and <code>…output.txt</code>; <code>~/.penelope/sessions/&lt;session&gt;/&lt;time&gt;-&lt;user&gt;.log</code> is the timestamped session log. Take hashes, version banners and output from there.</li>
+<li><strong><code>upload &lt;file&gt;</code></strong> is a manual upload: cite the tool and its version, and give the Penelope <code>upload</code> line plus the command you ran on the target.</li>
+<li><strong>Predictable versions:</strong> stage local copies and <code>upload</code> them, rather than fetching &quot;latest&quot; during the exam.</li>
+<li><strong>Avoid or limit:</strong> <code>run traitor</code> only uploads, but <code>traitor -a</code> is automatic exploitation (prohibited); <code>run meterpreter</code> counts toward the one-target Metasploit allowance; <code>run panix</code> (persistence) and <code>run ngrok</code> (third-party tunnel) have no exam use; <code>run upload_local_exploits</code> only uploads DirtyPipe/DirtyFrag, which you compile and run yourself: cite them as public exploits (URL, compile command, full code if changed).</li>
+</ul>
+<h2 id="unusual-citation-cases">Unusual citation cases</h2>
+<p><em>Reviewed 5 November 2026.</em></p>
+<p><strong>Checked on this system</strong></p>
+<ul>
+<li><strong>AutoRecon tries default and empty credentials itself.</strong> Its Nmap HTTP / MySQL / MSSQL scans include <code>http-default-accounts</code>, <code>mysql-empty-password</code> and <code>ms-sql-empty-password</code>. If a login came from one of them, say so: cite the NSE script by name and show its output (in <code>scans/tcp&lt;port&gt;/*_nmap.txt</code>), rather than presenting it as your own guess.</li>
+<li><strong>winPEAS builds.</strong> <code>$TOOLS/winpeas-any.exe</code> and <code>winpeas-x64.exe</code> are byte-identical to Kali's <code>peass</code> package 20261019.f07b7f97; the <code>-original</code> copies are older GitHub downloads (September 2026). Cite the build you ran. Kali also ships obfuscated <code>_ofs</code> builds; if you use one, name that variant.</li>
+</ul>
+<p><strong>General</strong></p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Case</th>
+<th>Why it is easy to miss</th>
+<th>What to put in the report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small edits to a public exploit (IP/port, Python 2→3, an <code>Invoke-…</code> line appended to a Nishang script)</td>
+<td>feels like &quot;using it as is&quot;</td>
+<td>it is <strong>modified</strong>: full code, original URL, changed lines highlighted with the reason</td>
+</tr>
+<tr>
+<td>One-off code written during the exam (bash loops, Python one-liners, custom BloodHound Cypher queries, username-generation scripts)</td>
+<td>not a &quot;tool&quot;</td>
+<td>custom code: its full text in the step (or the appendix)</td>
+</tr>
+<tr>
+<td>Generated payloads and one-liners</td>
+<td>output of another tool or website</td>
+<td>the generator command (msfvenom, ysoserial); for revshells.com, the site and the exact line used</td>
+</tr>
+<tr>
+<td>Compiled exploits</td>
+<td>binary hides the source</td>
+<td>source URL + exact compile command (the <code>musl-gcc</code> wrapper prints the real <code>gcc -specs=…</code> line); prebuilt PoCs are no longer staged (archived 2026-11-05): build from the downloaded source and show the command</td>
+</tr>
+<tr>
+<td>Techniques from a page, no code (HackTricks, GTFOBins, LOLBAS)</td>
+<td>nothing was downloaded</td>
+<td>the exact page URL + every command you ran</td>
+</tr>
+<tr>
+<td>Password cracking</td>
+<td>happens on Kali, not the target</td>
+<td>tool, mode, wordlist, rules (<code>hashcat -m 18200 hash.txt rockyou.txt -r best64.rule</code>) and the result; a custom wordlist (CeWL, generator) needs its build command or the list</td>
+</tr>
+<tr>
+<td>SysReptor's CyberChef / checkthehash plugins</td>
+<td>inside the reporting tool</td>
+<td>cite them when a decode or hash identification is part of a step</td>
+</tr>
+<tr>
+<td>Metasploit</td>
+<td>allowed on one target only</td>
+<td>module, target, and that this was the one Metasploit target; a meterpreter session via Penelope counts; msfvenom for payloads only does not</td>
+</tr>
+<tr>
+<td>Burp Suite</td>
+<td></td>
+<td>Community: cite it. Burp Suite <strong>Pro</strong> is a commercial tool, prohibited by the exam guide</td>
+</tr>
+<tr>
+<td>Clock fixes for Kerberos (<code>ntpdate</code>, <code>faketime</code>)</td>
+<td>setup, not attack</td>
+<td>include the command where it made the attack work</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Usually no citation:</strong> built-in target commands (<code>sc.exe</code>, <code>certutil</code>, <code>whoami</code>), SSH port forwards, your screenshot tool, your notes site: give the commands where they matter. Disclosing AI assistance is optional: OffSec's reply allows AI-built tools and requires only their code, commands and output.</p>
+
+</main>
+<script src="offline-support.js" defer></script>
+<script src="resilience.js"></script>
+<script src="storage.js"></script>
+<script src="scope.js"></script>
+<script src="reference.js"></script>
+<script src="sitemap.js"></script>
+<script src="study-registry.js"></script>
+<script src="study-core.js"></script>
+<script src="study-modes.js"></script>
+<script src="study-index.js"></script>
+<script src="navigation.js"></script><script src="interface-enhancements.js"></script>
+<script src="study-progress.js"></script>
+<script src="copy.js"></script>
+<script src="fill.js"></script>
+<script src="collapse.js"></script>
+<script src="codeface.js"></script>
+</body>
+</html>

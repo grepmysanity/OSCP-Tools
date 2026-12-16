@@ -1,0 +1,3 @@
+# Printable editions
+
+Ten actual grayscale A4/Letter PDFs. Technical full/short references and CISSP pre-exam notes contain explicit reference material only; original practice questions/hints/answers are separate workbook/key PDFs. page-index.json binds exact PDF hashes and actual final page numbers/bookmarks. Font size, geometry, text page bounds and black text were checked with PyMuPDF. Physical printing, margin loss, paper-only lookup, independent learners and provider attempt allowances remain unverified. Print at actual size after checking your printer; no exam reference permission follows from having a PDF.

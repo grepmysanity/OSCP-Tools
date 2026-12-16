@@ -1,0 +1,394 @@
+[
+  {
+    "id": "snort-b013",
+    "name": "Snort",
+    "verified_release": "2.9.20 GRE build 82",
+    "acquisition_source": "https://www.snort.org/documents",
+    "unit_links": "network-correlation",
+    "purpose_and_artifacts": "Offline PCAP to original marker-rule alerts; stream5, pcap DAQ and config validation.",
+    "simplest_invocation": "snort -T -c recorded/snort-teaching.conf -r recorded/captures/complete.pcap",
+    "result_interpretation": "Both HTTP controls alert; validated marker-negative configuration has no alerts. Invalid include fails validation.",
+    "validation": "Executed; this configuration is Snort 2, not Snort 3 Lua.",
+    "checked_date": "2026-10-06T04:44:02+00:00",
+    "minimum_rights": "Local owned source/input access and new-folder writes. ACL owner rights; loopback binding. Optional event/index permissions are separate.",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "identity": {
+        "effective_uid": 0,
+        "effective_gid": 0,
+        "supplementary_groups": [],
+        "capabilities": {
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000"
+        },
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "uid_map": "0          0          1",
+        "gid_map": "0          0          1",
+        "security_context_observed": "kernel",
+        "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+      }
+    },
+    "fallback_and_lost_capability": "Read original sources and recorded output when unavailable; this loses local runtime/engine reproduction and must be recorded as assisted/unexecuted.",
+    "acquisition_note": "Runtime provenance in acquisition.json. Third-party binaries/packages are not shipped. Installed feature checks, current documentation and exam allowance are separate.",
+    "exam_feature_policy": [
+      {
+        "mode": "gxpn",
+        "source_id": "gxpn-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      },
+      {
+        "mode": "gxcs",
+        "source_id": "gxcs-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      }
+    ]
+  },
+  {
+    "id": "zeek-b013",
+    "name": "Zeek",
+    "verified_release": "8.0.10",
+    "acquisition_source": "https://github.com/zeek/zeek/wiki/Binary-Packages",
+    "unit_links": "network-correlation; log-query-validation",
+    "purpose_and_artifacts": "Offline valid-checksum PCAP to JSON conn/http logs; UID and flow/time joins.",
+    "simplest_invocation": "zeek -r ../recorded/captures/complete.pcap LogAscii::use_json=T",
+    "result_interpretation": "HTTP status and connection state have different meanings. SF can coexist with missed bytes.",
+    "validation": "Executed on generated cleartext HTTP captures.",
+    "checked_date": "2026-10-06T04:44:02+00:00",
+    "minimum_rights": "Local owned source/input access and new-folder writes. ACL owner rights; loopback binding. Optional event/index permissions are separate.",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "identity": {
+        "effective_uid": 0,
+        "effective_gid": 0,
+        "supplementary_groups": [],
+        "capabilities": {
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000"
+        },
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "uid_map": "0          0          1",
+        "gid_map": "0          0          1",
+        "security_context_observed": "kernel",
+        "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+      }
+    },
+    "fallback_and_lost_capability": "Read original sources and recorded output when unavailable; this loses local runtime/engine reproduction and must be recorded as assisted/unexecuted.",
+    "acquisition_note": "Runtime provenance in acquisition.json. Third-party binaries/packages are not shipped. Installed feature checks, current documentation and exam allowance are separate.",
+    "exam_feature_policy": [
+      {
+        "mode": "gxpn",
+        "source_id": "gxpn-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      },
+      {
+        "mode": "gxcs",
+        "source_id": "gxcs-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      }
+    ]
+  },
+  {
+    "id": "linux-acl-b013",
+    "name": "Python/libacl POSIX ACL lab",
+    "verified_release": "3.12.14",
+    "acquisition_source": "https://man7.org/linux/man-pages/man5/acl.5.html",
+    "unit_links": "linux-host-retest",
+    "purpose_and_artifacts": "Own-file mode/access/default ACL and traversal changes, actual syscalls, exact restore and listener cleanup.",
+    "simplest_invocation": "python3 run_lab.py --output my-core-run",
+    "result_interpretation": "Owner-class and directory-search denials actually observed. Named other-user checks remain models.",
+    "validation": "Executed with UID 0 and no effective kernel capabilities.",
+    "checked_date": "2026-10-06T04:44:02+00:00",
+    "minimum_rights": "Local owned source/input access and new-folder writes. ACL owner rights; loopback binding. Optional event/index permissions are separate.",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "identity": {
+        "effective_uid": 0,
+        "effective_gid": 0,
+        "supplementary_groups": [],
+        "capabilities": {
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000"
+        },
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "uid_map": "0          0          1",
+        "gid_map": "0          0          1",
+        "security_context_observed": "kernel",
+        "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+      }
+    },
+    "fallback_and_lost_capability": "Read original sources and recorded output when unavailable; this loses local runtime/engine reproduction and must be recorded as assisted/unexecuted.",
+    "acquisition_note": "Runtime provenance in acquisition.json. Third-party binaries/packages are not shipped. Installed feature checks, current documentation and exam allowance are separate.",
+    "exam_feature_policy": [
+      {
+        "mode": "gxpn",
+        "source_id": "gxpn-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      },
+      {
+        "mode": "gxcs",
+        "source_id": "gxcs-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      }
+    ]
+  },
+  {
+    "id": "windows-b013",
+    "name": "PowerShell / Windows collector",
+    "verified_release": "No installed Windows release verified",
+    "acquisition_source": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent",
+    "unit_links": "windows-event-access",
+    "purpose_and_artifacts": "Own-file deny/restore retest; token, read-only service/firewall and bounded event collection.",
+    "simplest_invocation": ".\\host-windows.ps1 -OutputDirectory .\\my-windows-run",
+    "result_interpretation": "XML/SDDL models do not replace actual Windows execution. Query errors and empty event selection stay distinct.",
+    "validation": "Supplied and source reviewed; unexecuted on Windows.",
+    "checked_date": "2026-10-06T04:44:02+00:00",
+    "minimum_rights": "Local owned source/input access and new-folder writes. ACL owner rights; loopback binding. Optional event/index permissions are separate.",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "identity": {
+        "effective_uid": 0,
+        "effective_gid": 0,
+        "supplementary_groups": [],
+        "capabilities": {
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000"
+        },
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "uid_map": "0          0          1",
+        "gid_map": "0          0          1",
+        "security_context_observed": "kernel",
+        "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+      }
+    },
+    "fallback_and_lost_capability": "Read original sources and recorded output when unavailable; this loses local runtime/engine reproduction and must be recorded as assisted/unexecuted.",
+    "acquisition_note": "Runtime provenance in acquisition.json. Third-party binaries/packages are not shipped. Installed feature checks, current documentation and exam allowance are separate.",
+    "exam_feature_policy": [
+      {
+        "mode": "gxpn",
+        "source_id": "gxpn-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      },
+      {
+        "mode": "gxcs",
+        "source_id": "gxcs-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      }
+    ]
+  },
+  {
+    "id": "elastic-b013",
+    "name": "Elasticsearch local-index retest",
+    "verified_release": "No Elasticsearch release verified",
+    "acquisition_source": "https://www.elastic.co/docs/deploy-manage/deploy/self-managed/elasticsearch-service-user",
+    "unit_links": "log-query-validation",
+    "purpose_and_artifacts": "Optional literal-loopback cluster client: new owned index, mapping, bulk refresh, bounded queries and cleanup.",
+    "simplest_invocation": "python3 elastic_lab.py --documents recorded/elastic-documents.json --endpoint https://127.0.0.1:9200 --ca /path/to/local-ca.crt --ask-api-key",
+    "result_interpretation": "Only an actual matched engine run with valid ingestion/shard controls can establish cluster results.",
+    "validation": "Unexecuted; narrow query model checked on actual Zeek-derived documents.",
+    "checked_date": "2026-10-06T04:44:02+00:00",
+    "minimum_rights": "Local owned source/input access and new-folder writes. ACL owner rights; loopback binding. Optional event/index permissions are separate.",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "identity": {
+        "effective_uid": 0,
+        "effective_gid": 0,
+        "supplementary_groups": [],
+        "capabilities": {
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000"
+        },
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "uid_map": "0          0          1",
+        "gid_map": "0          0          1",
+        "security_context_observed": "kernel",
+        "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+      }
+    },
+    "fallback_and_lost_capability": "Read original sources and recorded output when unavailable; this loses local runtime/engine reproduction and must be recorded as assisted/unexecuted.",
+    "acquisition_note": "Runtime provenance in acquisition.json. Third-party binaries/packages are not shipped. Installed feature checks, current documentation and exam allowance are separate.",
+    "exam_feature_policy": [
+      {
+        "mode": "gxpn",
+        "source_id": "gxpn-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      },
+      {
+        "mode": "gxcs",
+        "source_id": "gxcs-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      }
+    ]
+  },
+  {
+    "id": "afl-b013",
+    "name": "AFL++ / LLVM",
+    "verified_release": "++4.09c; Ubuntu clang version 17.0.6 (9ubuntu1)",
+    "acquisition_source": "https://aflplus.plus/docs/fuzzing_in_depth/",
+    "unit_links": "feedback-guided-fuzzing",
+    "purpose_and_artifacts": "Persistent shared-memory source instrumentation, finite feedback campaign, tmin, frame reduction, cmin and showmap.",
+    "simplest_invocation": "python3 run_lab.py --output my-afl-run --afl-dir /path/to/afl/bin --afl-cc /path/to/afl/bin/afl-clang-fast",
+    "result_interpretation": "Same capacity assertion replayed; fixed rejects and valid controls pass. Bitmap union is not source coverage.",
+    "validation": "Executed source instrumentation. Stability below 100%; QEMU/FRIDA unexecuted.",
+    "checked_date": "2026-10-06T04:44:02+00:00",
+    "minimum_rights": "Local owned source/input access and new-folder writes. ACL owner rights; loopback binding. Optional event/index permissions are separate.",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "identity": {
+        "effective_uid": 0,
+        "effective_gid": 0,
+        "supplementary_groups": [],
+        "capabilities": {
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000"
+        },
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "uid_map": "0          0          1",
+        "gid_map": "0          0          1",
+        "security_context_observed": "kernel",
+        "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+      }
+    },
+    "fallback_and_lost_capability": "Read original sources and recorded output when unavailable; this loses local runtime/engine reproduction and must be recorded as assisted/unexecuted.",
+    "acquisition_note": "Runtime provenance in acquisition.json. Third-party binaries/packages are not shipped. Installed feature checks, current documentation and exam allowance are separate.",
+    "exam_feature_policy": [
+      {
+        "mode": "gxpn",
+        "source_id": "gxpn-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      },
+      {
+        "mode": "gxcs",
+        "source_id": "gxcs-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      }
+    ]
+  },
+  {
+    "id": "boofuzz-b013",
+    "name": "boofuzz",
+    "verified_release": "0.4.2",
+    "acquisition_source": "https://boofuzz.readthedocs.io/en/stable/user/quickstart.html",
+    "unit_links": "stateful-protocol-fuzzing",
+    "purpose_and_artifacts": "Finite typed-frame mutations over a HELLO/ARM/DATA graph to an owned ephemeral loopback service.",
+    "simplest_invocation": "python3 run_lab.py --output my-state-run --boofuzz-python /path/to/venv/bin/python",
+    "result_interpretation": "Response oracle is application-level; no process crash or network code-coverage observation.",
+    "validation": "Executed 24 cases against each of two builds; no remote target.",
+    "checked_date": "2026-10-06T04:44:02+00:00",
+    "minimum_rights": "Local owned source/input access and new-folder writes. ACL owner rights; loopback binding. Optional event/index permissions are separate.",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "identity": {
+        "effective_uid": 0,
+        "effective_gid": 0,
+        "supplementary_groups": [],
+        "capabilities": {
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000"
+        },
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "uid_map": "0          0          1",
+        "gid_map": "0          0          1",
+        "security_context_observed": "kernel",
+        "mac_enforcement": "Not established from this observation; an absent SELinux file is not proof that every MAC control is disabled."
+      }
+    },
+    "fallback_and_lost_capability": "Read original sources and recorded output when unavailable; this loses local runtime/engine reproduction and must be recorded as assisted/unexecuted.",
+    "acquisition_note": "Runtime provenance in acquisition.json. Third-party binaries/packages are not shipped. Installed feature checks, current documentation and exam allowance are separate.",
+    "exam_feature_policy": [
+      {
+        "mode": "gxpn",
+        "source_id": "gxpn-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      },
+      {
+        "mode": "gxcs",
+        "source_id": "gxcs-policy",
+        "source_date": "2026-10-05",
+        "status": "Not approved by this unit; consult current attempt instructions."
+      }
+    ]
+  }
+]

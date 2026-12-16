@@ -1,0 +1,9 @@
+#!/bin/sh
+# sysreptor-stop — stop the local SysReptor containers. Uses "docker compose stop": containers and all
+# data (database, uploaded files) are kept; sysreptor-start brings it back. Desktop launcher: "Stop SysReptor".
+# Added 2026-11-05.
+DEPLOY="${SYSREPTOR_DEPLOY:-$HOME/sysreptor/deploy}"
+say() { printf '%s\n' "$*"; [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v notify-send >/dev/null && notify-send -i "${2:-dialog-information}" "SysReptor" "$1" 2>/dev/null; :; }
+cd "$DEPLOY" || { say "SysReptor folder not found: $DEPLOY" dialog-error; exit 1; }
+[ "${WRAPPER_QUIET:-}" ] || echo "[sysreptor-stop] running: docker compose stop   (in $DEPLOY; data is kept)" >&2
+if docker compose stop; then say "SysReptor stopped (data kept)"; else say "SysReptor did not stop cleanly: run 'cd $DEPLOY && docker compose ps'" dialog-error; exit 1; fi

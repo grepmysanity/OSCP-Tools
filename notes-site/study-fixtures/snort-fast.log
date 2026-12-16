@@ -1,0 +1,2 @@
+01/01-00:00:02.000000  [**] [1:2013028:6] ET POLICY curl User-Agent Outbound [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.0.2.10:49152 -> 198.51.100.22:80
+01/01-00:00:03.000000  [**] [1:2100498:7] GPL ATTACK_RESPONSE id check returned root [**] [Classification: Potentially Bad Traffic] [Priority: 2] {TCP} 198.51.100.22:80 -> 192.0.2.10:49152
