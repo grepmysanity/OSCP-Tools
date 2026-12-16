@@ -1,0 +1,9 @@
+unknown date is neutral; selected dates use the current published planning model
+date and new measurements export, import and preserve old board data
+home branches go directly to tasks and preserved home sections reveal by hash
+task menus retain the current page, full directory and full-reference tabs
+priority topics keep uncommon topics searchable and fully expandable
+reviewed workflows are first-hit shortcuts in default OSCP search
+topic filter reports hidden-only matches and refreshes after mode changes
+Phase 7 contextual orientation and nonduplicating section outlines
+Phase 8 extended library survives directory re-render and retains open state

@@ -1,0 +1,22 @@
+{
+  "changed.pcap": {
+    "bytes": 1165,
+    "sha256": "66729dac9afd581a02874d06e787403736411e9a3f6c2bc3dd65a867e0ba6b8e"
+  },
+  "complete.pcap": {
+    "bytes": 2300,
+    "sha256": "2f7d2c598762e993d6096873f50187a4cd39927ebe368683c5fd482bd0a8a27f"
+  },
+  "conflict.pcap": {
+    "bytes": 1296,
+    "sha256": "90ae2da9c3130fdf37081a6f58d3e602667806832ffdbf015218c6189d69829d"
+  },
+  "gap.pcap": {
+    "bytes": 1063,
+    "sha256": "9b4d1843eba208d982266fc0d6f0c4b495dbd40d484610844b0919d8ce982f7a"
+  },
+  "truncated.pcap": {
+    "bytes": 2297,
+    "sha256": "e207d6016992ca67ce60ace8f20c0c8eca5a19748f09b8cda2e691f3423df7b1"
+  }
+}

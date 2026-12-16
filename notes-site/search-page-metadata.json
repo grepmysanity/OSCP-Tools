@@ -1,0 +1,729 @@
+{
+  "groups": {
+    "tool-sources.html": "Exploit",
+    "lpe-card.html": "Quick cards",
+    "report-builder.html": "Exam",
+    "ad.html": "AD",
+    "advanced.html": "Study",
+    "assessment.html": "Exam",
+    "binary-forensics.html": "Platforms",
+    "browser-security.html": "Web",
+    "chains.html": "Exploit",
+    "cheatsheet.html": "Exam",
+    "checklist-static.html": "Study",
+    "cloud-containers.html": "Platforms",
+    "credentials.html": "Exploit",
+    "enumeration.html": "Enumerate",
+    "exam.html": "Exam",
+    "foundations.html": "Study",
+    "htb.html": "Study",
+    "identity-workflows.html": "AD",
+    "index.html": "Home",
+    "oscp-crosswalk.html": "Study",
+    "output.html": "Enumerate",
+    "pivoting.html": "Exploit",
+    "platforms.html": "Platforms",
+    "privesc.html": "Exploit",
+    "recognition-static.html": "Study",
+    "recognize.html": "Enumerate",
+    "references.html": "Study",
+    "reporting.html": "Exam",
+    "services.html": "Enumerate",
+    "source-ci.html": "Platforms",
+    "study.html": "Study",
+    "tools.html": "Exploit",
+    "tracker.html": "Exam",
+    "transfers.html": "Exploit",
+    "web-manual.html": "Web",
+    "web.html": "Web",
+    "workflows.html": "Exam",
+    "exam-tool-rules.html": "Exam",
+    "reports.html": "Exam",
+    "report-exam-model.html": "Exam",
+    "report-corp-adset.html": "Exam",
+    "evil-winrm.html": "Exploit",
+    "nxc-modules.html": "AD",
+    "penelope.html": "Exploit",
+    "web-card.html": "Quick cards",
+    "shell-card.html": "Quick cards",
+    "creds-card.html": "Quick cards",
+    "pivot-card.html": "Quick cards",
+    "stuck-notes.html": "Exam",
+    "cryptographic-testing.html": "Study",
+    "enterprise-access.html": "Study",
+    "enterprise-reconnaissance.html": "Study",
+    "exploit-research.html": "Study",
+    "identity-governance.html": "Study",
+    "linux-exploit-development.html": "Study",
+    "network-analysis.html": "Study",
+    "offensive-operations.html": "Study",
+    "restricted-execution.html": "Study",
+    "secure-development.html": "Study",
+    "security-architecture.html": "Study",
+    "security-assurance.html": "Study",
+    "security-governance.html": "Study",
+    "security-operations.html": "Study",
+    "study-capabilities.html": "Study",
+    "study-cissp-notes.html": "Study",
+    "study-cissp-objectives.html": "Study",
+    "study-cissp.html": "Study",
+    "study-continuation.html": "Study",
+    "study-evaluation.html": "Study",
+    "study-gxcs.html": "Study",
+    "study-gxpn.html": "Study",
+    "study-gxpt.html": "Study",
+    "study-hub.html": "Study",
+    "study-osep.html": "Study",
+    "study-paths.html": "Study",
+    "study-practice-rubrics.html": "Study",
+    "study-print-guide.html": "Study",
+    "study-reconciliation.html": "Study",
+    "study-rehearsals.html": "Study",
+    "study-status.html": "Study",
+    "study-technical-reference.html": "Study",
+    "system-analysis.html": "Study",
+    "windows-exploit-development.html": "Study",
+    "workflow-assessment-sampling-assurance.html": "Study",
+    "workflow-assessment-testing.html": "Study",
+    "workflow-asset-handling-lifecycle.html": "Study",
+    "workflow-asset-security.html": "Study",
+    "workflow-assurance-metrics-closure.html": "Study",
+    "workflow-automation-artifact-boundaries.html": "Study",
+    "workflow-backup-recovery-retest.html": "Study",
+    "workflow-binary-analysis.html": "Study",
+    "workflow-certificate-revocation-retest.html": "Study",
+    "workflow-cissp-route-rehearsal.html": "Study",
+    "workflow-client-runtime-policy.html": "Study",
+    "workflow-cloud-facility-safety.html": "Study",
+    "workflow-credential-validation.html": "Study",
+    "workflow-cryptographic-constructions.html": "Study",
+    "workflow-dependency-recovery-exercise.html": "Study",
+    "workflow-dependency-release-decision.html": "Study",
+    "workflow-dual-stack-wireless-boundaries.html": "Study",
+    "workflow-enterprise-access-retest.html": "Study",
+    "workflow-enterprise-hop-boundaries.html": "Study",
+    "workflow-federation-consumer-review.html": "Study",
+    "workflow-federation-workload-identity.html": "Study",
+    "workflow-feedback-guided-fuzzing.html": "Study",
+    "workflow-file-triage.html": "Study",
+    "workflow-governance-obligation-register.html": "Study",
+    "workflow-governance-risk.html": "Study",
+    "workflow-gxcs-route-rehearsal.html": "Study",
+    "workflow-gxpn-route-rehearsal.html": "Study",
+    "workflow-gxpt-route-rehearsal.html": "Study",
+    "workflow-host-evaluation.html": "Study",
+    "workflow-identity-governance.html": "Study",
+    "workflow-identity-session-revocation.html": "Study",
+    "workflow-incident-change-evidence.html": "Study",
+    "workflow-jurisdiction-people-supplier.html": "Study",
+    "workflow-kerberos-service-acceptance.html": "Study",
+    "workflow-kerberos-ticket-scope.html": "Study",
+    "workflow-key-lifecycle-resilience.html": "Study",
+    "workflow-linux-controlled-flow.html": "Study",
+    "workflow-linux-host-retest.html": "Study",
+    "workflow-linux-runtime-triage.html": "Study",
+    "workflow-log-query-validation.html": "Study",
+    "workflow-metadata-provenance.html": "Study",
+    "workflow-mixed-analysis.html": "Study",
+    "workflow-network-correlation.html": "Study",
+    "workflow-network-log-investigation.html": "Study",
+    "workflow-network-security.html": "Study",
+    "workflow-operations-recovery.html": "Study",
+    "workflow-osep-route-rehearsal.html": "Study",
+    "workflow-packet-investigation.html": "Study",
+    "workflow-password-recovery.html": "Study",
+    "workflow-release-provenance-gate.html": "Study",
+    "workflow-retention-copy-hold.html": "Study",
+    "workflow-robust-scripting.html": "Study",
+    "workflow-security-architecture.html": "Study",
+    "workflow-security-decision.html": "Study",
+    "workflow-software-security.html": "Study",
+    "workflow-source-fuzzing.html": "Study",
+    "workflow-ssh-agent-scope.html": "Study",
+    "workflow-stateful-protocol-fuzzing.html": "Study",
+    "workflow-task-channel-lifecycle.html": "Study",
+    "workflow-trust-boundary-design.html": "Study",
+    "workflow-windows-control-flow.html": "Study",
+    "workflow-windows-evaluation.html": "Study",
+    "workflow-windows-event-access.html": "Study",
+    "workflow-windows-pe-abi.html": "Study",
+    "workflow-windows-post-access.html": "Study",
+    "oscp-tool-safety.html": "Study",
+    "credential-workflows.html": "Exploit",
+    "script-workflows.html": "Exploit",
+    "ad-creds-card.html": "Quick cards",
+    "host-creds-card.html": "Quick cards",
+    "access-card.html": "Quick cards",
+    "scripts-card.html": "Quick cards",
+    "transfer-card.html": "Quick cards",
+    "database-card.html": "Quick cards",
+    "quick-cards.html": "Quick cards",
+    "workflow-routing-influence.html": "Study",
+    "workflow-osep-start-diagnose.html": "Study",
+    "kerberos-workflows.html": "AD",
+    "dll-hijack-workflow.html": "Exploit",
+    "powershell-card.html": "Quick cards",
+    "windows-native-fallbacks.html": "AD",
+    "powerup-reference.html": "Exploit",
+    "mimikatz-reference.html": "AD",
+    "impacket-reference.html": "AD",
+    "empire-reference.html": "Exploit",
+    "oscp-function-compatibility.html": "Exploit",
+    "kali-cpp-poc-card.html": "Quick cards",
+    "poc-build-hub.html": "Quick cards",
+    "poc-python-card.html": "Quick cards",
+    "poc-dotnet-card.html": "Quick cards",
+    "poc-binary-card.html": "Quick cards",
+    "poc-windows-cross-card.html": "Quick cards",
+    "poc-go-card.html": "Quick cards",
+    "poc-shell-card.html": "Quick cards",
+    "poc-java-card.html": "Quick cards",
+    "poc-rust-card.html": "Quick cards",
+    "diagnostic-hub.html": "Quick cards",
+    "tool-readiness.html": "Quick cards",
+    "offline-use.html": "Quick cards",
+    "oscp-command-quickcheck.html": "Exam",
+    "windows-privilege-baselines.html": "Exploit",
+    "whoami-priv-card.html": "Quick cards",
+    "runascs-reference.html": "Quick cards",
+    "local-service-access.html": "Quick cards",
+    "runascs-workflow.html": "Exploit",
+    "oscp-workflow-eligibility.html": "Exam",
+    "windows-token-effective-access.html": "Exploit",
+    "windows-token-context.html": "Exploit",
+    "runascs-failure-matrix.html": "Exploit",
+    "windows-privilege-playbooks.html": "Exploit",
+    "gpo-control-impact.html": "AD",
+    "gpo-control-workflow.html": "AD",
+    "windows-privilege-failures.html": "Exploit",
+    "study-cpts.html": "Study",
+    "field-autorecon.html": "Enumerate",
+    "field-bloodhound.html": "AD",
+    "field-reporting.html": "Exam",
+    "field-fallbacks.html": "Exam",
+    "field-reporting-checklist.html": "Exam",
+    "field-duress-card.html": "Exam",
+    "field-ad-scripts.html": "AD",
+    "field-ad-manual.html": "AD",
+    "field-ad-windows.html": "AD",
+    "field-cracking.html": "Exploit",
+    "field-decision-workbook.html": "Exam",
+    "citation-quick-guide.html": "Exam",
+    "command-primitives.html": "Exploit",
+    "field-autorecon-current.html": "Enumerate",
+    "field-ad-methodology.html": "AD",
+    "field-ad-field-card.html": "AD"
+  },
+  "study_pages": [
+    {
+      "file": "cryptographic-testing.html",
+      "label": "Cryptographic construction and authenticated retests",
+      "title": "Cryptographic construction and authenticated retests"
+    },
+    {
+      "file": "enterprise-access.html",
+      "label": "Cross-platform enterprise access and per-hop authority",
+      "title": "Cross-platform enterprise access and per-hop authority"
+    },
+    {
+      "file": "enterprise-reconnaissance.html",
+      "label": "Document provenance and verified asset leads",
+      "title": "Document provenance and verified asset leads"
+    },
+    {
+      "file": "exploit-research.html",
+      "label": "Scripting and fuzzing research",
+      "title": "Scripting and fuzzing research"
+    },
+    {
+      "file": "identity-governance.html",
+      "label": "Identity lifecycle, federation and effective revocation",
+      "title": "Identity lifecycle, federation and effective revocation"
+    },
+    {
+      "file": "linux-exploit-development.html",
+      "label": "Linux ABI, memory rights and return chains",
+      "title": "Linux ABI, memory rights and return chains"
+    },
+    {
+      "file": "network-analysis.html",
+      "label": "Packet and log analysis",
+      "title": "Packet and log analysis"
+    },
+    {
+      "file": "offensive-operations.html",
+      "label": "Owned task-channel lifecycle",
+      "title": "Owned task-channel lifecycle"
+    },
+    {
+      "file": "restricted-execution.html",
+      "label": "Client runtime, origin and policy layers",
+      "title": "Client runtime, origin and policy layers"
+    },
+    {
+      "file": "secure-development.html",
+      "label": "Secure development, release gates and assurance",
+      "title": "Secure development, release gates and assurance"
+    },
+    {
+      "file": "security-architecture.html",
+      "label": "Architecture, keys and trust boundaries",
+      "title": "Architecture, keys and trust boundaries"
+    },
+    {
+      "file": "security-assurance.html",
+      "label": "Object authorization, remediation and causal retests",
+      "title": "Object authorization, remediation and causal retests"
+    },
+    {
+      "file": "security-governance.html",
+      "label": "Governance, obligations and asset lifecycle",
+      "title": "Governance, obligations and asset lifecycle"
+    },
+    {
+      "file": "security-operations.html",
+      "label": "Operations, incident evidence and recovery",
+      "title": "Operations, incident evidence and recovery"
+    },
+    {
+      "file": "study-capabilities.html",
+      "label": "Workflow purposes, prerequisites and transfer",
+      "title": "Workflow purposes, prerequisites and transfer"
+    },
+    {
+      "file": "study-cissp-notes.html",
+      "label": "CISSP concept and decision study notes",
+      "title": "CISSP concept and decision study notes"
+    },
+    {
+      "file": "study-cissp-objectives.html",
+      "label": "CISSP numbered concepts and coverage limits",
+      "title": "CISSP numbered concepts and coverage limits"
+    },
+    {
+      "file": "study-cissp.html",
+      "label": "CISSP study route",
+      "title": "CISSP study route"
+    },
+    {
+      "file": "study-continuation.html",
+      "label": "Latest companion material and verification",
+      "title": "Latest companion material and verification"
+    },
+    {
+      "file": "study-evaluation.html",
+      "label": "Study checks and evaluation protocol",
+      "title": "Study checks and evaluation protocol"
+    },
+    {
+      "file": "study-gxcs.html",
+      "label": "GXCS study route",
+      "title": "GXCS study route"
+    },
+    {
+      "file": "study-gxpn.html",
+      "label": "GXPN study route",
+      "title": "GXPN study route"
+    },
+    {
+      "file": "study-gxpt.html",
+      "label": "GXPT study route",
+      "title": "GXPT study route"
+    },
+    {
+      "file": "study-hub.html",
+      "label": "Study routes and shared capabilities",
+      "title": "Study routes and shared capabilities"
+    },
+    {
+      "file": "study-osep.html",
+      "label": "OSEP study route",
+      "title": "OSEP study route"
+    },
+    {
+      "file": "study-paths.html",
+      "label": "Study scope and encyclopedia coverage",
+      "title": "Study scope and encyclopedia coverage"
+    },
+    {
+      "file": "study-practice-rubrics.html",
+      "label": "Practice rubrics and changed retest evidence",
+      "title": "Practice rubrics and changed retest evidence"
+    },
+    {
+      "file": "study-print-guide.html",
+      "label": "Printable references and practice editions",
+      "title": "Printable references and practice editions"
+    },
+    {
+      "file": "study-reconciliation.html",
+      "label": "Current public-scope reconciliation",
+      "title": "Current public-scope reconciliation"
+    },
+    {
+      "file": "study-rehearsals.html",
+      "label": "Original route rehearsals",
+      "title": "Original route rehearsals"
+    },
+    {
+      "file": "study-status.html",
+      "label": "Study expansion status and remaining work",
+      "title": "Study expansion status and remaining work"
+    },
+    {
+      "file": "study-technical-reference.html",
+      "label": "Technical workflow print reference",
+      "title": "Technical workflow print reference"
+    },
+    {
+      "file": "system-analysis.html",
+      "label": "System evaluation and restored controls",
+      "title": "System evaluation and restored controls"
+    },
+    {
+      "file": "windows-exploit-development.html",
+      "label": "Windows PE, ABI and controlled execution",
+      "title": "Windows PE, ABI and controlled execution"
+    },
+    {
+      "file": "workflow-assessment-sampling-assurance.html",
+      "label": "Choose assessment samples and defensible assurance claims (CISSP D6)",
+      "title": "Choose assessment samples and defensible assurance claims (CISSP D6)"
+    },
+    {
+      "file": "workflow-assessment-testing.html",
+      "label": "Choose and bound a security assessment (CISSP Domain 6)",
+      "title": "Choose and bound a security assessment (CISSP Domain 6)"
+    },
+    {
+      "file": "workflow-asset-handling-lifecycle.html",
+      "label": "Retest asset ownership, handling, retention and disposal",
+      "title": "Retest asset ownership, handling, retention and disposal"
+    },
+    {
+      "file": "workflow-asset-security.html",
+      "label": "Classify, own and handle data across its lifecycle (CISSP Domain 2)",
+      "title": "Classify, own and handle data across its lifecycle (CISSP Domain 2)"
+    },
+    {
+      "file": "workflow-assurance-metrics-closure.html",
+      "label": "Use honest assurance denominators and issue-closure evidence",
+      "title": "Use honest assurance denominators and issue-closure evidence"
+    },
+    {
+      "file": "workflow-automation-artifact-boundaries.html",
+      "label": "Retest automation, repository and loader boundaries",
+      "title": "Retest automation, repository and loader boundaries"
+    },
+    {
+      "file": "workflow-backup-recovery-retest.html",
+      "label": "Measure recovery through a restored business operation",
+      "title": "Measure recovery through a restored business operation"
+    },
+    {
+      "file": "workflow-binary-analysis.html",
+      "label": "Statically triage an executable\u2019s structure without overclaiming",
+      "title": "Statically triage an executable\u2019s structure without overclaiming"
+    },
+    {
+      "file": "workflow-certificate-revocation-retest.html",
+      "label": "Test certificate revocation at the consuming service",
+      "title": "Test certificate revocation at the consuming service"
+    },
+    {
+      "file": "workflow-cissp-route-rehearsal.html",
+      "label": "CISSP original mixed rehearsal",
+      "title": "CISSP original mixed rehearsal"
+    },
+    {
+      "file": "workflow-client-runtime-policy.html",
+      "label": "Separate client runtime, origin and enforcement layers",
+      "title": "Separate client runtime, origin and enforcement layers"
+    },
+    {
+      "file": "workflow-cloud-facility-safety.html",
+      "label": "Review cloud, facility and safety failure dependencies (CISSP D3)",
+      "title": "Review cloud, facility and safety failure dependencies (CISSP D3)"
+    },
+    {
+      "file": "workflow-credential-validation.html",
+      "label": "Validate a credential\u2019s useful capability",
+      "title": "Validate a credential\u2019s useful capability"
+    },
+    {
+      "file": "workflow-cryptographic-constructions.html",
+      "label": "Test CTR, GCM and CBC construction controls",
+      "title": "Test CTR, GCM and CBC construction controls"
+    },
+    {
+      "file": "workflow-dependency-recovery-exercise.html",
+      "label": "Plan recovery from business read through shared dependencies (CISSP D7)",
+      "title": "Plan recovery from business read through shared dependencies (CISSP D7)"
+    },
+    {
+      "file": "workflow-dependency-release-decision.html",
+      "label": "Connect dependency evidence, lifecycle gates and release decisions (CISSP D8)",
+      "title": "Connect dependency evidence, lifecycle gates and release decisions (CISSP D8)"
+    },
+    {
+      "file": "workflow-dual-stack-wireless-boundaries.html",
+      "label": "Review dual-stack, wireless and encrypted visibility (CISSP D4)",
+      "title": "Review dual-stack, wireless and encrypted visibility (CISSP D4)"
+    },
+    {
+      "file": "workflow-enterprise-access-retest.html",
+      "label": "Retest object authorization across owned tenants",
+      "title": "Retest object authorization across owned tenants"
+    },
+    {
+      "file": "workflow-enterprise-hop-boundaries.html",
+      "label": "Separate SQL and directory rights across enterprise hops",
+      "title": "Separate SQL and directory rights across enterprise hops"
+    },
+    {
+      "file": "workflow-federation-consumer-review.html",
+      "label": "Review federation consumers, cached sessions and nonhuman owners (CISSP D5)",
+      "title": "Review federation consumers, cached sessions and nonhuman owners (CISSP D5)"
+    },
+    {
+      "file": "workflow-federation-workload-identity.html",
+      "label": "Constrain federation assertions and workload identity",
+      "title": "Constrain federation assertions and workload identity"
+    },
+    {
+      "file": "workflow-feedback-guided-fuzzing.html",
+      "label": "Run feedback-guided source fuzzing and verify the finding",
+      "title": "Run feedback-guided source fuzzing and verify the finding"
+    },
+    {
+      "file": "workflow-file-triage.html",
+      "label": "Triage a file artifact without overclaiming",
+      "title": "Triage a file artifact without overclaiming"
+    },
+    {
+      "file": "workflow-governance-obligation-register.html",
+      "label": "Build an accountable governance and obligation register",
+      "title": "Build an accountable governance and obligation register"
+    },
+    {
+      "file": "workflow-governance-risk.html",
+      "label": "Govern risk through accountable business decisions (CISSP Domain 1)",
+      "title": "Govern risk through accountable business decisions (CISSP Domain 1)"
+    },
+    {
+      "file": "workflow-gxcs-route-rehearsal.html",
+      "label": "GXCS original mixed rehearsal",
+      "title": "GXCS original mixed rehearsal"
+    },
+    {
+      "file": "workflow-gxpn-route-rehearsal.html",
+      "label": "GXPN original mixed rehearsal",
+      "title": "GXPN original mixed rehearsal"
+    },
+    {
+      "file": "workflow-gxpt-route-rehearsal.html",
+      "label": "GXPT original mixed rehearsal",
+      "title": "GXPT original mixed rehearsal"
+    },
+    {
+      "file": "workflow-host-evaluation.html",
+      "label": "Evaluate a Linux host\u2019s effective permissions and unsafe configuration",
+      "title": "Evaluate a Linux host\u2019s effective permissions and unsafe configuration"
+    },
+    {
+      "file": "workflow-identity-governance.html",
+      "label": "Govern identity from enrollment through verified revocation (CISSP Domain 5)",
+      "title": "Govern identity from enrollment through verified revocation (CISSP Domain 5)"
+    },
+    {
+      "file": "workflow-identity-session-revocation.html",
+      "label": "Verify effective joiner, mover and leaver access",
+      "title": "Verify effective joiner, mover and leaver access"
+    },
+    {
+      "file": "workflow-incident-change-evidence.html",
+      "label": "Preserve incident evidence and controlled change recovery",
+      "title": "Preserve incident evidence and controlled change recovery"
+    },
+    {
+      "file": "workflow-jurisdiction-people-supplier.html",
+      "label": "Resolve jurisdiction, people and supplier decision ownership (CISSP D1)",
+      "title": "Resolve jurisdiction, people and supplier decision ownership (CISSP D1)"
+    },
+    {
+      "file": "workflow-kerberos-service-acceptance.html",
+      "label": "Verify an accepting Kerberos application and key transition",
+      "title": "Verify an accepting Kerberos application and key transition"
+    },
+    {
+      "file": "workflow-kerberos-ticket-scope.html",
+      "label": "Trace keytabs, ticket caches and fresh Kerberos context",
+      "title": "Trace keytabs, ticket caches and fresh Kerberos context"
+    },
+    {
+      "file": "workflow-key-lifecycle-resilience.html",
+      "label": "Design key lifecycle and recoverable trust",
+      "title": "Design key lifecycle and recoverable trust"
+    },
+    {
+      "file": "workflow-linux-controlled-flow.html",
+      "label": "Execute harmless Linux code and an explicit return chain",
+      "title": "Execute harmless Linux code and an explicit return chain"
+    },
+    {
+      "file": "workflow-linux-host-retest.html",
+      "label": "Retest Linux permissions, ACLs and service cleanup",
+      "title": "Retest Linux permissions, ACLs and service cleanup"
+    },
+    {
+      "file": "workflow-linux-runtime-triage.html",
+      "label": "Diagnose a Linux memory fault without claiming execution control",
+      "title": "Diagnose a Linux memory fault without claiming execution control"
+    },
+    {
+      "file": "workflow-log-query-validation.html",
+      "label": "Validate log queries and ingestion assumptions",
+      "title": "Validate log queries and ingestion assumptions"
+    },
+    {
+      "file": "workflow-metadata-provenance.html",
+      "label": "Extract document leads and verify asset provenance",
+      "title": "Extract document leads and verify asset provenance"
+    },
+    {
+      "file": "workflow-mixed-analysis.html",
+      "label": "Combine host, log, file and binary analysis under constraints",
+      "title": "Combine host, log, file and binary analysis under constraints"
+    },
+    {
+      "file": "workflow-network-correlation.html",
+      "label": "Correlate reassembled packets with Snort and Zeek",
+      "title": "Correlate reassembled packets with Snort and Zeek"
+    },
+    {
+      "file": "workflow-network-log-investigation.html",
+      "label": "Investigate Snort, Zeek and Elasticsearch evidence",
+      "title": "Investigate Snort, Zeek and Elasticsearch evidence"
+    },
+    {
+      "file": "workflow-network-security.html",
+      "label": "Design trust zones, channels and control placement (CISSP Domain 4)",
+      "title": "Design trust zones, channels and control placement (CISSP Domain 4)"
+    },
+    {
+      "file": "workflow-operations-recovery.html",
+      "label": "Contain an incident and verify business recovery (CISSP Domain 7)",
+      "title": "Contain an incident and verify business recovery (CISSP Domain 7)"
+    },
+    {
+      "file": "workflow-osep-route-rehearsal.html",
+      "label": "OSEP original mixed rehearsal",
+      "title": "OSEP original mixed rehearsal"
+    },
+    {
+      "file": "workflow-osep-start-diagnose.html",
+      "label": "Start OSEP study: check scope, foundations and your evidence plan",
+      "title": "Start OSEP study: check scope, foundations and your evidence plan"
+    },
+    {
+      "file": "workflow-packet-investigation.html",
+      "label": "Investigate packet evidence without overclaiming",
+      "title": "Investigate packet evidence without overclaiming"
+    },
+    {
+      "file": "workflow-password-recovery.html",
+      "label": "Recover and verify a password offline without overclaiming access",
+      "title": "Recover and verify a password offline without overclaiming access"
+    },
+    {
+      "file": "workflow-release-provenance-gate.html",
+      "label": "Gate secure development and release on bound evidence",
+      "title": "Gate secure development and release on bound evidence"
+    },
+    {
+      "file": "workflow-retention-copy-hold.html",
+      "label": "Apply retention and hold across copies and media (CISSP D2)",
+      "title": "Apply retention and hold across copies and media (CISSP D2)"
+    },
+    {
+      "file": "workflow-robust-scripting.html",
+      "label": "Adapt a small script with bounded byte input and honest failure states",
+      "title": "Adapt a small script with bounded byte input and honest failure states"
+    },
+    {
+      "file": "workflow-routing-influence.html",
+      "label": "Change one route in an isolated lab and prove forwarding and rollback",
+      "title": "Change one route in an isolated lab and prove forwarding and rollback"
+    },
+    {
+      "file": "workflow-security-architecture.html",
+      "label": "Design protection with explicit failure and key lifecycles (CISSP Domain 3)",
+      "title": "Design protection with explicit failure and key lifecycles (CISSP Domain 3)"
+    },
+    {
+      "file": "workflow-security-decision.html",
+      "label": "Make a defensible security decision",
+      "title": "Make a defensible security decision"
+    },
+    {
+      "file": "workflow-software-security.html",
+      "label": "Build security into the lifecycle and supply chain (CISSP Domain 8)",
+      "title": "Build security into the lifecycle and supply chain (CISSP Domain 8)"
+    },
+    {
+      "file": "workflow-source-fuzzing.html",
+      "label": "Fuzz a source harness, measure coverage and reduce a reproducible fault",
+      "title": "Fuzz a source harness, measure coverage and reduce a reproducible fault"
+    },
+    {
+      "file": "workflow-ssh-agent-scope.html",
+      "label": "Distinguish SSH keys, agents and delegated use",
+      "title": "Distinguish SSH keys, agents and delegated use"
+    },
+    {
+      "file": "workflow-stateful-protocol-fuzzing.html",
+      "label": "Fuzz a stateful loopback protocol and preserve its prefix",
+      "title": "Fuzz a stateful loopback protocol and preserve its prefix"
+    },
+    {
+      "file": "workflow-task-channel-lifecycle.html",
+      "label": "Trace an owned task-channel lifecycle",
+      "title": "Trace an owned task-channel lifecycle"
+    },
+    {
+      "file": "workflow-trust-boundary-design.html",
+      "label": "Compare architecture models and actual TLS trust boundaries",
+      "title": "Compare architecture models and actual TLS trust boundaries"
+    },
+    {
+      "file": "workflow-windows-control-flow.html",
+      "label": "Diagnose boundary effects and Windows execution controls",
+      "title": "Diagnose boundary effects and Windows execution controls"
+    },
+    {
+      "file": "workflow-windows-evaluation.html",
+      "label": "Evaluate a Windows host\u2019s token, services, firewall and object permissions",
+      "title": "Evaluate a Windows host\u2019s token, services, firewall and object permissions"
+    },
+    {
+      "file": "workflow-windows-event-access.html",
+      "label": "Correlate Windows events with token and object access",
+      "title": "Correlate Windows events with token and object access"
+    },
+    {
+      "file": "workflow-windows-pe-abi.html",
+      "label": "Read a Windows PE and verify ABI prerequisites",
+      "title": "Read a Windows PE and verify ABI prerequisites"
+    },
+    {
+      "file": "workflow-windows-post-access.html",
+      "label": "Verify Windows identity, process and post-access capability",
+      "title": "Verify Windows identity, process and post-access capability"
+    },
+    {
+      "file": "oscp-tool-safety.html",
+      "label": "OSCP tool safety & command correctness",
+      "title": "OSCP tool safety & command correctness"
+    }
+  ]
+}

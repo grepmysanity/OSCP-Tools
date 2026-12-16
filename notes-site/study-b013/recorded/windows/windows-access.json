@@ -1,0 +1,159 @@
+[
+  {
+    "case": "ordered-deny",
+    "sddl": "D:(D;;0x2;;;S-1-5-21-100-200-300-2100)(A;;0x3;;;S-1-5-21-100-200-300-1100)S:(ML;;NW;;;ME)",
+    "token": {
+      "user": "S-1-5-21-100-200-300-1100",
+      "integrity": 8192,
+      "restricted": false,
+      "groups": [
+        {
+          "sid": "S-1-5-21-100-200-300-2100",
+          "enabled": true,
+          "deny_only": false
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "enabled": false,
+          "deny_only": true
+        }
+      ]
+    },
+    "requested_file_bits": 2,
+    "result": {
+      "status": "denied",
+      "layer": "ordered-dacl-model",
+      "trace": [
+        {
+          "type": "D",
+          "sid": "S-1-5-21-100-200-300-2100",
+          "remaining_bits": 2,
+          "inherited": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "filtered-admin-is-deny-only",
+    "sddl": "D:(A;;0x2;;;S-1-5-32-544)S:(ML;;NW;;;ME)",
+    "token": {
+      "user": "S-1-5-21-100-200-300-1100",
+      "integrity": 8192,
+      "restricted": false,
+      "groups": [
+        {
+          "sid": "S-1-5-21-100-200-300-2100",
+          "enabled": true,
+          "deny_only": false
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "enabled": false,
+          "deny_only": true
+        }
+      ]
+    },
+    "requested_file_bits": 2,
+    "result": {
+      "status": "denied",
+      "layer": "ordered-dacl-model",
+      "remaining_bits": 2,
+      "trace": []
+    }
+  },
+  {
+    "case": "integrity-no-write-up",
+    "sddl": "D:(A;;0x3;;;S-1-5-21-100-200-300-1100)S:(ML;;NW;;;HI)",
+    "token": {
+      "user": "S-1-5-21-100-200-300-1100",
+      "integrity": 8192,
+      "restricted": false,
+      "groups": [
+        {
+          "sid": "S-1-5-21-100-200-300-2100",
+          "enabled": true,
+          "deny_only": false
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "enabled": false,
+          "deny_only": true
+        }
+      ]
+    },
+    "requested_file_bits": 2,
+    "result": {
+      "status": "denied",
+      "layer": "mandatory-integrity-model",
+      "reason": "NW policy at a higher object integrity level."
+    }
+  },
+  {
+    "case": "read-with-higher-label",
+    "sddl": "D:(A;;0x3;;;S-1-5-21-100-200-300-1100)S:(ML;;NW;;;HI)",
+    "token": {
+      "user": "S-1-5-21-100-200-300-1100",
+      "integrity": 8192,
+      "restricted": false,
+      "groups": [
+        {
+          "sid": "S-1-5-21-100-200-300-2100",
+          "enabled": true,
+          "deny_only": false
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "enabled": false,
+          "deny_only": true
+        }
+      ]
+    },
+    "requested_file_bits": 1,
+    "result": {
+      "status": "allowed-in-model",
+      "layer": "ordered-dacl-model",
+      "trace": [
+        {
+          "type": "A",
+          "sid": "S-1-5-21-100-200-300-1100",
+          "remaining_bits": 1,
+          "inherited": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "noncanonical-order",
+    "sddl": "D:(A;;0x2;;;S-1-5-21-100-200-300-1100)(D;;0x2;;;S-1-5-21-100-200-300-2100)S:(ML;;NW;;;ME)",
+    "token": {
+      "user": "S-1-5-21-100-200-300-1100",
+      "integrity": 8192,
+      "restricted": false,
+      "groups": [
+        {
+          "sid": "S-1-5-21-100-200-300-2100",
+          "enabled": true,
+          "deny_only": false
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "enabled": false,
+          "deny_only": true
+        }
+      ]
+    },
+    "requested_file_bits": 2,
+    "result": {
+      "status": "allowed-in-model",
+      "layer": "ordered-dacl-model",
+      "trace": [
+        {
+          "type": "A",
+          "sid": "S-1-5-21-100-200-300-1100",
+          "remaining_bits": 2,
+          "inherited": false
+        }
+      ]
+    }
+  }
+]

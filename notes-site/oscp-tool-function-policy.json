@@ -1,0 +1,540 @@
+{
+  "policy_reviewed_date": "2026-10-26",
+  "exam_guide_last_verified": "2026-10-21",
+  "primary_rules": [
+    "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+    "https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ"
+  ],
+  "classification_notes": {
+    "PERMITTED": "No general restriction identified; permission and prerequisites still matter",
+    "CONDITIONAL": "Not automatically prohibited; manual evaluation of exact behavior required",
+    "PROHIBITED": "Feature-specific behavior conflicts with a published exam restriction"
+  },
+  "features": [
+    {
+      "tool": "PowerUp",
+      "feature": "Invoke-AllChecks / Invoke-PrivescAudit",
+      "status": "PERMITTED",
+      "details": "Enumeration/checks only; examine script/fork before use; findings must be manually verified.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Get-UnquotedService / Get-ModifiableService / Get-ModifiableServiceFile",
+      "status": "PERMITTED",
+      "details": "Read-only service discovery. An ACL/path lead is not proof of escalation.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Test-ServiceDaclPermission / Get-ServiceDetail",
+      "status": "PERMITTED",
+      "details": "Read service ACLs and service state; Windows service DACL != executable ACL.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Find-ProcessDLLHijack / Find-PathDLLHijack",
+      "status": "PERMITTED",
+      "details": "Discover candidate search paths; corroborate with loader telemetry.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Get-ModifiableScheduledTaskFile / Get-ModifiableRegistryAutoRun",
+      "status": "PERMITTED",
+      "details": "Configuration inspection only; verify trigger and principal.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Get-RegistryAutoLogon / Get-RegistryAlwaysInstallElevated",
+      "status": "PERMITTED",
+      "details": "Read configuration; do not assume credential exposure or reliable escalation.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Get-UnattendedInstallFile / Get-Webconfig / Get-ApplicationHost",
+      "status": "CONDITIONAL",
+      "details": "Credential-containing configuration inspection; avoid unrelated secret collection.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Get-CachedGPPPassword / Get-SiteListPassword",
+      "status": "CONDITIONAL",
+      "details": "May recover secrets; authorized-target limitation and minimal retention.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Get-ProcessTokenGroup / Get-ProcessTokenPrivilege",
+      "status": "PERMITTED",
+      "details": "Token enumeration; native whoami /all and /priv alternatives.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Get-ModifiablePath / Enable-Privilege",
+      "status": "CONDITIONAL",
+      "details": "Path inspection is read-only; Enable-Privilege changes current process privilege state.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Set-ServiceBinaryPath / Invoke-ServiceAbuse",
+      "status": "CONDITIONAL",
+      "details": "State-changing service exploitation; manual single-target action may be allowable; no automatic exploit chain.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Write-ServiceBinary / Install-ServiceBinary / Restore-ServiceBinary",
+      "status": "CONDITIONAL",
+      "details": "Writes/replaces executable or restores it. Verify permission and document rollback.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Write-HijackDll / Write-UserAddMSI",
+      "status": "CONDITIONAL",
+      "details": "Payload generation or local privilege abuse, not a passive check. Manually controlled exploitation may be allowed.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Invoke-WScriptUACBypass",
+      "status": "CONDITIONAL",
+      "details": "UAC bypass alters execution context; explicit single technique review, not blanket prohibited.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "PowerUp",
+      "feature": "Any wrapper that auto-runs abuse helpers against multiple findings",
+      "status": "PROHIBITED",
+      "details": "Automated exploitation is explicitly banned in the OSCP guide.",
+      "coverage": "Policy clarified"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "standard::help / standard::version / privilege::debug",
+      "status": "PERMITTED",
+      "details": "Help/version and enabling privileges already in token; privilege::debug requires it to be held.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "kerberos::list / kerberos::tgt / kerberos::ask",
+      "status": "PERMITTED",
+      "details": "Current-context ticket inspection/requests; prerequisite principal/ticket context.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "kerberos::list /export / kerberos::ptt / kerberos::purge",
+      "status": "CONDITIONAL",
+      "details": "Ticket export, cache injection and purge affect sensitive session material; handle minimally.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "sekurlsa::logonpasswords / sekurlsa::ekeys / sekurlsa::tickets",
+      "status": "CONDITIONAL",
+      "details": "LSASS secrets and ticket operations; elevation and Windows protections matter. No blanket ban.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "sekurlsa::minidump (offline analysis) / sekurlsa::pth",
+      "status": "CONDITIONAL",
+      "details": "Offline dump parsing versus process creation with alternate authentication material.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "lsadump::sam / lsadump::secrets / lsadump::cache",
+      "status": "CONDITIONAL",
+      "details": "Local credential material retrieval; elevated rights and handling restrictions.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "lsadump::dcsync / lsadump::trust",
+      "status": "CONDITIONAL",
+      "details": "Directory replication and trust material; require explicit directory replication rights.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "kerberos::golden / silver ticket variants",
+      "status": "CONDITIONAL",
+      "details": "Ticket forgery: not itself listed as banned; requires appropriate keys and manual scoped activity.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "dpapi::masterkey / dpapi::cred / vault::*",
+      "status": "CONDITIONAL",
+      "details": "User/machine DPAPI and vault material; credentials are sensitive.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "crypto::certificates / crypto::keys",
+      "status": "CONDITIONAL",
+      "details": "Private-key inventory/extraction; actual keys may be non-exportable.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "token::elevate / token::revert / process::* / service::*",
+      "status": "CONDITIONAL",
+      "details": "Token and process/service state changes; specific actions require review.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "lsadump::dcshadow / sid::modify / misc::skeleton",
+      "status": "CONDITIONAL",
+      "details": "Domain mutation, SID-history alteration, or persistent authentication modification. Not a default OSCP path.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "misc::memssp / mimilib SSP hooks / event::clear",
+      "status": "CONDITIONAL",
+      "details": "Persistence/credential interception/log tampering; high impact and cleanup concerns.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "Exploit automation / multi-target attack wrapper built around Mimikatz",
+      "status": "PROHIBITED",
+      "details": "Using an allowed tool inside an automated exploitation chain is forbidden.",
+      "coverage": "Policy clarified"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "getTGT / getST / GetUserSPNs / GetNPUsers",
+      "status": "PERMITTED",
+      "details": "Authenticated TGT/TGS, SPN and preauth discovery; do not turn into automatic exploitation.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "findDelegation / describeTicket / getPac / ticketConverter",
+      "status": "PERMITTED",
+      "details": "Delegation information and ticket inspection/conversion.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "GetADUsers / GetADComputers / lookupsid / samrdump",
+      "status": "PERMITTED",
+      "details": "Scoped directory and SAMR discovery; authorization and ACLs govern data.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "rpcdump / rpcmap / rdp_check / DumpNTLMInfo / machine_role",
+      "status": "PERMITTED",
+      "details": "Protocol and service information, reachability, remote host roles.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "smbclient / netview / net / wmiquery / services read",
+      "status": "PERMITTED",
+      "details": "Remote read-only SMB, network, WMI and service administration.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "Get-GPPPassword / GetLAPSPassword / secretsdump / dpapi",
+      "status": "CONDITIONAL",
+      "details": "Sensitive local/domain credential and secret recovery; permissions and handling matter.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "psexec / wmiexec / smbexec / atexec / dcomexec",
+      "status": "CONDITIONAL",
+      "details": "Remote command execution; manual, authorized operation and artifact cleanup.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "reg / registry-read / services write / changepasswd / smbpasswd",
+      "status": "CONDITIONAL",
+      "details": "Reads may be benign; modifying hives, services or passwords changes state.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "dacledit / owneredit / rbcd / addcomputer / ldapshell",
+      "status": "CONDITIONAL",
+      "details": "Read actions versus AD ACL/owner/computer delegation modifications.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "ticketer / getST S4U / goldenPac / raiseChild / keylistattack",
+      "status": "CONDITIONAL",
+      "details": "Advanced ticket/trust/authentication scenarios; check prerequisites and manual scope.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "mssqlclient / mssqlinstance",
+      "status": "CONDITIONAL",
+      "details": "SQL connection/discovery generally permitted; xp_cmdshell and other execution are state-changing.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "smbserver / ntfs-read / esentutl",
+      "status": "CONDITIONAL",
+      "details": "Controlled file services and offline evidence reading; avoid exposing unrelated data.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "attrib / filetime",
+      "status": "CONDITIONAL",
+      "details": "Recent SMB example operations that may change file attributes/timestamps; verify installed release.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "badsuccessor / samedit",
+      "status": "CONDITIONAL",
+      "details": "Advanced directory attack examples (version-dependent); potential object mutation/exploitation.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "ntlmrelayx (standalone controlled relay)",
+      "status": "CONDITIONAL",
+      "details": "Not categorically banned by name; NOT OSCP-compatible when paired with prohibited spoofing, poisoning, automatic exploitation.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "kintercept.py / controlled KDC traffic interception",
+      "status": "CONDITIONAL",
+      "details": "Interception alone is not synonymous with spoofing. Configuration involving spoofing, impersonation or prohibited automatic exploitation is NOT OSCP compatible; review exact invocation and authorization.",
+      "coverage": "Accuracy correction during comprehensive audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "Spoofing/poisoning-based relay or automated attack modules",
+      "status": "PROHIBITED",
+      "details": "IP/ARP/DNS/NBNS spoofing or automatic exploitation is prohibited, including when launched via Impacket.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "karmaSMB rogue capture / network interception utilities",
+      "status": "CONDITIONAL",
+      "details": "Determine whether the intended configuration causes spoofing/poisoning; those are forbidden.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Server / client / Starkiller / REST API",
+      "status": "PERMITTED",
+      "details": "OffSec explicitly lists Empire as allowed; read-only operator administration.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Agent inventory / environment info / shell commands",
+      "status": "PERMITTED",
+      "details": "Manual, scoped operations; review any state-changing shell commands individually.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Empire",
+      "feature": "PowerShell scriptimport / scriptcmd / .NET assembly import",
+      "status": "CONDITIONAL",
+      "details": "Running arbitrary uploaded code takes on the behavior of that code.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Listeners HTTP(S) / PHP / SMB / malleable HTTP",
+      "status": "CONDITIONAL",
+      "details": "Valid C2 transport in authorized exam scope; no prohibited spoofing or automated exploitation.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Stagers / launchers / agent deployment",
+      "status": "CONDITIONAL",
+      "details": "Creates execution and C2 artifacts; check payload and host scope.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Empire",
+      "feature": "PowerShell / Python / C# / IronPython / Go agents",
+      "status": "CONDITIONAL",
+      "details": "Agent availability varies by current release/listener; payload behavior sets eligibility.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Credentials/PowerView/Seatbelt/Rubeus modules",
+      "status": "CONDITIONAL",
+      "details": "Read-only enumeration may be appropriate; key/secret export remains sensitive.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Mimikatz / SharpSploit / BOF and assembly execution",
+      "status": "CONDITIONAL",
+      "details": "Review each module, not its parent framework; manual use may be allowed.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "SOCKS / port forwarding / HTTP hop / chained listeners",
+      "status": "CONDITIONAL",
+      "details": "Pivoting is not automatically banned for Empire; never use Metasploit pivoting across targets.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Server plugins / marketplace / API automation",
+      "status": "CONDITIONAL",
+      "details": "Inspect plugin behavior; unattended exploitation workflows are banned.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Obfuscation / JA3/S / JARM / EDR bypass / injection",
+      "status": "CONDITIONAL",
+      "details": "Not blanket banned by OffSec; feature can evade controls or alter processes; evaluate exact effect.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Persistence / scheduled tasks / agent cleanup",
+      "status": "CONDITIONAL",
+      "details": "Creates artifacts or footholds; respect scope and perform cleanup.",
+      "coverage": "Expanded in this audit"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Automated exploitation or multi-target exploit plugins",
+      "status": "PROHIBITED",
+      "details": "Automatic exploitation banned even if invoked through Empire.",
+      "coverage": "Policy clarified"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Spoofing/poisoning modules or workflows",
+      "status": "PROHIBITED",
+      "details": "OffSec explicitly bans IP, ARP, DNS, NBNS and similar spoofing.",
+      "coverage": "Policy clarified"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Meterpreter/Metasploit interface on second target or pivot",
+      "status": "PROHIBITED",
+      "details": "Meterpreter and Metasploit modules restricted to one target; no Metasploit pivoting.",
+      "coverage": "Policy clarified"
+    },
+    {
+      "tool": "Native Windows",
+      "feature": "whoami /all /priv /groups, systeminfo, Get-CimInstance",
+      "status": "PERMITTED",
+      "details": "Built-in read-only host/user context; permissions still apply.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Native Windows",
+      "feature": "klist / klist tgt / klist get / setspn -L -Q -X",
+      "status": "PERMITTED",
+      "details": "Current-session ticket and SPN data; -X might query broadly; no universal ticket export.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Native Windows",
+      "feature": "Get-ADUser / [adsisearcher] / nltest / Resolve-DnsName",
+      "status": "PERMITTED",
+      "details": "Directory/host enumeration with current authorized identity.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Native Windows",
+      "feature": "sc.exe qc / sdshow, icacls, Get-Acl, schtasks /query",
+      "status": "PERMITTED",
+      "details": "Configuration and rights inspection; requires manual validation.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Native Windows",
+      "feature": "Get-Process -Module / tasklist /m / reg query / cmdkey /list",
+      "status": "PERMITTED",
+      "details": "Loaded module and metadata inventory; not failed DLL-load proof.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Native Windows",
+      "feature": "klist purge / setspn -S -D / schtasks /create / sc.exe config",
+      "status": "CONDITIONAL",
+      "details": "Session ticket/configuration modifications; no blanket ban but not read-only.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Native Windows",
+      "feature": "WinRM/PSSession Enter-PSSession / Invoke-Command",
+      "status": "CONDITIONAL",
+      "details": "Interactive remote administration within scope; credential and network requirements.",
+      "coverage": "Previously referenced"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "kerberos::clist / kerberos::hash",
+      "status": "CONDITIONAL",
+      "details": "clist inspects a local ccache; hash derives Kerberos keys from a supplied password. Inspect sensitive inputs and avoid unnecessary retention.",
+      "coverage": "Additional upstream-verified gap coverage"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "kerberos::ptc / kerberos::decrypt / kerberos::pacinfo",
+      "status": "CONDITIONAL",
+      "details": "ptc imports a ccache into a Windows session; decrypt and pacinfo are compile-time KERBEROS_TOOLS features and not guaranteed in distributed builds.",
+      "coverage": "Additional upstream-verified gap coverage"
+    },
+    {
+      "tool": "Mimikatz",
+      "feature": "lsadump::backupkeys / terminal-services (ts) family",
+      "status": "CONDITIONAL",
+      "details": "Domain DPAPI backup key or terminal-session operations require privilege and detailed feature-level review; not a default exam workflow.",
+      "coverage": "Additional upstream-verified gap coverage"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "ticketConverter / smbclient ACL and rget (v0.13.1)",
+      "status": "CONDITIONAL",
+      "details": "Conversion is offline; remote read vs ACL writes must be distinguished. Version 0.13.1 adds richer SMB ACL and recursive copy support.",
+      "coverage": "Additional upstream-verified gap coverage"
+    },
+    {
+      "tool": "Impacket",
+      "feature": "ticketer sapphire / diamond and GetUserSPNs no-preauth (v0.13.x)",
+      "status": "CONDITIONAL",
+      "details": "Advanced ticket types and preauth-free requests are version-dependent; inspect actual flags, exact ticket identity and domain scope.",
+      "coverage": "Additional upstream-verified gap coverage"
+    },
+    {
+      "tool": "Empire",
+      "feature": "Gopire (Go agent) / agent-specific listener compatibility",
+      "status": "CONDITIONAL",
+      "details": "Official agent documentation describes a Windows-only Go agent with HTTP listener support; availability may vary by Empire version.",
+      "coverage": "Additional upstream-verified gap coverage"
+    }
+  ]
+}

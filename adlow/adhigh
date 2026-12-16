@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# adhigh — map administrative access on explicitly listed AD hosts. Enumeration and leads only.
+#
+#   adhigh -d DOMAIN -D DC_IP -u USER -p 'PASS' [-t assigned-ips.txt]
+#   adhigh -d DOMAIN -D DC_IP -u USER -H NTHASH -t assigned-ips.txt
+#   options: --local uses local account context; --no-dump is an inert compatibility flag
+#            -o DIR creates a NEW private output directory; --dry-run prints commands only
+#            --report FILE.html writes a private, readable HTML report
+# Read-only directory/GPP credential checks are performed for domain accounts. No secret reuse, remote execution or dumping.
+set -uo pipefail
+umask 077
+TOOL=adhigh
+. "$(dirname "$(readlink -f "$0")")/adcommon.sh"
+
+DOM='' DC='' USER_='' PASS='' HASH='' TFILE='' OUT='' REPORT='' LOCAL=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d|-D|-u|-p|-H|-t|-o)
+      [ $# -ge 2 ] || { echo "missing value after $1" >&2; exit 2; }
+      case "$1" in
+        -d) DOM=$2;; -D) DC=$2;; -u) USER_=$2;; -p) PASS=$2;; -H) HASH=$2;;
+        -t) TFILE=$2;; -o) OUT=$2;;
+      esac
+      shift 2;;
+    --local) LOCAL=1; shift;;
+    --no-dump) shift;;
+    --report) [ $# -ge 2 ] || { echo 'missing report path' >&2; exit 2; }; REPORT=$2; shift 2;;
+    --dry-run) DRY=1; shift;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0;;
+    *) echo "unknown option $1" >&2; exit 2;;
+  esac
+done
+[[ "$DOM" == *.* && -n "$DC" && -n "$USER_" ]] || { echo 'domain, DC IP and user required' >&2; exit 2; }
+if { [ -n "$PASS" ] && [ -n "$HASH" ]; } || { [ -z "$PASS" ] && [ -z "$HASH" ]; }; then
+  echo 'supply exactly one of -p or -H' >&2; exit 2
+fi
+[ -z "$TFILE" ] || [ -s "$TFILE" ] || { echo 'host list missing or empty' >&2; exit 2; }
+[ -z "$HASH" ] || [[ "$HASH" =~ ^[0-9a-fA-F]{32}$ ]] || { echo "-H requires a 32-hex NT hash, not a NetNTLM response" >&2; exit 2; }
+need nxc python3
+# Refuse ranges, hostnames and accidental file-list expansion. The panel is the scope source.
+python3 - "$DC" "$TFILE" <<'PY' || exit 2
+import ipaddress, pathlib, sys
+try:
+    ipaddress.ip_address(sys.argv[1])
+    if sys.argv[2]:
+        for line in pathlib.Path(sys.argv[2]).read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith('#'):
+                if len(line.split()) != 1: raise ValueError('one IP per line')
+                ipaddress.ip_address(line)
+except ValueError as e:
+    print(f'host scope must contain individual IPs: {e}', file=sys.stderr)
+    sys.exit(2)
+PY
+if [ -e "$USER_" ] || { [ -n "$PASS" ] && [ -e "$PASS" ]; }; then
+  echo 'credential collides with a local filename; use a different working directory' >&2; exit 2
+fi
+[ -z "$OUT" ] && OUT="$HOME/exam/evidence/${OSCP_PROFILE:-ad}/adhigh-$(date -u +%Y%m%dT%H%M%SZ)-$$"
+if [ -n "$REPORT" ]; then
+  case "$REPORT" in *.html) ;; *) REPORT="$REPORT.html";; esac
+  REPORT=$(realpath -m -- "$REPORT")
+  [ ! -e "$REPORT" ] || { echo "report already exists: $REPORT" >&2; exit 2; }
+fi
+mkdir -p "$(dirname "$OUT")" || exit 2
+mkdir -m 700 "$OUT" || { echo "output already exists: $OUT" >&2; exit 2; }
+finish_report() {
+  local status=$?
+  trap - EXIT
+  if [ -n "$REPORT" ]; then
+    python3 "$(dirname "$(readlink -f "$0")")/adreport.py" "$OUT" "$REPORT" "$TOOL" "$status" || echo "HTML report could not be written: $REPORT" >&2
+  fi
+  exit "$status"
+}
+trap finish_report EXIT
+: > "$OUT/commands.log"
+AUTH=(-u="$USER_")
+[ -n "$HASH" ] && AUTH+=(-H="$HASH") || AUTH+=(-p="$PASS")
+[ "$LOCAL" = 1 ] && AUTH+=(--local-auth) || AUTH+=(-d="$DOM")
+HOSTS="$OUT/hosts.txt"
+{ printf '%s\n' "$DC"; [ -n "$TFILE" ] && hosts_from_file "$TFILE"; } | sort -u > "$HOSTS"
+info "private output: $OUT; assigned IPs: $(wc -l < "$HOSTS")"
+
+# One attempt, DC only, before anything fans out. The admin map below authenticates against every
+# assigned IP, so a mistyped password there spends one failed logon per host; spent here it costs
+# exactly one. Lockout counts badPwdCount per account across every host and service, so the first
+# single attempt is the cheapest possible place to discover the credential is wrong.
+hdr 'CREDENTIAL CHECK — one attempt against the DC before anything fans out'
+run 00_cred_check.txt nxc smb "$DC" "${AUTH[@]}"
+if [ "$DRY" != 1 ]; then
+  if grep -qE 'STATUS_ACCOUNT_LOCKED_OUT' "$OUT/00_cred_check.txt"; then
+    crit 'the account is ALREADY locked out on the DC' 'stop here; wait out the lockout window or use another account — further calls would only extend it'
+    summary; exit 1
+  fi
+  expect 00_cred_check.txt '\[\+\]' 'the DC did not accept this credential; correct it before running again instead of letting it fan out across every assigned IP' || { summary; exit 1; }
+  ok 'credential accepted on the DC; continuing to the assigned scope'
+fi
+
+hdr 'ADMIN ACCESS MAP — authentication and rights are separate'
+run 10_admin_map.txt nxc smb "$HOSTS" "${AUTH[@]}" --continue-on-success
+if [ "$DRY" != 1 ]; then
+  expect 10_admin_map.txt '\[\+\]' 'no accepted SMB login in the selected scope; inspect exact errors' || { summary; exit 1; }
+fi
+ADMIN_HOSTS=''
+[ "$DRY" = 1 ] || ADMIN_HOSTS=$(nxc_pwned "$OUT/10_admin_map.txt")
+if [ -n "$ADMIN_HOSTS" ]; then
+  printf '%s\n' "$ADMIN_HOSTS" > "$OUT/admin_hosts.txt"
+  note "administrative SMB lead on: $(printf '%s' "$ADMIN_HOSTS" | tr '\n' ' ')" 'verify effective rights and map a justified next action'
+else
+  warn 'no verified administrative SMB result; do not infer local admin from accepted authentication'
+fi
+hdr 'READ-ONLY HOST INVENTORY — assigned IPs only'
+run 20_shares.txt nxc smb "$HOSTS" "${AUTH[@]}" --shares --continue-on-success
+run 21_local_groups.txt nxc smb "$HOSTS" "${AUTH[@]}" --local-groups --continue-on-success
+run 22_smb_sessions.txt nxc smb "$HOSTS" "${AUTH[@]}" --smb-sessions --continue-on-success
+run 23_loggedon_users.txt nxc smb "$HOSTS" "${AUTH[@]}" --loggedon-users --continue-on-success
+run 24_winrm_access.txt nxc winrm "$HOSTS" "${AUTH[@]}" --continue-on-success
+run 25_rdp_access.txt nxc rdp "$HOSTS" "${AUTH[@]}" --continue-on-success
+if grep -q 'Pwn3d!' "$OUT/24_winrm_access.txt"; then
+  note 'WinRM interactive access indicated (24_winrm_access.txt)' 'verify the account context and privilege in an authorized shell'
+fi
+if grep -qE 'WRITE|FULL' "$OUT/20_shares.txt"; then
+  note 'Writable share(s) reported (20_shares.txt)' 'inspect the share and its intended use before changing files'
+fi
+if grep -q '\[+\]' "$OUT/25_rdp_access.txt"; then
+  note 'RDP authentication accepted (25_rdp_access.txt)' 'verify interactive rights and account context manually'
+fi
+if [ "$LOCAL" = 0 ]; then
+  hdr 'DOMAIN INVENTORY — account and policy context'
+  run 30_domain_users.txt nxc smb "$DC" "${AUTH[@]}" --users
+  run 31_domain_groups.txt nxc smb "$DC" "${AUTH[@]}" --groups
+  run 32_password_policy.txt nxc smb "$DC" "${AUTH[@]}" --pass-pol
+  run 33_delegation.txt nxc ldap "$DC" "${AUTH[@]}" --find-delegation
+  # Use only computer names observed while authenticating to assigned IPs.
+  LAPS_NAMES=$(grep -oE "\(name:[A-Za-z0-9._-]+\)" "$OUT/10_admin_map.txt" | sed -E "s/^\(name:([^)]*)\)$/\1/" | sort -u)
+  if [ -n "$LAPS_NAMES" ]; then
+    while IFS= read -r computer; do
+      [[ "$computer" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || continue
+      run "40_laps_${computer}.txt" nxc ldap "$DC" "${AUTH[@]}" -M laps -o "COMPUTER=$computer"
+    done <<< "$LAPS_NAMES"
+  else note "No assigned computer name available for a scoped LAPS read" "Confirm SMB names on assigned IPs"
+  fi
+  hdr "READABLE CREDENTIALS — supplied domain account, assigned DC only"
+  run 41_gmsa_secrets.txt nxc ldap "$DC" "${AUTH[@]}" --gmsa
+  run 42_gpp_passwords.txt nxc smb "$DC" "${AUTH[@]}" -M gpp_password
+  run 43_gpp_autologin.txt nxc smb "$DC" "${AUTH[@]}" -M gpp_autologin
+  note "Credential-read results saved in private 41–43 files; scoped LAPS checks follow host validation" "Review account, source and target context; no recovered credential is tested automatically"
+fi
+hdr 'PROOF AND NEXT ACTION'
+info 'Use a separately verified interactive shell for each target proof; this helper never executes a shell or reads proof files.'
+info 'Review each high value lead in the AD methodology checklist. This helper never tests recovered secrets or executes on a host.'
+summary

@@ -1,0 +1,9 @@
+#separator \x09
+#path	conn
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string
+1704067200.000000	CLAB0001	192.0.2.10	49152	198.51.100.22	80	tcp	http	0.012	74	96	SF
+1704067201.000000	CLAB0002	192.0.2.10	49153	198.51.100.23	445	tcp	-	3.000	0	0	S0
+1704067202.000000	CLAB0003	192.0.2.10	49154	198.51.100.24	22	tcp	-	0.001	0	0	REJ
+1704067203.000000	CLAB0004	192.0.2.10	49155	198.51.100.22	443	tcp	ssl	0.200	517	1223	SF
+1704067204.000000	CLAB0005	192.0.2.10	49156	198.51.100.22	80	tcp	http	0.030	88	402	SF

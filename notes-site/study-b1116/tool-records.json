@@ -1,0 +1,48 @@
+{
+  "reviewed_at": "2026-10-06T12:49:47+00:00",
+  "tools": [
+    {
+      "tool": "OpenSSH",
+      "version": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.18, OpenSSL 3.0.13 30 Jan 2024",
+      "state": "direct file signature passed; agent startup blocked by Unix-socket EPERM"
+    },
+    {
+      "tool": "MIT Kerberos",
+      "version": "Kerberos 5 version 1.20.1",
+      "state": "passed",
+      "limit": "Actual private MIT realm, keytab authentication, TGT/service-ticket issuance, key rotation and cache destruction. No accepting Kerberos application/GSSAPI service, AD delegation/trust/forest, cache theft or remote authorization observed."
+    },
+    {
+      "tool": "Ansible",
+      "version": "ansible-playbook [core 2.16.3]\n  config file = <run>/artifacts/ansible.cfg\n  configured module search path = ['/root/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']\n  ansible python module location = /workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/lib/python3/dist-packages/ansible\n  ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections\n  executable location = /workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/ansible-playbook\n  python version = 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] (/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3)\n  jinja version = 3.1.2\n  libyaml = True\n",
+      "state": "passed",
+      "limit": "Actual Ansible local copy module/check prediction/application/idempotence only. No remote inventory, become, Artifactory API or kiosk policy executed."
+    },
+    {
+      "tool": "GCC",
+      "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+      "state": "own shared-library compiled/called"
+    },
+    {
+      "tool": "Python ssl",
+      "version": "OpenSSL 3.5.8 25 Aug 2026",
+      "state": "actual loopback mutual TLS; no production PKI/revocation"
+    },
+    {
+      "tool": "cryptography",
+      "version": "46.0.0; OpenSSL 3.5.3 16 Sep 2025",
+      "state": "actual original public AEAD/Ed25519/certificate construction"
+    },
+    {
+      "tool": "SQLite",
+      "version": "3.53.1",
+      "state": "actual owned application/backup/restore; generated business clocks/authority"
+    }
+  ],
+  "unexecuted": [
+    "Native Windows/AD/SQL Server/SQLCLR/linked servers, directory delegation/trust/forest and kiosk policies.",
+    "Remote Ansible, Artifactory API, native provisioning/federation/logout/refresh propagation and production PKI.",
+    "Production recovery/facility/IdP dependencies, independently held custody/signing keys, supplier/human audit and organizational effectiveness.",
+    "Current real browsers/devices/physical print, independent immediate/delayed learner trials and complete exam coverage."
+  ]
+}

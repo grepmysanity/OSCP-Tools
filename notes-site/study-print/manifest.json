@@ -1,0 +1,52 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 621,
+      "sha256": "6ace02c25872ff54968068ecfaaac22f0e826967dbfb9ec9a6bf7f486fb33a20"
+    },
+    "cissp-study-a4.pdf": {
+      "bytes": 142501,
+      "sha256": "a411bfcf5dc4b317ff1253e2e191826908b6c262cc9611e4697d92f1c73a2d80"
+    },
+    "cissp-study-letter.pdf": {
+      "bytes": 140989,
+      "sha256": "fc020ba0192b1bc20e1119de1b7e6c85daa084c88a384b1a7c5c3a1d25b459ac"
+    },
+    "page-index.json": {
+      "bytes": 64459,
+      "sha256": "5a1cc49a130789e0a6beb4b187aecb2cb7a241902a28e022cdd43eedc64fa45f"
+    },
+    "practice-workbook-a4.pdf": {
+      "bytes": 94649,
+      "sha256": "3f6f9731ec625916c5d1f63df21d1e40af88b53c3be64e6ecb50a7f064d9ebde"
+    },
+    "practice-workbook-letter.pdf": {
+      "bytes": 93581,
+      "sha256": "9e5b900968cdeddce1dfa23049ba72fcc77bbb20aaac246e2350af0d1abde033"
+    },
+    "reasoning-key-a4.pdf": {
+      "bytes": 103957,
+      "sha256": "00f679917d7949e9a59c789f8aabf1030397efe7f4794309b8961ff228755987"
+    },
+    "reasoning-key-letter.pdf": {
+      "bytes": 102920,
+      "sha256": "b37a969d20b8afc04434fa9b14c393d3bff7dc49f0cdfe0fa1b065ab7a8225d7"
+    },
+    "technical-full-a4.pdf": {
+      "bytes": 145751,
+      "sha256": "83af323feac5bef45eb4cdf533bf3c5cb177559f848b5502f99fe94fe939209d"
+    },
+    "technical-full-letter.pdf": {
+      "bytes": 143866,
+      "sha256": "c03a033daf83c0ca4603685bef8d232cc4e8a86895d4d677035787390912bfd9"
+    },
+    "technical-short-a4.pdf": {
+      "bytes": 115216,
+      "sha256": "5c5de3287db51ae7e621dd7f6b33c63c08b6d743f00f3a03d4e60ef6586e815d"
+    },
+    "technical-short-letter.pdf": {
+      "bytes": 114522,
+      "sha256": "7421193eadcaa4d9d55f40df51437f0142524fc67de94e838c63310756fce593"
+    }
+  }
+}

@@ -1,0 +1,1223 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checked_at": "2026-10-06T12:49:47+00:00",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "uid": 0,
+    "gid": 0,
+    "capabilities": [
+      "CapInh:\t0000000000000000",
+      "CapPrm:\t0000000000000000",
+      "CapEff:\t0000000000000000",
+      "CapBnd:\t0000000000000000",
+      "CapAmb:\t0000000000000000",
+      "NoNewPrivs:\t1",
+      "Seccomp:\t2",
+      "Seccomp_filters:\t1"
+    ]
+  },
+  "cryptography": "46.0.0",
+  "cryptography_backend": "OpenSSL 3.5.3 16 Sep 2025",
+  "source_files": {
+    "architecture_lab.py": "67b7d6af6d1afb70cf6cc79a3576581cec3c564941d5ec4e30f102dd2297ab0c",
+    "assurance_lab.py": "413b80cc421fe600e9d5731fe084b03f6a13095769729915df1e03a257ec7616",
+    "common.py": "05e3f82d9e2fb396a4cfdc92cc59cfb8e2e7f77ff2ffdd086f6f9ed44a3efb6f",
+    "enterprise_lab.py": "ecff0f2dc8931c616a4b7a399533f76143cec9ccc47fdd5703e3261f33be3518",
+    "governance_lab.py": "d4a5b5e44880a3c0302adaa5b55ec2548f4168b7fb5d788489a2ecc7828bb057",
+    "identity_lab.py": "72fc254ccc5074348aaaebc8f330673427508965d7e33670f6fe18a716dbbb55",
+    "marker.c": "debabc8bf0e95835c619212f751d3554fa7bd98ae62bd2b566518a378f8dd098",
+    "recovery_lab.py": "de098261ae6d92eb21c6b3d5ba327accdc2d7270fc327fbe0cdacedee3dba442",
+    "release_marker.py": "fe8a1cfc7c345589fdcb24cfe1cc5ef08c697c59746bcf4454da6dea27a97172",
+    "run_lab.py": "bc753c91635c008aa77b25201b4b1757cbb3198cd97fff66dfa86c9f6f22b58a",
+    "sql_context.sql": "90089423b67a6177bdfa6bebc7f26dde2e7aed681b4fd58a43fa3b5de7742473"
+  },
+  "enterprise": {
+    "ssh": {
+      "status": "passed",
+      "client_version": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.18, OpenSSL 3.0.13 30 Jan 2024",
+      "agent": {
+        "status": "blocked",
+        "exit_code": 1,
+        "stderr": "unix_listener: socket: Operation not permitted\r\n",
+        "reason": "Owned OpenSSH agent Unix socket could not start; no agent-mediated signing or forwarding observed."
+      },
+      "file_signature": {
+        "signed": {
+          "argv": [
+            "ssh-keygen",
+            "-Y",
+            "sign",
+            "-f",
+            "<run>/ssh/agent-key",
+            "-n",
+            "teaching",
+            "<run>/ssh/message.txt"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "Signing file <run>/ssh/message.txt\nWrite signature to <run>/ssh/message.txt.sig\n"
+        },
+        "accepted": {
+          "argv": [
+            "ssh-keygen",
+            "-Y",
+            "verify",
+            "-f",
+            "<run>/ssh/allowed-signers",
+            "-I",
+            "teaching",
+            "-n",
+            "teaching",
+            "-s",
+            "<run>/ssh/message.txt.sig"
+          ],
+          "exit_code": 0,
+          "stdout": "Good \"teaching\" signature for teaching with ED25519 key SHA256:dgeRqlN/adNbPPvAuANN6MhMUUdHru8od4hnWgI9tT4\n",
+          "stderr": ""
+        },
+        "changed_message": {
+          "argv": [
+            "ssh-keygen",
+            "-Y",
+            "verify",
+            "-f",
+            "<run>/ssh/allowed-signers",
+            "-I",
+            "teaching",
+            "-n",
+            "teaching",
+            "-s",
+            "<run>/ssh/message.txt.sig"
+          ],
+          "exit_code": 255,
+          "stdout": "Could not verify signature.\n",
+          "stderr": "Signature verification failed: incorrect signature\r\n"
+        },
+        "wrong_namespace": {
+          "argv": [
+            "ssh-keygen",
+            "-Y",
+            "verify",
+            "-f",
+            "<run>/ssh/allowed-signers",
+            "-I",
+            "teaching",
+            "-n",
+            "other",
+            "-s",
+            "<run>/ssh/message.txt.sig"
+          ],
+          "exit_code": 255,
+          "stdout": "Could not verify signature.\n",
+          "stderr": "Couldn't verify signature: namespace does not match\r\n"
+        },
+        "removed_allowed_identity": {
+          "argv": [
+            "ssh-keygen",
+            "-Y",
+            "verify",
+            "-f",
+            "<run>/ssh/allowed-signers",
+            "-I",
+            "teaching",
+            "-n",
+            "teaching",
+            "-s",
+            "<run>/ssh/message.txt.sig"
+          ],
+          "exit_code": 255,
+          "stdout": "Could not verify signature.\n",
+          "stderr": ""
+        }
+      },
+      "cleanup": {
+        "agent_exited": true,
+        "socket_absent": true
+      },
+      "scope": "Actual OpenSSH direct-file signature/verification and signer/namespace/message controls. Agent attempt blocked by Unix-socket permission; no server login, agent signing/forwarding/constraints, kiosk escape or remote OS execution."
+    },
+    "kerberos": {
+      "status": "passed",
+      "version": "Kerberos 5 version 1.20.1",
+      "database_creation": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/sbin/kdb5_util",
+          "create",
+          "-r",
+          "TEACHING.INVALID",
+          "-s",
+          "-P",
+          "PUBLIC-TEACHING-MASTER-42"
+        ],
+        "exit_code": 0,
+        "stdout": "Initializing database '<run>/kerberos/principal' for realm 'TEACHING.INVALID',\nmaster key name 'K/M@TEACHING.INVALID'\n",
+        "stderr": ""
+      },
+      "admin_queries": [
+        {
+          "argv": [
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/sbin/kadmin.local",
+            "-r",
+            "TEACHING.INVALID",
+            "-q",
+            "addprinc -randkey learner@TEACHING.INVALID"
+          ],
+          "exit_code": 0,
+          "stdout": "Authenticating as principal root/admin@TEACHING.INVALID with password.\nPrincipal \"learner@TEACHING.INVALID\" created.\n",
+          "stderr": "No policy specified for learner@TEACHING.INVALID; defaulting to no policy\n"
+        },
+        {
+          "argv": [
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/sbin/kadmin.local",
+            "-r",
+            "TEACHING.INVALID",
+            "-q",
+            "addprinc -randkey HTTP/localhost@TEACHING.INVALID"
+          ],
+          "exit_code": 0,
+          "stdout": "Authenticating as principal root/admin@TEACHING.INVALID with password.\nPrincipal \"HTTP/localhost@TEACHING.INVALID\" created.\n",
+          "stderr": "No policy specified for HTTP/localhost@TEACHING.INVALID; defaulting to no policy\n"
+        },
+        {
+          "argv": [
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/sbin/kadmin.local",
+            "-r",
+            "TEACHING.INVALID",
+            "-q",
+            "ktadd -norandkey -k <run>/kerberos/old.keytab learner@TEACHING.INVALID"
+          ],
+          "exit_code": 0,
+          "stdout": "Authenticating as principal root/admin@TEACHING.INVALID with password.\nEntry for principal learner@TEACHING.INVALID with kvno 1, encryption type aes256-cts-hmac-sha1-96 added to keytab WRFILE:<run>/kerberos/old.keytab.\nEntry for principal learner@TEACHING.INVALID with kvno 1, encryption type aes128-cts-hmac-sha1-96 added to keytab WRFILE:<run>/kerberos/old.keytab.\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/sbin/kadmin.local",
+            "-r",
+            "TEACHING.INVALID",
+            "-q",
+            "cpw -randkey learner@TEACHING.INVALID"
+          ],
+          "exit_code": 0,
+          "stdout": "Authenticating as principal learner/admin@TEACHING.INVALID with password.\nKey for \"learner@TEACHING.INVALID\" randomized.\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/sbin/kadmin.local",
+            "-r",
+            "TEACHING.INVALID",
+            "-q",
+            "ktadd -norandkey -k <run>/kerberos/new.keytab learner@TEACHING.INVALID"
+          ],
+          "exit_code": 0,
+          "stdout": "Authenticating as principal root/admin@TEACHING.INVALID with password.\nEntry for principal learner@TEACHING.INVALID with kvno 2, encryption type aes256-cts-hmac-sha1-96 added to keytab WRFILE:<run>/kerberos/new.keytab.\nEntry for principal learner@TEACHING.INVALID with kvno 2, encryption type aes128-cts-hmac-sha1-96 added to keytab WRFILE:<run>/kerberos/new.keytab.\n",
+          "stderr": ""
+        }
+      ],
+      "old_keytab": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/klist.mit",
+          "-k",
+          "<run>/kerberos/old.keytab"
+        ],
+        "exit_code": 0,
+        "stdout": "Keytab name: FILE:<run>/kerberos/old.keytab\nKVNO Principal\n---- --------------------------------------------------------------------------\n   1 learner@TEACHING.INVALID\n   1 learner@TEACHING.INVALID\n",
+        "stderr": ""
+      },
+      "tgt": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/kinit.mit",
+          "-k",
+          "-t",
+          "<run>/kerberos/old.keytab",
+          "learner@TEACHING.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "service_ticket": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/kvno",
+          "HTTP/localhost@TEACHING.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "HTTP/localhost@TEACHING.INVALID: kvno = 1\n",
+        "stderr": ""
+      },
+      "ticket_list": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/klist.mit"
+        ],
+        "exit_code": 0,
+        "stdout": "Ticket cache: FILE:<run>/kerberos/ccache\nDefault principal: learner@TEACHING.INVALID\n\nValid starting     Expires            Service principal\n10/06/26 08:49:47  10/06/26 08:54:47  krbtgt/TEACHING.INVALID@TEACHING.INVALID\n\trenew until 10/06/26 08:59:47\n10/06/26 08:49:47  10/06/26 08:54:47  HTTP/localhost@TEACHING.INVALID\n\trenew until 10/06/26 08:59:47\n",
+        "stderr": ""
+      },
+      "rotated_stale_keytab": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/kinit.mit",
+          "-k",
+          "-t",
+          "<run>/kerberos/old.keytab",
+          "learner@TEACHING.INVALID"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "kinit.mit: Preauthentication failed while getting initial credentials\n"
+      },
+      "rotated_fresh_keytab": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/kinit.mit",
+          "-k",
+          "-t",
+          "<run>/kerberos/new.keytab",
+          "learner@TEACHING.INVALID"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "new_keytab": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/klist.mit",
+          "-k",
+          "<run>/kerberos/new.keytab"
+        ],
+        "exit_code": 0,
+        "stdout": "Keytab name: FILE:<run>/kerberos/new.keytab\nKVNO Principal\n---- --------------------------------------------------------------------------\n   2 learner@TEACHING.INVALID\n   2 learner@TEACHING.INVALID\n",
+        "stderr": ""
+      },
+      "after_destroy": {
+        "argv": [
+          "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/klist.mit"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "klist.mit: No credentials cache found (filename: <run>/kerberos/ccache)\n"
+      },
+      "cleanup": {
+        "kdc_exited": true,
+        "loopback_closed": true,
+        "cache_absent": true
+      },
+      "scope": "Actual private MIT realm, keytab authentication, TGT/service-ticket issuance, key rotation and cache destruction. No accepting Kerberos application/GSSAPI service, AD delegation/trust/forest, cache theft or remote authorization observed."
+    },
+    "artifacts": {
+      "status": "passed",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+      "build": {
+        "argv": [
+          "gcc",
+          "-shared",
+          "-fPIC",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "<source>/marker.c",
+          "-o",
+          "<run>/artifacts/marker.so"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "library_sha256": "13b9b85e064007d8a4e52cdba6698b5b364975d8c0e919eab85c077a8f7e9211",
+      "marker": 42,
+      "changed_operand": 41,
+      "tampered_artifact": "rejected before load",
+      "automation": {
+        "status": "passed",
+        "version": "ansible-playbook [core 2.16.3]\n  config file = <run>/artifacts/ansible.cfg\n  configured module search path = ['/root/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']\n  ansible python module location = /workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/lib/python3/dist-packages/ansible\n  ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections\n  executable location = /workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/ansible-playbook\n  python version = 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] (/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3)\n  jinja version = 3.1.2\n  libyaml = True\n",
+        "check_before": {
+          "argv": [
+            "python3",
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/ansible-playbook",
+            "-i",
+            "localhost,",
+            "<run>/artifacts/owned.yml",
+            "-e",
+            "ansible_python_interpreter=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+            "--check"
+          ],
+          "exit_code": 0,
+          "stdout": "\nPLAY [localhost] ***************************************************************\n\nTASK [Write only the owned public marker] **************************************\nchanged: [localhost]\n\nPLAY RECAP *********************************************************************\nlocalhost                  : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \n\n",
+          "stderr": ""
+        },
+        "absent_after_check": true,
+        "applied": {
+          "argv": [
+            "python3",
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/ansible-playbook",
+            "-i",
+            "localhost,",
+            "<run>/artifacts/owned.yml",
+            "-e",
+            "ansible_python_interpreter=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+          ],
+          "exit_code": 0,
+          "stdout": "\nPLAY [localhost] ***************************************************************\n\nTASK [Write only the owned public marker] **************************************\nchanged: [localhost]\n\nPLAY RECAP *********************************************************************\nlocalhost                  : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \n\n",
+          "stderr": ""
+        },
+        "repeat": {
+          "argv": [
+            "python3",
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/ansible-playbook",
+            "-i",
+            "localhost,",
+            "<run>/artifacts/owned.yml",
+            "-e",
+            "ansible_python_interpreter=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+          ],
+          "exit_code": 0,
+          "stdout": "\nPLAY [localhost] ***************************************************************\n\nTASK [Write only the owned public marker] **************************************\nok: [localhost]\n\nPLAY RECAP *********************************************************************\nlocalhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \n\n",
+          "stderr": ""
+        },
+        "check_after": {
+          "argv": [
+            "python3",
+            "/workspace/scratch/8c0dbd907d1a/private/b1116-native/usr/bin/ansible-playbook",
+            "-i",
+            "localhost,",
+            "<run>/artifacts/owned.yml",
+            "-e",
+            "ansible_python_interpreter=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+            "--check"
+          ],
+          "exit_code": 0,
+          "stdout": "\nPLAY [localhost] ***************************************************************\n\nTASK [Write only the owned public marker] **************************************\nok: [localhost]\n\nPLAY RECAP *********************************************************************\nlocalhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \n\n",
+          "stderr": ""
+        },
+        "result_sha256": "a9ccf268e00c6351e39f0e02406ca170c931632373644f764771a120261eedc3",
+        "scope": "Actual Ansible local copy module/check prediction/application/idempotence only. No remote inventory, become, Artifactory API or kiosk policy executed."
+      },
+      "scope": "Actual own GCC shared-library load of one reviewed return-42 function and hash control. Hash-only manifest is integrity evidence, not trusted producer identity or a vendor repository permission."
+    },
+    "hops": {
+      "status": "passed",
+      "evidence_kind": "original explicit permission model",
+      "cases": [
+        {
+          "case": "read",
+          "input": {
+            "actor": "report-user",
+            "service": "SQL-A",
+            "operation": "SELECT teaching.report",
+            "required_right": "read-report",
+            "held_rights": [
+              "read-report"
+            ],
+            "fresh_context": true,
+            "service_capable": true
+          },
+          "result": "permitted in model"
+        },
+        {
+          "case": "impersonation",
+          "input": {
+            "actor": "report-user",
+            "service": "SQL-A",
+            "operation": "EXECUTE AS LOGIN",
+            "required_right": "impersonate-login",
+            "held_rights": [
+              "read-report"
+            ],
+            "fresh_context": true,
+            "service_capable": true
+          },
+          "result": "denied in model"
+        },
+        {
+          "case": "linked RPC",
+          "input": {
+            "actor": "report-user",
+            "service": "SQL-B",
+            "operation": "RPC teaching.marker",
+            "required_right": "read-report",
+            "held_rights": [
+              "read-report"
+            ],
+            "fresh_context": true,
+            "service_capable": false
+          },
+          "result": "unsupported service operation"
+        },
+        {
+          "case": "unknown directory capability",
+          "input": {
+            "actor": "report-user",
+            "service": "directory",
+            "operation": "SELECT teaching.report",
+            "required_right": "read-report",
+            "held_rights": [
+              "read-report"
+            ],
+            "fresh_context": true,
+            "service_capable": null
+          },
+          "result": "inconclusive"
+        },
+        {
+          "case": "stale session",
+          "input": {
+            "actor": "report-user",
+            "service": "SQL-A",
+            "operation": "SELECT teaching.report",
+            "required_right": "read-report",
+            "held_rights": [
+              "read-report"
+            ],
+            "fresh_context": false,
+            "service_capable": true
+          },
+          "result": "stale context"
+        }
+      ],
+      "scope": "No SQL Server, SQLCLR, linked-server RPC, directory ACL/delegation/trust/forest or kiosk platform was executed. Model capabilities are supplied facts, not discovered native configuration."
+    }
+  },
+  "governance": {
+    "status": "passed",
+    "sqlite_version": "3.53.1",
+    "risk": {
+      "evidence_kind": "original arithmetic and delegated-authority model",
+      "inputs": {
+        "loss_per_event": 50000,
+        "events_per_year": 0.2,
+        "risk_owner": "business-owner",
+        "approver": "board-delegate",
+        "delegated_authority": "board-delegate",
+        "expires": 120,
+        "control_cost_per_year": 4000,
+        "residual_events_per_year": 0.05,
+        "assumptions": "original generated dollars and frequencies; no real organization"
+      },
+      "current": {
+        "annual_loss_estimate_usd": 10000.0,
+        "decision": "current delegated acceptance",
+        "lawful_processing": "not determined by this model",
+        "training_effectiveness": "not measured"
+      },
+      "wrong_approver": {
+        "annual_loss_estimate_usd": 10000.0,
+        "decision": "needs authorized review",
+        "lawful_processing": "not determined by this model",
+        "training_effectiveness": "not measured"
+      },
+      "expired": {
+        "annual_loss_estimate_usd": 10000.0,
+        "decision": "needs authorized review",
+        "lawful_processing": "not determined by this model",
+        "training_effectiveness": "not measured"
+      },
+      "negative_rate": "rejected",
+      "estimated_annual_net_benefit_usd": 3500.0
+    },
+    "asset": {
+      "evidence_kind": "actual owned SQLite application transitions",
+      "before": {
+        "id": "A42",
+        "owner": "data-owner",
+        "purpose": "teaching-only",
+        "classification": "restricted",
+        "retention_until": 100,
+        "hold": 0,
+        "recipient": null,
+        "state": "active"
+      },
+      "cases": {
+        "wrong_owner": "denied",
+        "unapproved_recipient": "denied",
+        "approved_transfer": "approved transfer recorded",
+        "early_disposal": "retention active",
+        "held_disposal": "held",
+        "expired_authorized_disposal": "application row removed"
+      },
+      "row_absent": true,
+      "database_sha256": "bf2317a709ab55301d78e9cb6698ad3464f28f6d2c9876a615b5bcb7c4e1c4a7"
+    },
+    "scope": "Generated facts only. Row deletion does not establish media sanitization, backup deletion, lawful processing, training effectiveness, supplier compliance or real risk acceptance."
+  },
+  "architecture": {
+    "keys": {
+      "status": "passed",
+      "old_and_new_plaintext_sha256": "59f63cb3a0266669c3b0f66f5a24f7806b4d1071192e6c9b3e469b39191dac8b",
+      "old_backup_sha256": "027b9bb4d0a33be450ddc899ba7398a8d790793e3f0343f4dae25db02412dfc3",
+      "old_backup_without_old_key": "key unavailable before decrypt",
+      "changed_new_ciphertext": "authenticated rejection",
+      "retained_old_key_restores_backup": true,
+      "scope": "Actual public AES-GCM fixture/key lookup. Rotation preserves old-key recovery dependency. Public keys/unique one-run nonces are not production key management, an HSM or verified cryptographic erasure."
+    },
+    "tls": {
+      "status": "passed",
+      "openssl": "OpenSSL 3.5.8 25 Aug 2026",
+      "authorized": {
+        "status": 200,
+        "body": "MARKER 42\n"
+      },
+      "valid_cert_without_entitlement": {
+        "status": 403,
+        "body": "not entitled\n"
+      },
+      "missing_client_cert": {
+        "status": "TLS error",
+        "error": "[SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2580)"
+      },
+      "wrong_trust_anchor": {
+        "status": "TLS error",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)>"
+      },
+      "wrong_hostname": {
+        "status": "TLS error",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'localhost'. (_ssl.c:1010)>"
+      },
+      "events": [
+        {
+          "subject": "authorized",
+          "path": "/marker",
+          "status": 200,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        {
+          "subject": "unentitled",
+          "path": "/marker",
+          "status": 403,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        }
+      ],
+      "cleanup": "owned server socket closed and thread joined",
+      "scope": "Actual Python/OpenSSL TLS on loopback with original public teaching certificates and a local CN allowlist. No production PKI, cert revocation/OCSP, cloud firewall, facility, mutual identity federation or zero-trust deployment evaluated."
+    },
+    "protection_model": {
+      "status": "passed",
+      "evidence_kind": "original simplified lattice model",
+      "rows": [
+        {
+          "model": "confidentiality",
+          "subject": 2,
+          "object": 3,
+          "operation": "read",
+          "allowed_in_model": false
+        },
+        {
+          "model": "confidentiality",
+          "subject": 2,
+          "object": 3,
+          "operation": "write",
+          "allowed_in_model": true
+        },
+        {
+          "model": "integrity",
+          "subject": 2,
+          "object": 3,
+          "operation": "read",
+          "allowed_in_model": true
+        },
+        {
+          "model": "integrity",
+          "subject": 2,
+          "object": 3,
+          "operation": "write",
+          "allowed_in_model": false
+        }
+      ],
+      "scope": "This model omits categories, trusted subjects and other model properties; no kernel MAC, complete Bell\u2013LaPadula/Biba implementation or Clark\u2013Wilson enforcement."
+    }
+  },
+  "identity": {
+    "status": "passed",
+    "sqlite_version": "3.53.1",
+    "logical_clock": 1000,
+    "session": {
+      "before": {
+        "status": 200,
+        "body_sha256": "ee7b7da599c8caabbf4ca764c82509878214e6814aa66baf34cb0d76a4c63078"
+      },
+      "after_mover": {
+        "status": 403,
+        "body_sha256": "157e6928e1e9b612e3ef7eb9d27b40898745018dafc6534f669d0745cd942301"
+      },
+      "profile_before": {
+        "status": 200,
+        "body_sha256": "ee7b7da599c8caabbf4ca764c82509878214e6814aa66baf34cb0d76a4c63078"
+      },
+      "profile_after": {
+        "status": 200,
+        "body_sha256": "ee7b7da599c8caabbf4ca764c82509878214e6814aa66baf34cb0d76a4c63078"
+      },
+      "signature_still_valid_after_mover": true,
+      "after_session_revoke": {
+        "status": 401,
+        "body_sha256": "157e6928e1e9b612e3ef7eb9d27b40898745018dafc6534f669d0745cd942301"
+      },
+      "fresh_session_profile": {
+        "status": 200,
+        "body_sha256": "ee7b7da599c8caabbf4ca764c82509878214e6814aa66baf34cb0d76a4c63078"
+      },
+      "after_leaver": {
+        "status": 403,
+        "body_sha256": "157e6928e1e9b612e3ef7eb9d27b40898745018dafc6534f669d0745cd942301"
+      }
+    },
+    "workload": {
+      "before": {
+        "status": 200,
+        "body_sha256": "ee7b7da599c8caabbf4ca764c82509878214e6814aa66baf34cb0d76a4c63078"
+      },
+      "human_token_job": {
+        "status": 401,
+        "body_sha256": "157e6928e1e9b612e3ef7eb9d27b40898745018dafc6534f669d0745cd942301"
+      },
+      "missing_owner": {
+        "status": 403,
+        "body_sha256": "157e6928e1e9b612e3ef7eb9d27b40898745018dafc6534f669d0745cd942301"
+      }
+    },
+    "assertion_checks": {
+      "wrong_issuer": "rejected",
+      "wrong_audience": "rejected",
+      "expired_logical_clock": "rejected",
+      "future_logical_clock": "rejected",
+      "boolean_expiry": "rejected",
+      "wrong_token_type": "rejected",
+      "untrusted_K2": "rejected",
+      "alg_none": "rejected",
+      "changed_signature": "rejected",
+      "malformed": "rejected",
+      "nonce_replay": "rejected"
+    },
+    "key_rotation": {
+      "new_trusted_key": "accepted",
+      "old_key": "rejected after trust removal"
+    },
+    "events": [
+      {
+        "operation": "/report",
+        "status": 200
+      },
+      {
+        "operation": "/profile",
+        "status": 200
+      },
+      {
+        "operation": "/report",
+        "status": 403
+      },
+      {
+        "operation": "/profile",
+        "status": 200
+      },
+      {
+        "operation": "/profile",
+        "status": 401
+      },
+      {
+        "operation": "/profile",
+        "status": 200
+      },
+      {
+        "operation": "/profile",
+        "status": 403
+      },
+      {
+        "operation": "/job",
+        "status": 200
+      },
+      {
+        "operation": "/job",
+        "status": 401
+      },
+      {
+        "operation": "/job",
+        "status": 403
+      }
+    ],
+    "cleanup": "Owned loopback socket closed, thread joined and SQLite connection closed.",
+    "scope": "Actual Ed25519 verification, owned SQLite authorization/revocation and HTTP outcomes. Injected logical expiry clock, original fixed-claim assertion profile. No complete OIDC/SAML protocol, native directory/IdP lifecycle, browser, refresh/logout propagation, production provisioning or independent access review."
+  },
+  "recovery": {
+    "restore": {
+      "status": "passed",
+      "sqlite_version": "3.53.1",
+      "logical_disruption_time": 1000,
+      "baseline_read": {
+        "status": 200,
+        "body": "{\"rows\":[[1,42,970]]}"
+      },
+      "fresh_restore": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "business_read": {
+          "status": 200,
+          "body": "{\"rows\":[[1,42,970]]}"
+        },
+        "wrong_actor": {
+          "status": 401,
+          "body": "not authorized\n"
+        },
+        "events": [
+          {
+            "path": "/report",
+            "actor": "teaching-reader",
+            "status": 200,
+            "body_sha256": "c472ab6712970c5fc32740208ddb9d3623abb1ca5da4ae829f8cc27437e65d6d"
+          },
+          {
+            "path": "/report",
+            "actor": "wrong-teaching-actor",
+            "status": 401,
+            "body_sha256": "157e6928e1e9b612e3ef7eb9d27b40898745018dafc6534f669d0745cd942301"
+          }
+        ],
+        "actual_local_recovery_ms": 22.5712389999444,
+        "local_recovery_target_ms": 5000,
+        "local_recovery_target_met": true,
+        "logical_data_loss_seconds": 30,
+        "logical_rpo_target_seconds": 60,
+        "logical_rpo_met": true,
+        "restored_database_sha256": "ca4c64a3f8603f2becd4738d90f3cfb96a39999a3642efce3397ce1a6261cdcc",
+        "cleanup": "restored owned service closed; SQLite connections closed"
+      },
+      "stale_restore": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "business_read": {
+          "status": 200,
+          "body": "{\"rows\":[[1,42,700]]}"
+        },
+        "wrong_actor": {
+          "status": 401,
+          "body": "not authorized\n"
+        },
+        "events": [
+          {
+            "path": "/report",
+            "actor": "teaching-reader",
+            "status": 200,
+            "body_sha256": "728be99e2f29e421773c8f26a7a904f0aa952b0844be0945d0fe5ac8ce9a36c5"
+          },
+          {
+            "path": "/report",
+            "actor": "wrong-teaching-actor",
+            "status": 401,
+            "body_sha256": "157e6928e1e9b612e3ef7eb9d27b40898745018dafc6534f669d0745cd942301"
+          }
+        ],
+        "actual_local_recovery_ms": 2.3036259999571485,
+        "local_recovery_target_ms": 5000,
+        "local_recovery_target_met": true,
+        "logical_data_loss_seconds": 300,
+        "logical_rpo_target_seconds": 60,
+        "logical_rpo_met": false,
+        "restored_database_sha256": "314d8b38e846c30fb84559fdaa2ffc6b46a61849525954d98d5781b56544a679",
+        "cleanup": "restored owned service closed; SQLite connections closed"
+      },
+      "broken_cases": {
+        "tampered_cipher": {
+          "result": "rejected",
+          "error_type": "ValueError",
+          "error": "cipher hash mismatch"
+        },
+        "changed_manifest": {
+          "result": "rejected",
+          "error_type": "InvalidSignature",
+          "error": ""
+        },
+        "missing_key": {
+          "result": "rejected",
+          "error_type": "ValueError",
+          "error": "backup key unavailable"
+        },
+        "wrong_key": {
+          "result": "rejected",
+          "error_type": "InvalidTag",
+          "error": ""
+        }
+      },
+      "original_unchanged": true,
+      "scope": "Actual one-process loopback outage, signature/decryption/SQLite checks, restored service and allowed/denied business reads. RPO uses explicit generated logical commit times; RTO is measured only for this tiny local application through its first successful business read. No production recovery, human response, replication, facility/IdP dependency, independently held signing key or sustained availability result."
+    },
+    "incident": {
+      "status": "passed",
+      "journal_checks": {
+        "changed": "rejected",
+        "reordered": "rejected",
+        "truncated": "rejected"
+      },
+      "anchor": "bc460cfe741e0f97d59f2664ac05211cd01dc29f2fd4c57a10b618dfe88a42d6",
+      "signed_rows": 3,
+      "change": {
+        "wrong_approver_model": "denied",
+        "allowed_boundary": true,
+        "changed_boundary_rejected": true,
+        "exact_config_rollback": true
+      },
+      "scope": "Actual original journal signature/hash/order/anchor verification and owned configuration writes. Logical times/approval facts are generated. Single process owns keys and anchor: no independent custody, trusted timestamp, immutable storage or actual investigation/certified evidence chain."
+    }
+  },
+  "assurance": {
+    "release": {
+      "status": "passed",
+      "manifest": {
+        "source_sha256": "fe8a1cfc7c345589fdcb24cfe1cc5ef08c697c59746bcf4454da6dea27a97172",
+        "artifact_sha256": "fe8a1cfc7c345589fdcb24cfe1cc5ef08c697c59746bcf4454da6dea27a97172",
+        "build_context": "owned-copy-v1",
+        "tests": "passed",
+        "supplier": "owned-teaching-source",
+        "dependency_inventory": [
+          "Python standard library (runtime not bundled)"
+        ]
+      },
+      "positive_test": {
+        "argv": [
+          "python3",
+          "-I",
+          "<run>/release/release.py",
+          "TEACH-42"
+        ],
+        "exit_code": 0,
+        "stdout": "MARKER 42\n",
+        "stderr": ""
+      },
+      "negative_test": {
+        "argv": [
+          "python3",
+          "-I",
+          "<run>/release/release.py",
+          "changed"
+        ],
+        "exit_code": 2,
+        "stdout": "INPUT REJECTED\n",
+        "stderr": ""
+      },
+      "gate_rejections": {
+        "changed_artifact": "rejected before execution",
+        "wrong_signer": "rejected before execution",
+        "stale_build_context": "rejected before execution",
+        "changed_manifest": "rejected before execution"
+      },
+      "after_gate_execution": {
+        "argv": [
+          "python3",
+          "-I",
+          "<run>/release/release.py",
+          "TEACH-42"
+        ],
+        "exit_code": 0,
+        "stdout": "MARKER 42\n",
+        "stderr": ""
+      },
+      "scope": "Actual original tiny source-copy build, test, signed manifest/context/hash verification and harmless child. Fixed public teaching signer is not independent trust, real CI hardening, full transitive SBOM, SLSA level, vendor assurance or release approval by a person."
+    },
+    "metrics": {
+      "status": "passed",
+      "evidence_kind": "original generated metrics and closure eligibility model",
+      "inputs": [
+        {
+          "id": "0",
+          "state": "pass"
+        },
+        {
+          "id": "1",
+          "state": "pass"
+        },
+        {
+          "id": "2",
+          "state": "pass"
+        },
+        {
+          "id": "3",
+          "state": "fail"
+        },
+        {
+          "id": "4",
+          "state": "blocked"
+        },
+        {
+          "id": "5",
+          "state": "error"
+        }
+      ],
+      "metrics": {
+        "attempted": 6,
+        "valid_evaluations": 4,
+        "passed": 3,
+        "failed": 1,
+        "blocked": 1,
+        "errors": 1,
+        "pass_fraction_among_valid": 0.75,
+        "valid_fraction_among_attempted": 0.6666666666666666,
+        "scope": "Original generated evaluations; no organizational effectiveness or learner outcome."
+      },
+      "closure_cases": {
+        "current_exception": "time-bounded accepted exception; open issue",
+        "expired_exception": "open; missing retest/review evidence",
+        "missing_positive": "open; missing retest/review evidence",
+        "missing_reviewer": "open; missing retest/review evidence",
+        "complete_generated_record": "eligible for reviewed closure in model"
+      },
+      "scope": "Arithmetic and evidence-field eligibility only. All reviewer facts are generated: no independent reviewer/audit, verified organizational control effectiveness, accepted legal exception or actual issue closure."
+    }
+  },
+  "unexecuted": [
+    "Native Windows/AD/SQL Server/SQLCLR/linked servers, directory delegation/trust/forest and kiosk policies.",
+    "Remote Ansible, Artifactory API, native provisioning/federation/logout/refresh propagation and production PKI.",
+    "Production recovery/facility/IdP dependencies, independently held custody/signing keys, supplier/human audit and organizational effectiveness.",
+    "Current real browsers/devices/physical print, independent immediate/delayed learner trials and complete exam coverage."
+  ],
+  "cleanup": "Owned agent/KDC/HTTP children and sockets closed, threads joined, cache destroyed, SQLite connections closed and own configuration restored. Public generated artifacts/evidence retained. No global service/policy/installation or external target modified.",
+  "artifact_files": {
+    "artifacts/ansible.cfg": {
+      "bytes": 64,
+      "sha256": "8e2d3d7d61af75a10513f8e39c347632500c8c7284be0aedd12728ca1aca528a"
+    },
+    "artifacts/artifact-manifest.json": {
+      "bytes": 143,
+      "sha256": "fe201b97f69ae7b8b5b3b264724d8a3339029aa637157113dcc8e4c74aa84f41"
+    },
+    "artifacts/changed.so": {
+      "bytes": 15127,
+      "sha256": "8be61f78df43c5c2a413286bb7d96e0e77aca52c620eaaae583fff5deec85886"
+    },
+    "artifacts/managed-marker.txt": {
+      "bytes": 19,
+      "sha256": "a9ccf268e00c6351e39f0e02406ca170c931632373644f764771a120261eedc3"
+    },
+    "artifacts/marker.so": {
+      "bytes": 15120,
+      "sha256": "13b9b85e064007d8a4e52cdba6698b5b364975d8c0e919eab85c077a8f7e9211"
+    },
+    "artifacts/owned.yml": {
+      "bytes": 316,
+      "sha256": "34e5be1e15297081e97deff1f85e658e0b430111fa0cd8d2391ab0c00327cefd"
+    },
+    "assurance/assurance-inputs.json": {
+      "bytes": 417,
+      "sha256": "7206c7bce721c5b05c3fb6a5b9cd9ebb67fd83ec765cad42c09cb99fcdcff2fa"
+    },
+    "governance/assets.db": {
+      "bytes": 12288,
+      "sha256": "bf2317a709ab55301d78e9cb6698ad3464f28f6d2c9876a615b5bcb7c4e1c4a7"
+    },
+    "governance/governance-run.json": {
+      "bytes": 1794,
+      "sha256": "338d64e77c95570ac2b72517e2a7f3b2c5cacfc9d1f58790c9ef468001e3eb3f"
+    },
+    "identity/PUBLIC-TEACHING-assertion.txt": {
+      "bytes": 380,
+      "sha256": "fd36e5df7462611a071cc5da334dbff7b6e8c0949a2d2171c87f57fb9494f454"
+    },
+    "identity/identity-run.json": {
+      "bytes": 2455,
+      "sha256": "b778ff742eca58b69f672d7651a15e7ecc800b8901ec763098cb7af72db5ffad"
+    },
+    "identity/identity.db": {
+      "bytes": 28672,
+      "sha256": "4cc8b57299c7a84c30ac4a6032b0ea9d4e8a2d996b2b5dbeca17def490356ab9"
+    },
+    "incident/journal.json": {
+      "bytes": 1294,
+      "sha256": "643f5ad8f94f90dd8df1516dbbb9a358b49e043cf17fde8f948380ef5415bd9c"
+    },
+    "incident/owned-config.json": {
+      "bytes": 15,
+      "sha256": "e1eb2a80eff9aba32198e31cab75df72d49989d6139af0e5e1c7cfdc4fd05978"
+    },
+    "kerberos/daemon-output.txt": {
+      "bytes": 21,
+      "sha256": "24fc9b9a1ca2429f8c12677ef57b21f2d9e1e94c2953591f17dd4e3c8a130dc6"
+    },
+    "kerberos/kdc.conf": {
+      "bytes": 718,
+      "sha256": "32ea872c29656bbbbb7efe5d42b097554904c240c1f3f350bc8770b02a06b30e"
+    },
+    "kerberos/kdc.log": {
+      "bytes": 4318,
+      "sha256": "af87b0fac1715ef9b096a42c6a495ca8e82d3713d08f9b635c3140571f2e1071"
+    },
+    "kerberos/kdc.pid": {
+      "bytes": 3,
+      "sha256": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60"
+    },
+    "kerberos/krb5.conf": {
+      "bytes": 196,
+      "sha256": "f1846368761965d14776c96415c069af69bb15645b78a01b963bbc505f8faeac"
+    },
+    "kerberos/new.keytab": {
+      "bytes": 150,
+      "sha256": "ae52c726bdbce3942640c15dafd37eec32d68bc676de87847af8438b0d76b708"
+    },
+    "kerberos/old.keytab": {
+      "bytes": 150,
+      "sha256": "b7b9091b585c545e744423f75087a110db85a6d18768866ba0e5ff783269184d"
+    },
+    "kerberos/principal": {
+      "bytes": 8192,
+      "sha256": "1a94effa70e5fcef8557df489653490d6b7778fda6dff7db0a4c7e544b86a155"
+    },
+    "kerberos/principal.kadm5": {
+      "bytes": 8192,
+      "sha256": "da566ba8da84c5e805f0f9a1312cd854a992b7910ea051a86fa1b0d129a1b822"
+    },
+    "kerberos/principal.kadm5.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kerberos/principal.ok": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kerberos/stash": {
+      "bytes": 81,
+      "sha256": "ca7436316ac34c59d944174e9610289ed616e3dbf241212adab25a89710196d8"
+    },
+    "keys/PUBLIC-TEACHING-keys.json": {
+      "bytes": 147,
+      "sha256": "c4d885482c694ce42df97dc5da8e9332b207a6e738efa8d5887b4dfa01c0dd42"
+    },
+    "keys/new-envelope.json": {
+      "bytes": 207,
+      "sha256": "93e5c8756fdf8fca6e863b17d9f73dd14f51e34c46db9c822e5a90e7bff8702e"
+    },
+    "keys/old-envelope.json": {
+      "bytes": 207,
+      "sha256": "027b9bb4d0a33be450ddc899ba7398a8d790793e3f0343f4dae25db02412dfc3"
+    },
+    "recovery/fresh.enc": {
+      "bytes": 16400,
+      "sha256": "ee960d6bc69ed2b8d8533ad9325f8a997b214aa1ebabe20cf171b891597d5f4f"
+    },
+    "recovery/fresh.manifest.json": {
+      "bytes": 301,
+      "sha256": "576d31c5db8e55566f734b2d1bd0610da3f1f7bd35aa94f2079448044b1ab5d5"
+    },
+    "recovery/fresh.sig": {
+      "bytes": 64,
+      "sha256": "9f96d23c57dd6df07398f5c797d53c2e5b013c3b9d3dd6984fe0d8905d4a2ab5"
+    },
+    "recovery/fresh.sqlite": {
+      "bytes": 16384,
+      "sha256": "ca4c64a3f8603f2becd4738d90f3cfb96a39999a3642efce3397ce1a6261cdcc"
+    },
+    "recovery/original.sqlite": {
+      "bytes": 16384,
+      "sha256": "20d02630e0d2c5e13ff07136d662a3595f099c304c6fc5bf10faf60023b78ffb"
+    },
+    "recovery/restored-fresh.sqlite": {
+      "bytes": 16384,
+      "sha256": "ca4c64a3f8603f2becd4738d90f3cfb96a39999a3642efce3397ce1a6261cdcc"
+    },
+    "recovery/restored-stale.sqlite": {
+      "bytes": 16384,
+      "sha256": "314d8b38e846c30fb84559fdaa2ffc6b46a61849525954d98d5781b56544a679"
+    },
+    "recovery/stale-original.sqlite": {
+      "bytes": 16384,
+      "sha256": "474d9b7472b3767bf4140b97fe3398ba2bba16d9acb9db3658e314cd22a4733a"
+    },
+    "recovery/stale.enc": {
+      "bytes": 16400,
+      "sha256": "a957ac0a4cae2a9823d8271d3c0cadaa8d399f3bca6e42dc9c09bdfcc385df61"
+    },
+    "recovery/stale.manifest.json": {
+      "bytes": 301,
+      "sha256": "f6ba0e0f7b9c99420cd87401628f94fa775f053ce0b9a9b76b51a38df4919445"
+    },
+    "recovery/stale.sig": {
+      "bytes": 64,
+      "sha256": "ad82f3ea3eb6a1e2a36ae68e961dc72c13da0367fd34e3235d9e14e610202caf"
+    },
+    "recovery/stale.sqlite": {
+      "bytes": 16384,
+      "sha256": "314d8b38e846c30fb84559fdaa2ffc6b46a61849525954d98d5781b56544a679"
+    },
+    "release/changed-release.py": {
+      "bytes": 224,
+      "sha256": "bea30dd4f2b1e22f891ec9d497901549b132659a7d13f9579005cc872c38249a"
+    },
+    "release/release-manifest.json": {
+      "bytes": 326,
+      "sha256": "ab65961f46dd12a456ced7b73ceafd6cf1fa8905c778dba1087d906d3d42aa7d"
+    },
+    "release/release.py": {
+      "bytes": 205,
+      "sha256": "fe8a1cfc7c345589fdcb24cfe1cc5ef08c697c59746bcf4454da6dea27a97172"
+    },
+    "release/release.sig": {
+      "bytes": 64,
+      "sha256": "de1f49e2a59ba96eb10ff4da266327a102e55fb3652851b573a20ad1bc518ea6"
+    },
+    "ssh/agent-key.pub": {
+      "bytes": 102,
+      "sha256": "b90d436411d52000f449308e1d3ddad1584ca12a71931ef705ed00432bc79d51"
+    },
+    "ssh/allowed-signers": {
+      "bytes": 108,
+      "sha256": "a31e909251e2820663293da6265f03a5098bd61951c492f9df5d8c35b4f727da"
+    },
+    "ssh/changed.txt": {
+      "bytes": 26,
+      "sha256": "f3642d4a3e87912c6e3c700fcdedc557209f2d058958ae924bf745b5aa108c59"
+    },
+    "ssh/message.txt": {
+      "bytes": 26,
+      "sha256": "ab7549708dac70ee41cf2249139c47657fa69918f1f094abde41ffdb86aa7aae"
+    },
+    "ssh/message.txt.sig": {
+      "bytes": 302,
+      "sha256": "68131515345186f0efe174d2129398135a20cd4c9e2de1fde636ef38cf8775ec"
+    },
+    "tls/authorized-key.pem": {
+      "bytes": 241,
+      "sha256": "e0ed790fbcd58bbefe7bb0dae05490e82a430d6c71fca217f9f244af031fabfb"
+    },
+    "tls/authorized.pem": {
+      "bytes": 493,
+      "sha256": "9e8f4d3f0fc05cc0012bf68c23f162d8b9d863fb2c3262c9db7f41f1c4e5eb57"
+    },
+    "tls/server-key.pem": {
+      "bytes": 241,
+      "sha256": "191e5277a823d722cea3660498ac3ff6bf1a3bf1fff2a68e59ffe4e19f740760"
+    },
+    "tls/server.pem": {
+      "bytes": 509,
+      "sha256": "d004a4b1968d557421d68f3082268ab3f3f2a14efe2298f4df1f26d2a32ce871"
+    },
+    "tls/teaching-ca-key.pem": {
+      "bytes": 241,
+      "sha256": "309b8947325ad93d0c487c78fcb2ae93696092d11c2f9c8ac652e463909a3e21"
+    },
+    "tls/teaching-ca.pem": {
+      "bytes": 477,
+      "sha256": "6cbe5bf5056413d2301a219c6dd2fd73e0aa2d69f76e39dfec12d5d3cf3cc3c0"
+    },
+    "tls/unentitled-key.pem": {
+      "bytes": 241,
+      "sha256": "74d8531e500e2ef5695915ded95bbab8aae90c297d37b2a4cccfad1854fb74d7"
+    },
+    "tls/unentitled.pem": {
+      "bytes": 493,
+      "sha256": "7c3f41c205af0f6167d9d32fbd2d425cff4fee69d467b43014d52529f640ed76"
+    },
+    "tls/wrong-ca-key.pem": {
+      "bytes": 241,
+      "sha256": "5d3146c10a4d116a3d457c46121550b27c7e5575f6a46987a38f89b7ddd9f14a"
+    },
+    "tls/wrong-ca.pem": {
+      "bytes": 465,
+      "sha256": "a0954f1427cc91e2fc78787323d65a2d450d5bdc0e0aa9c40d3d2811ffcccc63"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "@timestamp": "2026-10-05T16:00:04.100000+00:00",
+    "event": {
+      "module": "zeek"
+    },
+    "zeek": {
+      "uid": "CZXA8I18chqWRdTmH6"
+    },
+    "source": {
+      "ip": "198.51.100.10",
+      "port": 40001
+    },
+    "destination": {
+      "ip": "198.51.100.20",
+      "port": 80
+    },
+    "http": {
+      "response": {
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "@timestamp": "2026-10-05T16:00:17.100000+00:00",
+    "event": {
+      "module": "zeek"
+    },
+    "zeek": {
+      "uid": "C06SXm36WnJiAWCI3d"
+    },
+    "source": {
+      "ip": "198.51.100.10",
+      "port": 40002
+    },
+    "destination": {
+      "ip": "198.51.100.20",
+      "port": 80
+    },
+    "http": {
+      "response": {
+        "status_code": 403
+      }
+    }
+  }
+]

@@ -1,0 +1,1 @@
+{"artifact_sha256":"fe8a1cfc7c345589fdcb24cfe1cc5ef08c697c59746bcf4454da6dea27a97172","build_context":"owned-copy-v1","dependency_inventory":["Python standard library (runtime not bundled)"],"source_sha256":"fe8a1cfc7c345589fdcb24cfe1cc5ef08c697c59746bcf4454da6dea27a97172","supplier":"owned-teaching-source","tests":"passed"}

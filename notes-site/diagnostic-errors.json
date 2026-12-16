@@ -1,0 +1,1478 @@
+{
+  "schema": 1,
+  "reviewed": "2026-10-27",
+  "records": [
+    {
+      "category": "Kerberos",
+      "symptom": "KRB_AP_ERR_SKEW",
+      "hypothesis": "Clock difference exceeds Kerberos tolerance",
+      "check": "Compare client, domain controller and target time and time zone",
+      "fallback": "Correct authorized host time; retry only after synchronization",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "KDC_ERR_PREAUTH_FAILED",
+      "hypothesis": "Key/password wrong or unsupported preauth",
+      "check": "Check principal realm, exact identity and key type",
+      "fallback": "Use native klist/logon test to isolate credential validity",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "KDC_ERR_C_PRINCIPAL_UNKNOWN",
+      "hypothesis": "Unknown client principal or mismatched realm",
+      "check": "Verify UPN/sAMAccountName, realm and domain DNS",
+      "fallback": "Resolve identity by LDAP before re-request",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "KDC_ERR_S_PRINCIPAL_UNKNOWN",
+      "hypothesis": "Missing or incorrectly registered SPN",
+      "check": "Compare requested service SPN with setspn -Q output",
+      "fallback": "Use correct service hostname; do not fabricate SPNs",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "KRB_AP_ERR_MODIFIED",
+      "hypothesis": "Ticket cannot be decrypted by target service",
+      "check": "Inspect duplicate SPNs, service identity and key rollover",
+      "fallback": "Use setspn -X / account owner to resolve",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "KDC_ERR_ETYPE_NOSUPP",
+      "hypothesis": "Requested encryption not supported",
+      "check": "Check account-supported encryption and tool version",
+      "fallback": "Let KDC negotiate compatible encryption where possible",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "KRB_AP_ERR_BAD_INTEGRITY",
+      "hypothesis": "Wrong service key or malformed ticket",
+      "check": "Reconfirm target SPN and ticket source; inspect KDC logs",
+      "fallback": "Freshly request a legitimate ticket instead of reusing stale cache",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "KDC_ERR_CLIENT_REVOKED",
+      "hypothesis": "Account disabled, locked or restricted",
+      "check": "Check directory account status with authorized queries",
+      "fallback": "Resolve account policy or use a valid assigned identity",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "Clock skew / ticket not yet valid",
+      "hypothesis": "Timestamp outside accepted range",
+      "check": "Inspect klist ticket start/end and time source",
+      "fallback": "Correct UTC/time configuration before retry",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "No credentials in ccache",
+      "hypothesis": "Cache path not set or different account context",
+      "check": "Check KRB5CCNAME and file ownership/permissions",
+      "fallback": "Explicitly point tool to authorized cache; klist on Windows",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "TGS requested but no service access",
+      "hypothesis": "Authentication and authorization are different",
+      "check": "Confirm service SPN, accepting listener and group rights",
+      "fallback": "Use native client to separate service ACL from ticket validity",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "Kerberos",
+      "symptom": "Kerberoast hash format rejected",
+      "hypothesis": "Hash enctype/hashcat mode mismatch",
+      "check": "Inspect leading $krb5tgs$ tag and selected cracking mode",
+      "fallback": "Match etype mode; do not edit cipher bytes",
+      "url": "kerberos-workflows.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "STATUS_LOGON_FAILURE",
+      "hypothesis": "Username/password/domain mismatch",
+      "check": "Validate principal, password, domain vs local account",
+      "fallback": "Windows net use / SMB event logs where authorized",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "STATUS_ACCESS_DENIED",
+      "hypothesis": "Authentication succeeded but requested resource denied",
+      "check": "Check share and filesystem ACL separately",
+      "fallback": "Native net use, icacls and whoami /groups",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "STATUS_BAD_NETWORK_NAME",
+      "hypothesis": "Share does not exist",
+      "check": "Enumerate share names if authorized",
+      "fallback": "Use net view or Get-SmbShare on server",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "STATUS_OBJECT_NAME_NOT_FOUND",
+      "hypothesis": "Requested path missing",
+      "check": "Validate share root, capitalization and path",
+      "fallback": "Dir target path via native Windows client",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "STATUS_ACCOUNT_LOCKED_OUT",
+      "hypothesis": "Account locked by policy",
+      "check": "Stop repeated attempts; inspect account state",
+      "fallback": "Escalate to lab owner/reset workflow; never brute-force",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "STATUS_NOT_SUPPORTED",
+      "hypothesis": "Server or client dialect/feature mismatch",
+      "check": "Check SMB dialect and signing requirement",
+      "fallback": "Use a current client; inspect server configuration",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "RPC_S_SERVER_UNAVAILABLE",
+      "hypothesis": "Endpoint or transport blocked/unavailable",
+      "check": "Check endpoint mapper TCP 135 and target firewall",
+      "fallback": "Test named-pipe vs TCP endpoints where documented",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "NT_STATUS_IO_TIMEOUT",
+      "hypothesis": "Packet path broken or server unresponsive",
+      "check": "Check network route, port and session state",
+      "fallback": "Native Test-NetConnection plus tcpdump on Kali",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "SMB signing required",
+      "hypothesis": "Relay workflow cannot be assumed viable",
+      "check": "Inspect negotiated signing flags on a permitted system",
+      "fallback": "Treat signing as protection; use authenticated methods",
+      "url": "services.html"
+    },
+    {
+      "category": "SMB / RPC",
+      "symptom": "SMB STATUS_MORE_PROCESSING_REQUIRED",
+      "hypothesis": "Authentication handshake incomplete",
+      "check": "Capture complete SMB negotiate/auth status safely",
+      "fallback": "Use supported client; avoid interpreting as a password failure",
+      "url": "services.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "LDAP 49 invalidCredentials",
+      "hypothesis": "Identity, password or bind format incorrect",
+      "check": "Inspect LDAP diagnostic subcode and bind DN/UPN",
+      "fallback": "Use Get-ADUser in RSAT when present",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "LDAP 50 insufficientAccessRights",
+      "hypothesis": "Account lacks operation rights",
+      "check": "Inspect effective rights and object ACL",
+      "fallback": "Perform permitted read-only enumeration instead",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "LDAP 32 noSuchObject",
+      "hypothesis": "Bad search base distinguished name",
+      "check": "Check rootDSE defaultNamingContext",
+      "fallback": "Resolve valid DN before querying",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "LDAP 81 serverDown",
+      "hypothesis": "DNS/TLS/network connection failure",
+      "check": "Check 389/636 reachability, CA trust, LDAP URI",
+      "fallback": "Resolve hostname to DC and verify TLS",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "LDAP strongerAuthRequired",
+      "hypothesis": "Simple bind must use TLS/signing",
+      "check": "Check LDAP signing and channel binding configuration",
+      "fallback": "Use LDAPS with trusted CA or integrated bind",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "LDAP referral",
+      "hypothesis": "Partition/forest location differs",
+      "check": "Inspect returned referral host and naming context",
+      "fallback": "Target correct DC/naming context explicitly",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "No domain controller found",
+      "hypothesis": "DNS SRV lookup or routing failure",
+      "check": "Resolve _ldap._tcp.dc._msdcs DNS SRV records",
+      "fallback": "Windows nltest /dsgetdc and ipconfig /all",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "ADCS CERTSRV_E_TEMPLATE_DENIED",
+      "hypothesis": "Enrollment permission/template restrictions",
+      "check": "Check template visibility, EKUs and enrollment ACL",
+      "fallback": "Use certutil -template or CA admin guidance",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "PKINIT KDC_ERR_PADATA_TYPE_NOSUPP",
+      "hypothesis": "DC lacks needed certificate or auth configuration",
+      "check": "Check environment supports certificate logon",
+      "fallback": "Use supported password/Kerberos route instead",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "LDAP / AD",
+      "symptom": "LDAP server requires channel binding",
+      "hypothesis": "Extended protection enforces TLS channel binding",
+      "check": "Check bind type and TLS negotiation",
+      "fallback": "Native AD PowerShell with appropriate enterprise config",
+      "url": "identity-workflows.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "WinRM HTTP 401",
+      "hypothesis": "Missing or rejected credentials",
+      "check": "Check WinRM authentication schemes and listener",
+      "fallback": "Test-WSMan then negotiate assigned identity",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "WinRM HTTP 403",
+      "hypothesis": "Authenticated but remote access denied",
+      "check": "Check Remote Management Users membership and endpoint ACL",
+      "fallback": "Invoke-Command -ComputerName after rights verified",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "WinRM Connection refused",
+      "hypothesis": "Service/listener or port blocked",
+      "check": "Test 5985/5986 and WinRM configuration",
+      "fallback": "Test-NetConnection; winrm enumerate winrm/config/listener",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "WinRM certificate error",
+      "hypothesis": "TLS identity or trust mismatch",
+      "check": "Inspect subject/SAN and issuing CA",
+      "fallback": "Correct certificate trust rather than disabling validation",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "Evil-WinRM shell closes immediately",
+      "hypothesis": "Endpoint policy or session limitations",
+      "check": "Inspect remote shell quotas and login events",
+      "fallback": "Try native Enter-PSSession if permitted",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "RDP NLA authentication failed",
+      "hypothesis": "CredSSP/NLA policy or credential mismatch",
+      "check": "Check domain context and RDP security settings",
+      "fallback": "Use mstsc with expected account and DNS name",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "RDP account not allowed",
+      "hypothesis": "Lacks Remote Desktop Users/right to log on",
+      "check": "Check local policy and user-right assignments",
+      "fallback": "Verify through local admin; do not bypass policy",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "WinRM / RDP",
+      "symptom": "RDP black screen",
+      "hypothesis": "Session state, display, profile or resource issue",
+      "check": "Check remote Event Viewer and session state",
+      "fallback": "Reconnect controlled session after profile checks",
+      "url": "evil-winrm.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Destination host unreachable",
+      "hypothesis": "Routing or gateway failure",
+      "check": "ip route get destination and traceroute with context",
+      "fallback": "ipconfig /all; route print on Windows",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Connection refused",
+      "hypothesis": "Port reachable but no listener or explicit reject",
+      "check": "Check TCP handshake and service listener",
+      "fallback": "ss -lntp / Get-NetTCPConnection",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Connection timed out",
+      "hypothesis": "Packet drops, routing or filtering",
+      "check": "Check VPN route, firewall and transport",
+      "fallback": "Use tcpdump only where permitted; compare other ports",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Host resolves to wrong IP",
+      "hypothesis": "DNS split-horizon or stale mapping",
+      "check": "Compare getent hosts, dig and hosts file",
+      "fallback": "Resolve via authorized DNS server; nslookup on Windows",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "DNS SERVFAIL",
+      "hypothesis": "Resolver upstream or authoritative failure",
+      "check": "Use dig +trace only as needed within scope",
+      "fallback": "Switch to known assigned resolver, not random public DNS",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "No route to host after VPN connect",
+      "hypothesis": "Missing tunnel routes or overlapping subnet",
+      "check": "Inspect ip addr, ip route, tun interface",
+      "fallback": "Correct VPN configuration instead of forwarding blindly",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "OpenVPN TLS handshake fails",
+      "hypothesis": "Wrong cert/profile, reachability or time",
+      "check": "Review OpenVPN client logs and peer certificate dates",
+      "fallback": "Re-download correct assigned profile",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Socket bind Address already in use",
+      "hypothesis": "Local port owned by another process",
+      "check": "ss -lntp or Get-NetTCPConnection and process identity",
+      "fallback": "Pick free authorized port; do not kill unidentified process",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Connection reset by peer",
+      "hypothesis": "Remote closed established session",
+      "check": "Compare application log, MTU and firewall",
+      "fallback": "Reproduce with simple benign request then adapt client",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "MTU blackhole / large packets fail",
+      "hypothesis": "Path MTU or fragmentation issue",
+      "check": "Compare small and large ICMP/TCP behavior within scope",
+      "fallback": "Fix MTU/MSS on owned endpoint",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Proxy connection refused",
+      "hypothesis": "Proxy listener missing or wrong address",
+      "check": "Inspect SOCKS/local proxy listener and target route",
+      "fallback": "Test proxy with benign HTTP request first",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Network / VPN",
+      "symptom": "Proxychains DNS resolution fails",
+      "hypothesis": "Resolver handling inconsistent",
+      "check": "Check proxy_dns config and whether app uses UDP",
+      "fallback": "Use explicit host/IP and supported proxy-aware client",
+      "url": "pivoting.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "HTTP 400 Bad Request",
+      "hypothesis": "Malformed request, headers or content length",
+      "check": "Compare minimal request with browser request",
+      "fallback": "Validate encoding and body before testing payload",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "HTTP 401 Unauthorized",
+      "hypothesis": "Credentials missing or challenge scheme",
+      "check": "Inspect WWW-Authenticate header",
+      "fallback": "Use browser DevTools or curl -I; distinguish auth vs ACL",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "HTTP 403 Forbidden",
+      "hypothesis": "Route accessible but access denied",
+      "check": "Inspect role, host header, CSRF and filesystem ACL",
+      "fallback": "Use assigned role and authorized endpoint",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "HTTP 404 Not Found",
+      "hypothesis": "Resource path/virtual host incorrect",
+      "check": "Check effective Host header and case-sensitive path",
+      "fallback": "Reconfirm virtual host and base path",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "HTTP 405 Method Not Allowed",
+      "hypothesis": "Endpoint rejects verb",
+      "check": "Inspect Allow header",
+      "fallback": "Use documented method; do not assume GET/POST",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "HTTP 429 Too Many Requests",
+      "hypothesis": "Rate limit active",
+      "check": "Inspect Retry-After and test scope rules",
+      "fallback": "Throttle and stop noisy scans",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "HTTP 500 Internal Server Error",
+      "hypothesis": "Application/runtime error",
+      "check": "Check app logs if authorized, compare minimal request",
+      "fallback": "Avoid interpreting 500 as successful exploitation",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "TLS certificate verify failed",
+      "hypothesis": "CA, expiry, hostname or trust chain issue",
+      "check": "Inspect openssl s_client -showcerts and SAN",
+      "fallback": "Install trusted CA on owned client instead of disabling validation",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "TLS wrong version number",
+      "hypothesis": "Plain HTTP used on HTTPS port or proxy mismatch",
+      "check": "Verify protocol and service port",
+      "fallback": "Match scheme and TLS settings",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "TLS handshake failure",
+      "hypothesis": "Cipher/versions/client cert mismatch",
+      "check": "Inspect negotiated versions and server logs",
+      "fallback": "Use supported client version or assigned cert",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "SQL login failed",
+      "hypothesis": "DB user/realm/instance mismatch",
+      "check": "Check target SQL instance and auth scheme",
+      "fallback": "Test native sqlcmd/mysql/psql only with assigned creds",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "SQL syntax error",
+      "hypothesis": "Dialect or quoting mismatch",
+      "check": "Identify database engine and parameterization",
+      "fallback": "Use minimal read-only query to confirm dialect",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Web / TLS",
+      "symptom": "JSON parse error",
+      "hypothesis": "Invalid content type or truncated response",
+      "check": "Inspect raw status/content length, encoding",
+      "fallback": "Validate response framing before parsing",
+      "url": "web-manual.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "ModuleNotFoundError",
+      "hypothesis": "Wrong Python environment or missing dependency",
+      "check": "python -c import path; inspect venv and requirements",
+      "fallback": "Use isolated venv and reviewed packages",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "externally-managed-environment",
+      "hypothesis": "Kali PEP 668 prohibits system pip modification",
+      "check": "Check python3 -m pip --version and distro Python",
+      "fallback": "Use python3 -m venv or pipx for CLI apps",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "SyntaxError with print statement",
+      "hypothesis": "Python 2 syntax in old PoC",
+      "check": "Check first line and version requirements",
+      "fallback": "Port deliberately using 2to3 as review aid, not blind conversion",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "bytes-like object is required",
+      "hypothesis": "Python 3 str/bytes boundary",
+      "check": "Inspect socket send/recv and encodings",
+      "fallback": "Encode/decode at explicit boundary",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "undefined reference to symbol",
+      "hypothesis": "Missing linker library or bad link order",
+      "check": "Review -l flags and symbol provider with nm",
+      "fallback": "Append required library after object files",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "fatal error header not found",
+      "hypothesis": "Development header missing or wrong include path",
+      "check": "Check pkg-config --cflags and package dev files",
+      "fallback": "Install appropriate -dev package after review",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "GLIBC_2.xx not found",
+      "hypothesis": "Binary expects newer glibc",
+      "check": "readelf -V / objdump -T without execution",
+      "fallback": "Rebuild against compatible target sysroot/container",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "GLIBCXX_x.x.x not found",
+      "hypothesis": "libstdc++ ABI mismatch",
+      "check": "strings or readelf on required runtime library",
+      "fallback": "Build with compatible libstdc++ toolchain",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "wrong ELF class",
+      "hypothesis": "32 vs 64-bit mismatch",
+      "check": "file binary and dependent libraries",
+      "fallback": "Select matching architecture and multilib",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Exec format error",
+      "hypothesis": "Wrong OS/arch binary",
+      "check": "file, readelf -h, uname -m",
+      "fallback": "Build for target ABI",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "No such file despite file existing",
+      "hypothesis": "ELF PT_INTERP dynamic loader missing",
+      "check": "readelf -l and inspect interpreter path",
+      "fallback": "Install compatible loader/runtime; avoid untrusted ldd",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "BadImageFormatException",
+      "hypothesis": ".NET bitness, native dependency or wrong runtime",
+      "check": "Inspect PE architecture and framework requirements",
+      "fallback": "Target correct .NET runtime and platform",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Could not load assembly",
+      "hypothesis": "Missing .NET dependency or binding mismatch",
+      "check": "Inspect DLL search path and assembly version",
+      "fallback": "Bundle supported dependency; verify native imports",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "UnsupportedClassVersionError",
+      "hypothesis": "JVM older than class file",
+      "check": "javap -verbose; java -version",
+      "fallback": "Use supported JDK or compile --release",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Go build constraints exclude all Go files",
+      "hypothesis": "GOOS/GOARCH tags mismatch",
+      "check": "go env GOOS GOARCH; inspect //go:build",
+      "fallback": "Choose intended target and tags explicitly",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Go cgo enabled cross-compile fails",
+      "hypothesis": "Target C compiler missing",
+      "check": "Check CGO_ENABLED and CC",
+      "fallback": "Set correct cross compiler or disable CGO if source permits",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Rust linker cc not found",
+      "hypothesis": "C toolchain missing for target",
+      "check": "cargo -vV and target toolchain info",
+      "fallback": "Install linker/toolchain for authorized target",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Cargo failed to select version",
+      "hypothesis": "Dependency lock mismatch or offline crate missing",
+      "check": "cargo metadata; Cargo.lock",
+      "fallback": "Use pinned source with --locked and reviewed dependencies",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Shell bad interpreter /bin/bash^M",
+      "hypothesis": "CRLF line endings",
+      "check": "file and sed -n l file",
+      "fallback": "Convert CRLF after inspecting file",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Permission denied on script",
+      "hypothesis": "Executable bit or directory ACL missing",
+      "check": "ls -l / getfacl and interpreter availability",
+      "fallback": "Invoke interpreter explicitly or adjust owned file mode",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "PowerShell script not recognized",
+      "hypothesis": "Script not invoked by relative path",
+      "check": "Get-Command; Get-Location",
+      "fallback": "Use .\\script.ps1 or absolute path",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "PowerShell function unavailable",
+      "hypothesis": "Dot-sourcing/module scope mismatch",
+      "check": "Get-Command -Name function; Get-Module",
+      "fallback": "Dot-source reviewed .ps1 or Import-Module .psm1",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "PowerShell script execution disabled",
+      "hypothesis": "Execution policy or constrained language",
+      "check": "Get-ExecutionPolicy -List; $ExecutionContext.SessionState.LanguageMode",
+      "fallback": "Use permitted signed/script workflow; do not assume bypass is safe",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Python / build",
+      "symptom": "Native Windows error 193",
+      "hypothesis": "Invalid executable architecture or format",
+      "check": "Get-Item, dumpbin or PE header inspection",
+      "fallback": "Build correct PE and target runtime",
+      "url": "poc-build-hub.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "sudo: a password is required",
+      "hypothesis": "sudoers doesn't allow passwordless invocation",
+      "check": "sudo -l and verify account context",
+      "fallback": "Use explicitly authorized credential; no blind guessing",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "sudo: command not found",
+      "hypothesis": "PATH/minimal container lacks sudo",
+      "check": "command -v sudo; id",
+      "fallback": "Use existing account privileges and supported escalation route",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "SUID binary not changing EUID",
+      "hypothesis": "Program drops privileges or mount nosuid",
+      "check": "id, stat mode, findmnt options",
+      "fallback": "Inspect actual effective UID and execution policy",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "Systemd service start failed",
+      "hypothesis": "Wrong ExecStart, permissions or dependencies",
+      "check": "systemctl status and journalctl -u service",
+      "fallback": "Validate unit file and service account before restart",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "Windows Access is denied on service",
+      "hypothesis": "Service ACL or token lacks requested right",
+      "check": "sc.exe sdshow and whoami /priv",
+      "fallback": "Native Get-Acl; do not equate admin role with effective token",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "SeImpersonatePrivilege disabled",
+      "hypothesis": "Token privilege not enabled or absent",
+      "check": "whoami /priv and process token context",
+      "fallback": "Distinguish privilege assignment from usable token",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "DLL not found in ProcMon",
+      "hypothesis": "Search order or application manifest differs",
+      "check": "Filter ProcMon for NAME NOT FOUND, process & load path",
+      "fallback": "Check LoadLibrary call and app directory manually",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "DLL copied but no execution",
+      "hypothesis": "Loader doesn't use that path/bitness/export mismatch",
+      "check": "Inspect module load path, PE ABI and trigger",
+      "fallback": "Validate correct architecture, exports and rollback",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "Reverse shell no callback",
+      "hypothesis": "Wrong LHOST/LPORT or egress blocked",
+      "check": "Confirm listener, source route and target callback direction",
+      "fallback": "Test benign TCP reachability first",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "TTY breaks interactive commands",
+      "hypothesis": "Noninteractive PTY or shell is not terminal",
+      "check": "tty, stty -a, TERM, shell type",
+      "fallback": "Use permitted pty allocation or different shell",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "Permission denied writing temp file",
+      "hypothesis": "Directory ACL, mount or disk full",
+      "check": "id; df -h; stat directory; getfacl",
+      "fallback": "Use authorized writable directory rather than chmod globally",
+      "url": "privesc.html"
+    },
+    {
+      "category": "Privileges / shell",
+      "symptom": "Windows process exits 0xc000007b",
+      "hypothesis": "Bad image, incorrect bitness, mixed dependencies",
+      "check": "Inspect PE and required DLL bitness",
+      "fallback": "Use matching DLLs and supported runtime",
+      "url": "privesc.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SSH Permission denied (publickey)",
+      "hypothesis": "Password login disabled or wrong key/principal",
+      "check": "ssh -vvv with authorized identity; server auth policy",
+      "fallback": "Try assigned key and correct username; verify authorized_keys permissions",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SSH WARNING REMOTE HOST IDENTIFICATION HAS CHANGED",
+      "hypothesis": "Host key mismatch, reimage or interception risk",
+      "check": "Confirm new fingerprint through trusted channel",
+      "fallback": "Replace only specific known_hosts entry after verification",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SSH no matching host key type found",
+      "hypothesis": "Client/server algorithm policy mismatch",
+      "check": "Inspect offered algorithms from ssh -vvv",
+      "fallback": "Prefer supported server upgrade or deliberately reviewed client override",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SSH kex_exchange_identification",
+      "hypothesis": "Rate limit, TCP wrapper or early disconnect",
+      "check": "Check banner, network ACL and sshd logs",
+      "fallback": "Retry once after transport issue resolution",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SSH Too many authentication failures",
+      "hypothesis": "Client agent offers excess keys",
+      "check": "ssh -v; enumerate agent identities locally",
+      "fallback": "Specify expected key with IdentitiesOnly=yes",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SSH Bad owner or permissions on private key",
+      "hypothesis": "Local key readable by others",
+      "check": "stat key and containing directory",
+      "fallback": "chmod 600 on private key if owned",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "FTP 530 Login incorrect",
+      "hypothesis": "Credentials rejected",
+      "check": "Check username/auth policy and whether anonymous is enabled",
+      "fallback": "Use native ftp/lftp with authorized credentials",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "FTP 425 Can't open data connection",
+      "hypothesis": "Passive/active data port or NAT failure",
+      "check": "Compare PASV vs PORT negotiation and firewall",
+      "fallback": "Use passive transfer with authorized endpoint",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "NFS access denied by server",
+      "hypothesis": "Export restricted by IP, host or options",
+      "check": "showmount -e when allowed; inspect export restrictions",
+      "fallback": "Use a client in an authorized export subnet",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "NFS stale file handle",
+      "hypothesis": "File removed or export remounted",
+      "check": "Inspect mounts and export availability",
+      "fallback": "Unmount and remount safely in the lab",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SNMP timeout",
+      "hypothesis": "Wrong IP/UDP route/community or v3 security",
+      "check": "Confirm UDP 161 and negotiated version",
+      "fallback": "Use explicit known credentials/username; no guessing loops",
+      "url": "services.html"
+    },
+    {
+      "category": "SSH / FTP / NFS",
+      "symptom": "SNMP authorizationError",
+      "hypothesis": "View-based access or insufficient rights",
+      "check": "Check SNMPv3 security level and view",
+      "fallback": "Request permitted OIDs only; verify VACM with admin",
+      "url": "services.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "curl (60) SSL certificate problem",
+      "hypothesis": "CA chain or hostname invalid",
+      "check": "curl -v --head; inspect certificate chain",
+      "fallback": "Use trusted CA rather than globally disabling verification",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "curl (7) Failed to connect",
+      "hypothesis": "Wrong destination/port, refused route",
+      "check": "Inspect DNS, port and proxy settings",
+      "fallback": "Compare Test-NetConnection on Windows",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "curl (35) SSL connect error",
+      "hypothesis": "TLS protocol/cipher mismatch",
+      "check": "openssl s_client and peer error",
+      "fallback": "Use supported TLS version; inspect reverse proxy",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "scp Permission denied",
+      "hypothesis": "Remote path/identity lacks write permission",
+      "check": "ssh -v plus remote id and directory ACL",
+      "fallback": "Choose authorized writable directory, verify checksum",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "scp subsystem request failed",
+      "hypothesis": "SFTP subsystem unavailable on server",
+      "check": "Inspect sshd SFTP setting",
+      "fallback": "Use supported SCP protocol setting only when appropriate",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "HTTP file download 0 bytes",
+      "hypothesis": "Server wrong working directory or truncated body",
+      "check": "Compare status, Content-Length and checksum",
+      "fallback": "Use local python server with verified served path",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "Python http.server 404",
+      "hypothesis": "Request path not under server working directory",
+      "check": "Check pwd on serving host and requested URL",
+      "fallback": "Serve intended directory with -d and correct filename",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "PowerShell Invoke-WebRequest fails",
+      "hypothesis": "Proxy/TLS/version or authentication context",
+      "check": "Inspect exception.InnerException and URI",
+      "fallback": "Use BITS or certutil only when method and policy allow",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "BITS job stuck in queued",
+      "hypothesis": "BITS service/policy or session issue",
+      "check": "Get-BitsTransfer; service state and event logs",
+      "fallback": "Use documented foreground transfer fallback",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "Windows certutil download returns nonzero",
+      "hypothesis": "Proxy, certificate or destination ACL",
+      "check": "Record stdout/stderr and exit code",
+      "fallback": "Use Invoke-WebRequest with current user permissions",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "Windows Defender quarantines binary",
+      "hypothesis": "Security software blocks untrusted executable",
+      "check": "Review Defender Event Log and signature/detection",
+      "fallback": "Do not silently disable controls; use permitted native workflow",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "PowerShell CLM blocks Add-Type",
+      "hypothesis": "Constrained Language Mode or WDAC policy",
+      "check": "Check LanguageMode and AppLocker logs",
+      "fallback": "Use approved native cmdlets instead of trying to bypass policy",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "Executable starts then exits with no output",
+      "hypothesis": "Arguments, working dir or missing dependency",
+      "check": "Capture exit code and stderr, inspect PE/ELF libs",
+      "fallback": "Run benign diagnostic in correct working dir",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "Windows The system cannot find the path specified",
+      "hypothesis": "Incorrect working dir, quoting or drive mount",
+      "check": "Get-Location; Test-Path -LiteralPath; Resolve-Path",
+      "fallback": "Use fully qualified quoted paths",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Transfer / execution",
+      "symptom": "Linux Permission denied executing binary",
+      "hypothesis": "noexec mount, mode or DAC ACL",
+      "check": "file/stat/findmnt/getfacl on exact file",
+      "fallback": "Choose owned executable directory, don't remove system safeguards",
+      "url": "transfers.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "nxc: command not found",
+      "hypothesis": "Package/executable name mismatch",
+      "check": "command -v nxc netexec crackmapexec",
+      "fallback": "Inspect installed Kali package and PATH",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Impacket command not found",
+      "hypothesis": "getTGT.py vs impacket-getTGT wrapper naming differs",
+      "check": "command -v impacket-getTGT getTGT.py",
+      "fallback": "Compare installed distribution and upstream CLI help",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Impacket unrecognized arguments",
+      "hypothesis": "Installed version syntax differs",
+      "check": "Run selected subcommand -h locally",
+      "fallback": "Adapt exact syntax to installed version; verify no child automation",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Certipy unknown command",
+      "hypothesis": "CLI family/version syntax differs",
+      "check": "certipy-ad -h; local package owner",
+      "fallback": "Follow installed certipy-ad version's command list",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "NetExec module not found",
+      "hypothesis": "Module removed, unavailable or wrong protocol",
+      "check": "nxc smb -L and nxc smb -h if supported",
+      "fallback": "Use native SMB/LDAP read-only alternative",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Hashcat Token length exception",
+      "hypothesis": "Input format wrong, truncated hash, or mode incorrect",
+      "check": "Inspect complete hash delimiters and selected -m mode",
+      "fallback": "Validate known test-vector format before actual recovery",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Hashcat No devices found",
+      "hypothesis": "OpenCL/CUDA/driver runtime missing",
+      "check": "hashcat -I and driver health",
+      "fallback": "Use supported CPU backend or fix driver dependency",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "John No password hashes loaded",
+      "hypothesis": "Incorrect format, file/encoding or parser choice",
+      "check": "john --list=formats and inspect sample format",
+      "fallback": "Select matching --format and normalize safe input",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Nmap all ports filtered",
+      "hypothesis": "Firewall/routing/host state, not proof of no service",
+      "check": "Compare SYN/ACK and TCP connect with selected ports",
+      "fallback": "Check VPN interface and direct service client",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Nmap host seems down",
+      "hypothesis": "ICMP unavailable or host discovery suppressed",
+      "check": "Confirm route and authorized direct TCP test",
+      "fallback": "Use -Pn only with target scope and awareness of load",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Feroxbuster 403 on every path",
+      "hypothesis": "WAF or auth context blocks baseline",
+      "check": "Compare root and known public endpoint",
+      "fallback": "Fix authorization/cookies before expanding enumeration",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Autorecon UDP scan skipped",
+      "hypothesis": "Unprivileged SYN/UDP features require root",
+      "check": "Check effective UID, backend and plan",
+      "fallback": "Use documented sudo privileges for owned VM and manual fallback",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Burp certificate not trusted",
+      "hypothesis": "Proxy CA not installed in selected browser profile",
+      "check": "Check HTTPS proxy certificate chain",
+      "fallback": "Install trusted Burp CA in testing profile",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Burp intercepted request hangs",
+      "hypothesis": "Intercept enabled or upstream proxy unreachable",
+      "check": "Inspect intercept queue and browser proxy",
+      "fallback": "Forward known request or disable intercept in lab session",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "Hydra service protocol unsupported",
+      "hypothesis": "Wrong module/protocol or target mismatch",
+      "check": "Inspect local hydra help and actual service",
+      "fallback": "Stop guessing; use single authorized auth validation",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Tool CLI",
+      "symptom": "TLS handshake failure via proxychains",
+      "hypothesis": "Proxy scheme or resolver not compatible",
+      "check": "Check SOCKS listener and app proxy support",
+      "fallback": "Use explicit proxy-aware client with a benign request",
+      "url": "tool-readiness.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "gdb: not in executable format",
+      "hypothesis": "Wrong architecture/file format or corrupt file",
+      "check": "file binary; readelf -h if ELF",
+      "fallback": "Use correct debugger, matching binary and symbols",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "ptrace: Operation not permitted",
+      "hypothesis": "Yama ptrace_scope, UID or container restrictions",
+      "check": "cat /proc/sys/kernel/yama/ptrace_scope; id",
+      "fallback": "Debug only process owned under policy",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "Cannot access memory at address",
+      "hypothesis": "Invalid pointer, process unmapped page or ASLR",
+      "check": "info proc mappings; inspect crash register context",
+      "fallback": "Reproduce under controlled debugger without assuming exploitability",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "Segmentation fault (core dumped)",
+      "hypothesis": "Memory access fault; many root causes",
+      "check": "Capture stack trace, ASan if applicable",
+      "fallback": "Minimize input and compare known-good build",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "Illegal instruction",
+      "hypothesis": "CPU feature unsupported or architecture mismatch",
+      "check": "file binary; readelf -A; inspect CPU flags",
+      "fallback": "Recompile with target-compatible flags",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "Stack smashing detected",
+      "hypothesis": "Compiler canary detected corruption",
+      "check": "Inspect logs/backtrace and buffer bounds",
+      "fallback": "Repair C/C++ code, don't assume bypass needed",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "ASan heap-use-after-free",
+      "hypothesis": "Use-after-free in tested source",
+      "check": "Read ASan stack/alloc/free traces",
+      "fallback": "Reproduce with minimal safe test input and patch",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Debug / memory",
+      "symptom": "Windows STATUS_DLL_NOT_FOUND",
+      "hypothesis": "Required DLL not located in effective search path",
+      "check": "Inspect ProcMon and app manifest; known DLLs",
+      "fallback": "Install matched dependency/repair load path in owned lab",
+      "url": "poc-binary-card.html"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "ERROR_PRIVILEGE_NOT_HELD (1314)",
+      "hypothesis": "Caller token lacks a required privilege or API did not enable one it contains",
+      "check": "Check whoami /priv from the actual process; absent vs disabled; exact API requirement",
+      "fallback": "Use matching native capability or a permitted token with the assigned privilege",
+      "url": "windows-privilege-baselines.html#failure"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "ERROR_ACCESS_DENIED (5) despite listed privilege",
+      "hypothesis": "Privilege does not bypass every ACL, integrity level or PPL protection",
+      "check": "Check target object rights, privilege-aware API, integrity/UAC and effective identity",
+      "fallback": "Use read-only icacls or switch to a supported API with authorized credentials",
+      "url": "windows-privilege-baselines.html#failure"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "SeImpersonatePrivilege enabled but no elevated token",
+      "hypothesis": "No privileged client reached a useful endpoint or OS protections blocked route",
+      "check": "Confirm target OS build, service identity, legitimate client interaction and token type",
+      "fallback": "Choose documented Windows-native service permissions workflow, not random potato variants",
+      "url": "windows-privilege-baselines.html#SeImpersonatePrivilege"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "SeBackupPrivilege present but file access denied",
+      "hypothesis": "Ordinary copy did not request backup semantics or privilege unavailable in process",
+      "check": "Check whoami /priv and whether caller uses backup-aware API and appropriate handles",
+      "fallback": "Verify on a harmless designated lab file; do not assume ACL bypass in every program",
+      "url": "windows-privilege-baselines.html#SeBackupPrivilege"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "SeRestorePrivilege present but replacement denied",
+      "hypothesis": "Caller not using restore semantics or protected object restrictions",
+      "check": "Verify token enabled, target path, applicable restore API and consumer",
+      "fallback": "Use supported backup/restore test with rollback; avoid replacing system binaries",
+      "url": "windows-privilege-baselines.html#SeRestorePrivilege"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "whoami /priv missing SeDebug in admin shell",
+      "hypothesis": "Filtered UAC token or wrong logon/service context",
+      "check": "Compare whoami /all in original and intentionally elevated sessions",
+      "fallback": "Do not assume group Administrators in a token means SeDebug present",
+      "url": "windows-privilege-baselines.html#baselines"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "SeMachineAccountPrivilege but cannot create computer",
+      "hypothesis": "AD machine account quota exhausted, disabled, or insufficient object ACL",
+      "check": "Check domain, effective LDAP permissions and ms-DS-MachineAccountQuota",
+      "fallback": "Treat machine creation as conditional AD operation, not local escalation",
+      "url": "windows-privilege-baselines.html#SeMachineAccountPrivilege"
+    },
+    {
+      "category": "Windows privileges",
+      "symptom": "AdjustTokenPrivileges reports success but right stays unavailable",
+      "hypothesis": "ERROR_NOT_ALL_ASSIGNED or privilege absent from token",
+      "check": "Check GetLastError and original token list",
+      "fallback": "The API cannot add a new privilege; investigate legitimate logon context",
+      "url": "windows-privilege-baselines.html#failure"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "ERROR_PRIVILEGE_NOT_HELD (1314)",
+      "hypothesis": "Missing or disabled privilege, or wrong CreateProcess API",
+      "check": "Compare whoami /all privilege state, token type and API-specific rights",
+      "fallback": "Use authorized API supported by current token; do not fabricate privileges",
+      "url": "windows-token-effective-access.html#state-vs-rights"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "ERROR_LOGON_TYPE_NOT_GRANTED (1385)",
+      "hypothesis": "Account denied requested interactive/service/batch/network logon type",
+      "check": "Check effective allow and deny logon rights for the requested logon class",
+      "fallback": "Use authorized logon type/protocol; do not weaken security policy",
+      "url": "runascs-failure-matrix.html#error-codes"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Win32 1326 bad user name or password",
+      "hypothesis": "Incorrect domain qualifier, password or account lock",
+      "check": "Verify exact username/UPN and allowed authentication path",
+      "fallback": "Stop repeated guesses; confirm credential with owner",
+      "url": "runascs-failure-matrix.html#error-codes"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Win32 740 elevation required",
+      "hypothesis": "Application requests elevation and token is filtered",
+      "check": "Inspect whoami /all mandatory label and UAC context",
+      "fallback": "Use permitted elevated session; do not disable UAC globally",
+      "url": "runascs-failure-matrix.html#error-codes"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Privilege shown as Disabled",
+      "hypothesis": "Privilege exists but operation has not enabled it",
+      "check": "Check whether specific API enables the privilege and token adjust rights",
+      "fallback": "Use reviewed privilege-aware API; disabled is not absent",
+      "url": "windows-token-effective-access.html#state-vs-rights"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Privilege absent from whoami /priv",
+      "hypothesis": "Privilege not in current access token",
+      "check": "Verify current logon identity/groups and effective assigned user rights",
+      "fallback": "Change authorized account or session; AdjustTokenPrivileges cannot add it",
+      "url": "windows-token-effective-access.html#five-layers"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Administrator group Deny Only",
+      "hypothesis": "UAC token filtering",
+      "check": "Compare whoami /all, mandatory integrity level and session type",
+      "fallback": "Use a separately authorized elevated process if allowed",
+      "url": "windows-token-effective-access.html#state-vs-rights"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "SeBackupPrivilege access denied",
+      "hypothesis": "Ordinary file open used or privilege disabled",
+      "check": "Inspect backup semantics, enablement and target protection",
+      "fallback": "Validate backup-aware API on disposable lab file",
+      "url": "windows-privilege-playbooks.html#SeBackupPrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "SeRestorePrivilege write succeeds but no impact",
+      "hypothesis": "No elevated consumer or delayed trigger",
+      "check": "Inspect consuming service and file load behavior",
+      "fallback": "Avoid changes on actual protected objects; demonstrate with test fixture",
+      "url": "windows-privilege-playbooks.html#SeRestorePrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "SeImpersonatePrivilege with no privileged client",
+      "hypothesis": "No usable privileged authentication event",
+      "check": "Verify endpoint, service account, client identity and token level",
+      "fallback": "Return to another enumeration branch; privilege alone insufficient",
+      "url": "windows-privilege-playbooks.html#SeImpersonatePrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "CreateProcessAsUser 1314",
+      "hypothesis": "SeIncreaseQuota or SeAssignPrimaryToken missing for selected token",
+      "check": "Compare caller whoami /priv to Microsoft API prerequisites",
+      "fallback": "Use supported credentialed API where possible",
+      "url": "windows-privilege-playbooks.html#SeAssignPrimaryTokenPrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "CreateProcessWithTokenW 1314",
+      "hypothesis": "Caller lacks SeImpersonatePrivilege",
+      "check": "Check caller token privileges and supplied token rights",
+      "fallback": "Use authorized CreateProcessWithLogonW credentials path",
+      "url": "runascs-failure-matrix.html#selection"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Process open denied despite SeDebug",
+      "hypothesis": "Protected process, code integrity or handle rights",
+      "check": "Identify PPL/architecture and exact desired access",
+      "fallback": "Do not disable host protections; use allowed diagnostic path",
+      "url": "windows-privilege-playbooks.html#SeDebugPrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Ownership changed but writes still denied",
+      "hypothesis": "Owner change does not directly grant FILE_WRITE_DATA",
+      "check": "Inspect DACL/WRITE_DAC, mandatory label and file lock",
+      "fallback": "Evaluate permissions and only alter disposable lab ACL",
+      "url": "windows-privilege-playbooks.html#SeTakeOwnershipPrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Driver load blocked 577 or 1275",
+      "hypothesis": "Signing, HVCI or vulnerable-driver block list",
+      "check": "Inspect driver signer, architecture and code-integrity state",
+      "fallback": "Use approved signed driver or disposable VM, no bypass",
+      "url": "windows-privilege-playbooks.html#SeLoadDriverPrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "Volume FSCTL unsupported",
+      "hypothesis": "Filesystem/version does not implement operation",
+      "check": "Check filesystem type, API and access rights",
+      "fallback": "Choose supported read-only volume inspection",
+      "url": "windows-privilege-playbooks.html#SeManageVolumePrivilege"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "RunasCs child identity differs from expected",
+      "hypothesis": "UAC filtered token or logon 9 local/network identity distinction",
+      "check": "Compare parent/child whoami /all and network principal separately",
+      "fallback": "Use correct logon semantics without spoofing",
+      "url": "runascs-failure-matrix.html#logon-types"
+    },
+    {
+      "category": "Privilege & token APIs",
+      "symptom": "RunasCs no output after launch",
+      "hypothesis": "Child is detached, GUI/no console or timeout is zero",
+      "check": "Check -t, cmd quoting, child process/session and stdout path",
+      "fallback": "Use controlled bounded harmless diagnostic",
+      "url": "runascs-failure-matrix.html#error-codes"
+    },
+    {
+      "category": "Group Policy",
+      "symptom": "GPO has GenericWrite but no applied impact",
+      "hypothesis": "GPO not in target scope or only unrelated object editable",
+      "check": "Confirm object GUID, link, filtering, replication and RSOP",
+      "fallback": "Verify benign test policy after approved refresh",
+      "url": "gpo-control-workflow.html#scope-chain"
+    },
+    {
+      "category": "Group Policy",
+      "symptom": "GPO policy not applied (security filtering)",
+      "hypothesis": "Read/Apply Group Policy permission or WMI filter rejects target",
+      "check": "Get-GPPermission -All; gpresult RSOP",
+      "fallback": "Correct approved scope; no shortcut through target ACL",
+      "url": "gpo-control-workflow.html#gpo-failures"
+    },
+    {
+      "category": "Group Policy",
+      "symptom": "GPO SYSVOL access denied",
+      "hypothesis": "GPT filesystem ACL differs from GPC LDAP rights",
+      "check": "Read exact SYSVOL permissions for policy GUID",
+      "fallback": "Separate AD delegated rights from SYSVOL write rights",
+      "url": "gpo-control-workflow.html#scope-chain"
+    },
+    {
+      "category": "Group Policy",
+      "symptom": "GPO version mismatch",
+      "hypothesis": "GPC and GPT out of sync or replication delay",
+      "check": "Inspect version and GroupPolicy Operational log",
+      "fallback": "Wait/repair replication in authorized lab; avoid direct AD/GPT edits",
+      "url": "gpo-control-workflow.html#gpo-failures"
+    },
+    {
+      "category": "Group Policy",
+      "symptom": "GPO linked but denied by WMI",
+      "hypothesis": "WMI filter result false or query error",
+      "check": "Inspect scope, OS predicate and target RSOP",
+      "fallback": "Apply only on matching approved lab endpoint",
+      "url": "gpo-control-workflow.html#scope-chain"
+    },
+    {
+      "category": "Group Policy",
+      "symptom": "GPO right half missing",
+      "hypothesis": "User/computer configuration disabled or wrong context",
+      "check": "Check GpoStatus and applicable client object",
+      "fallback": "Use correct user/computer configuration and test policy",
+      "url": "gpo-control-workflow.html#gpo-failures"
+    }
+  ]
+}

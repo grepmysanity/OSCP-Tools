@@ -1,0 +1,63 @@
+{
+  "principal": {
+    "user": "CORP\\analyst",
+    "admin": false,
+    "groups": [
+      "CORP\\Developers",
+      "BUILTIN\\Users"
+    ],
+    "privileges": [
+      "SeChangeNotifyPrivilege",
+      "SeImpersonatePrivilege"
+    ]
+  },
+  "services": [
+    {
+      "name": "AppSvc",
+      "binary_path": "C:\\Program Files\\App\\app.exe",
+      "run_as": "LocalSystem",
+      "start": "auto",
+      "binary_writable_by": [
+        "CORP\\Developers"
+      ],
+      "path_quoted": true
+    },
+    {
+      "name": "HelperSvc",
+      "binary_path": "C:\\Program Files\\Common Helper\\helper.exe",
+      "run_as": "LocalSystem",
+      "start": "auto",
+      "binary_writable_by": [],
+      "path_quoted": false
+    }
+  ],
+  "firewall": {
+    "active_profile": "Public",
+    "inbound_default": "block",
+    "rules": [
+      {
+        "name": "App 8080",
+        "direction": "inbound",
+        "action": "allow",
+        "port": 8080,
+        "profile": "Public"
+      }
+    ]
+  },
+  "objects": [
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "type": "registry",
+      "writable_by": [
+        "CORP\\Developers"
+      ]
+    },
+    {
+      "path": "C:\\inetpub\\config.xml",
+      "type": "file",
+      "writable_by": [
+        "BUILTIN\\Users"
+      ]
+    }
+  ]
+}

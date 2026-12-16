@@ -1,0 +1,41 @@
+{
+  "took": 12,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_index": "zeek-conn-2024.01.01",
+        "_id": "1",
+        "_source": {
+          "ts": "2024-01-01T00:00:01Z",
+          "id.orig_h": "192.0.2.10",
+          "id.resp_h": "198.51.100.23",
+          "id.resp_p": 445,
+          "conn_state": "S0"
+        }
+      },
+      {
+        "_index": "zeek-conn-2024.01.01",
+        "_id": "2",
+        "_source": {
+          "ts": "2024-01-01T00:00:02Z",
+          "id.orig_h": "192.0.2.10",
+          "id.resp_h": "198.51.100.24",
+          "id.resp_p": 22,
+          "conn_state": "REJ"
+        }
+      }
+    ]
+  }
+}

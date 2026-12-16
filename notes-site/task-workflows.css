@@ -1,0 +1,45 @@
+/* Task guides reuse the reference layout and stay readable without JavaScript. */
+.task-page .task-route-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin:1.25rem 0 2rem; }
+.task-page .task-route-grid > a { display:flex; flex-direction:column; gap:.3rem; padding:.9rem 1rem; border:1px solid var(--line,#34343e); border-radius:.65rem; text-decoration:none; overflow-wrap:anywhere; }
+.task-page .task-route-grid > a span { color:var(--dim,#b1adba); font-size:.92rem; }
+.task-page .task-flow { padding:clamp(.9rem,2.5vw,1.5rem); margin:1.5rem 0; }
+.task-page .task-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+.task-page .task-facts dt { font-weight:700; margin-bottom:.25rem; }
+.task-page .task-facts dd { margin:0; color:var(--dim,#b1adba); overflow-wrap:anywhere; }
+.task-page .task-steps { padding-left:1.5rem; }
+.task-page .task-steps > li { margin:.65rem 0; padding-left:.15rem; overflow-wrap:anywhere; }
+.task-page .task-card-section { margin:1.4rem 0; }
+.task-page .task-card-section h2 { font-size:1.15rem; }
+.task-page .maturity-banner { margin:.5rem 0; }
+.task-page .maturity-banner p { margin:.5rem 0; }
+@media (max-width:600px) {
+ .task-page .task-route-grid, .task-page .task-facts { grid-template-columns:minmax(0,1fr); }
+ .task-page .task-flow { padding:.9rem; }
+ .task-page .task-steps { padding-left:1.25rem; }
+}
+@media print {
+ .task-page .task-route-grid { display:block; }
+ .task-page .task-route-grid > a { margin:.4rem 0; }
+ .task-page .task-flow { border:0; padding:0; }
+ .task-page .task-facts { display:block; }
+ .task-page .task-facts > div { margin:.5rem 0; }
+}
+
+/* Source workflow additions: static links and native drawers work without JS. */
+.workflow-source-pick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin:1rem 0; }
+.workflow-source-pick a { display:flex; flex-direction:column; gap:.3rem; border:1px solid var(--line,#34343e); border-radius:.65rem; padding:.85rem; text-decoration:none; overflow-wrap:anywhere; }
+.workflow-source-pick a span { color:var(--dim,#b1adba); font-size:.92rem; }
+.task-page .workflow-primary-routes { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:1rem; }
+.workflow-task-directory { margin:1rem 0; }
+@media (max-width:680px) { .workflow-source-pick, .task-page .workflow-primary-routes { grid-template-columns:minmax(0,1fr); } }
+@media print { .workflow-source-pick { display:block; } .workflow-source-pick a { margin:.35rem 0; } }
+
+.task-page .task-flow-drawer > .variant-body { padding:.5rem; }
+.task-page .task-flow-drawer .task-flow { margin:.25rem 0; }
+
+/* Shared source references and reader procedures. */
+.source-reference-drawer > summary { font-weight:700; overflow-wrap:anywhere; }
+.source-reference-drawer > .variant-body { min-width:0; }
+.task-page .recipe-variants .recipe-variants > summary { line-height:1.5; overflow-wrap:anywhere; }
+.task-page .table-wrap, .source-reference-drawer .table-wrap { max-width:100%; }
+.task-page summary:focus-visible, .source-reference-drawer summary:focus-visible { outline:2px solid var(--brass,#b69b73); outline-offset:3px; }

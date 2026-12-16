@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Cracking reference: hashcat modes for every format</title>
+<meta content="Identify, extract and crack every hash and encrypted file likely on the exam: NTLM, Kerberos roast, DCC2, Linux shadow, web/CMS/DB, archives, keys and network devices, with the verified hashcat mode, John format and *2john extractor." name="description"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="layout.css" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%23121318%27/%3E%3Cpath%20d=%27M15%2020l14%2012-14%2012M34%2045h15%27%20fill=%27none%27%20stroke=%27%23a49ab8%27%20stroke-width=%276%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E" rel="icon"/>
+<link href="study.css" rel="stylesheet"/>
+<link href="task-workflows.css" rel="stylesheet"/>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="masthead"><a class="brand" href="index.html"><b>offsec</b> / reference</a><nav aria-label="Main categories" class="site-groups"><a class="exam-tab" href="exam.html">Exam</a><a href="quick-cards.html">Cards</a><a href="enumeration.html#first-pass">Recon</a><a href="web-card.html#first">Web</a><a href="lpe-card.html">Host</a><a href="ad-creds-card.html#start">AD</a><a href="foundations.html">Study</a><a href="cloud-containers.html">Platforms</a></nav><button class="search-launch" data-open-search="" type="button">Search <kbd>Ctrl K</kbd></button><details class="site-directory"><summary>All pages</summary><nav aria-label="All pages and shortcuts" class="directory-grid"><div class="directory-home"><b>Home</b><a href="index.html">Offensive security reference</a></div><div><b>Exam</b><a href="exam.html">Exam card</a><a href="cheatsheet.html">Checklist</a><a href="stuck-notes.html">Stuck notes</a><a href="tracker.html">Tracker</a><a href="reporting.html">Reporting</a><a href="report-builder.html">Report builder</a><a href="reports.html">Example reports</a><a href="exam-tool-rules.html">Tool rules</a><a href="assessment.html">Assessment &amp; retest</a><a href="workflows.html">Next step &amp; fallback</a><a href="field-reporting.html">Evidence &amp; submission</a><a href="field-fallbacks.html">Exam-day fallbacks</a><a href="field-reporting-checklist.html">Reporting checklist</a></div><div><b>Quick cards</b><a href="quick-cards.html">Choose a task</a><a href="web-card.html">Web foothold</a><a href="shell-card.html">Shell and terminal</a><a href="transfer-card.html">File transfer</a><a href="lpe-card.html">Privilege escalation</a><a href="ad-creds-card.html">AD credentials</a><a href="host-creds-card.html">Standalone credentials</a><a href="access-card.html">Credential access</a><a href="creds-card.html">Credential sources</a><a  href="scripts-card.html">Run or adapt a script</a><a href="powershell-card.html">PowerShell scripts</a><a href="database-card.html">Database session</a><a href="pivot-card.html">Pivot and route</a></div><div><b>Enumerate</b><a href="enumeration.html">Enumeration</a><a href="services.html">Services</a><a href="output.html">Tool output</a><a href="recognize.html">Recognize → Verify</a><a href="field-autorecon.html">AutoRecon guide</a></div><div><b>Web</b><a href="web.html">Web decisions</a><a href="web-manual.html">Manual workbench</a><a href="browser-security.html">Browser &amp; federation</a></div><div><b>Exploit</b><a href="tools.html">Command hub</a><a href="chains.html">Chaining</a><a href="transfers.html">File movement</a><a href="privesc.html">Privilege escalation</a><a href="penelope.html">Penelope guide</a><a href="evil-winrm.html">Evil-WinRM</a><a href="tool-sources.html">Tool sources &amp; build</a><a href="credentials.html">Credentials</a><a href="pivoting.html">Pivoting</a><a href="credential-workflows.html">Credential tasks</a><a href="script-workflows.html">Script tasks</a><a href="dll-hijack-workflow.html">DLL hijacking</a></div><div><b>AD</b><a href="ad.html">Active Directory</a><a href="nxc-modules.html">NetExec modules</a><a href="kerberos-workflows.html">Kerberos tickets</a><a href="identity-workflows.html">Identity workflows</a><a href="field-bloodhound.html">BloodHound guide</a></div><div><b>Study</b><a href="foundations.html">Foundations</a><a href="study.html">PEN-200 study</a><a href="advanced.html">Specialist labs</a><a href="htb.html">HTB workflow</a><a href="references.html">References</a><a href="oscp-crosswalk.html">OSCP coverage check</a><a href="recognition-static.html">Static recognition catalog</a><a href="checklist-static.html">Static checklist</a></div><div><b>Platforms</b><a href="cloud-containers.html">Cloud &amp; containers</a><a href="source-ci.html">Source &amp; CI/CD</a><a href="platforms.html">Hosts, networks &amp; devices</a><a href="binary-forensics.html">Binary, forensics &amp; crypto</a></div><div class="directory-shortcuts"><b>Direct section shortcuts</b><a href="oscp-function-compatibility.html?study=pen200">OSCP tool function audit</a><a href="reporting.html#nav-qa">Report final QA</a><a href="study.html#nav-scanning">Vulnerability-scanning theory</a><a href="privesc.html#linux-privilege-escalation-manual-fallback">Manual Linux privilege escalation</a><a href="privesc.html#windows-privilege-escalation-manual-fallback">Manual Windows privilege escalation</a><a href="tools.html#shells-and-transfer-writable-directories">Writable-directory checks</a><a href="privesc.html#windows-privilege-escalation-mimikatz">Mimikatz</a><a href="tools.html#operator-qol">Terminal and file helpers</a><a href="enumeration.html#niche">Niche enumeration</a><a href="web-manual.html#stuck">Manual web: stuck protocol</a><a href="nxc-modules.html#nav-lsassy-under-pressure">lsassy troubleshooting</a><a href="output.html#reading-contract">How to interpret tool output</a><a href="identity-workflows.html#adcs-taxonomy">Certificate taxonomy</a><a href="oscp-crosswalk.html#bok-map">Current public OSCP crosswalk</a><a href="credential-workflows.html#ad-credential-flow">AD credential route</a><a href="credential-workflows.html#standalone-credential-flow">Standalone credential route</a><a href="script-workflows.html#run-enumerator">Run one enumerator</a><a href="transfer-card.html#verify">Verify a transferred file</a><a href="database-card.html#context">Database identity and capability</a></div><div class="directory-added"><b>Build &amp; research</b><a href="poc-build-hub.html">PoC build &amp; repair</a><a href="kali-cpp-poc-card.html">Kali C/C++ PoC build</a><a href="exploit-research.html">Exploit research</a></div><div class="directory-improvements"><b>Exam &amp; recovery</b><a href="diagnostic-hub.html">Error-first diagnostics</a><a href="oscp-command-quickcheck.html">OSCP command labels</a><a href="tool-readiness.html">Local tool preflight</a><a href="offline-use.html">Offline reference</a></div><div class="directory-privileges"><b>Windows token rights</b><a href="whoami-priv-card.html">whoami /priv quick triage</a><a href="windows-privilege-baselines.html">All 36 privileges</a><a href="runascs-reference.html">RunasCs execution</a><a href="windows-token-effective-access.html">Token and effective access</a><a href="gpo-control-workflow.html">GPO control workflow</a><a href="runascs-failure-matrix.html">RunasCs failure analysis</a><a href="oscp-workflow-eligibility.html">OSCP workflow eligibility</a><a href="windows-privilege-playbooks.html">Eight privilege playbooks</a></div><div class="directory-privilege-playbooks"><b>Privilege playbooks</b><a href="windows-privilege-playbooks.html">Eight privilege routes</a><a href="windows-token-context.html">Token and access context</a><a href="gpo-control-impact.html">GPO impact</a><a href="windows-privilege-failures.html">Failure diagnosis</a></div><div class="directory-local-labs"><b>Local services and labs</b><a href="local-service-access.html">Native clients and local services</a></div></nav></details></div><nav aria-label="Quick cards pages" class="page-tabs"><a href="quick-cards.html">Choose a task</a><a  href="scripts-card.html">Run or adapt a script</a></nav></header><div class="reference-utilities" data-layout-ui=""><details class="oscp-safety-banner" id="oscp-tool-policy-warning"><summary>OSCP tool rules</summary><div class="utility-body"><strong>Check the function and prerequisites.</strong> Tool names do not grant permission. Verify exact flags, modules, spoofing/automation restrictions, and Metasploit one-target limits. <a href="oscp-tool-safety.html?study=pen200">Review tool eligibility and command prerequisites</a>.</div></details><details class="study-settings"><summary>Study settings</summary><div class="study-bar" data-layout-ui=""><label for="study-mode-select">Study mode</label><select disabled="" id="study-mode-select"><option value="all">All content</option><option value="pen200">OSCP / PEN-200</option><option value="gxpn">GXPN</option><option value="gxcs">GXCS</option><option value="gxpt">GXPT</option><option value="osep">OSEP</option><option value="cissp">CISSP</option><option value="cpts">CPTS</option></select><button class="btn" disabled="" id="study-mode-apply" type="button">Apply</button><a href="study-hub.html">Study routes</a><a href="index.html?study=all#encyclopedia-map">All content</a><p aria-live="polite" class="study-mode-status" id="study-mode-status" role="status">Study controls need JavaScript. The static Study routes and All content links work without it.</p><div class="study-save-actions" hidden="" id="study-save-actions"><button class="btn" id="study-switch-export" type="button">Export study recovery</button><button class="btn" id="study-switch-continue" type="button">Continue after export</button><button class="btn" id="study-switch-cancel" type="button">Stay on this page</button></div></div>
+</details></div><noscript><div class="wrap script-fallback"><strong>JavaScript is disabled.</strong> This card is fully readable. Copy buttons and search need JavaScript; the deep-link anchors and browser Find work without it.</div></noscript>
+<main class="wrap task-page" id="main-content" tabindex="-1" data-study-support="pen200">
+<h1 data-topic-aliases="cracking hash crack hashcat john jtr mode -m hashid name-that-hash nth identify; NTLM NT hash LM NetNTLMv1 NetNTLMv2 net-ntlm; Kerberoast krb5tgs AS-REP krb5asrep etype RC4 AES; DCC2 DCC MSCacheV2 mscash cached domain credentials; md5crypt sha256crypt sha512crypt bcrypt yescrypt descrypt sha1crypt apr1 shadow unshadow; phpass WordPress phpBB Drupal vBulletin MyBB Django LDAP SSHA MySQL PostgreSQL Oracle JWT PBKDF2; zip rar 7z pdf office keepass gpg ssh private key luks bitlocker veracrypt ssh2john office2john pdf2john zip2john keepass2john; Cisco type5 type7 type8 type9 decode; rockyou wordlist rules best64 best66 dive mask; cewl target words; keepass database dump keepassxc-cli export entry history recycle bin attachments kdbx loot; 1000 3000 5500 5600 13100 18200 2100 1800 3200 500 400 16500" id="cracking-reference-identify-extract-pick-the-mode-crack">Cracking reference — identify, extract, pick the mode, crack</h1>
+<p>Every hash and encrypted file you are likely to meet, with the exact hashcat mode, the John format where it
+is easier, and the extractor that turns a file or key into a crackable line. Cracking these extracted hashes is <strong>offline on your own machine</strong> and does not contact the target. Keep the source and result private, and apply the current exam rules to the full collection and follow-up workflow.
+Modes below were verified against the installed <strong>hashcat v7.1.2</strong>.</p>
+<h2 id="the-four-steps">The four steps</h2>
+<p>Set <code>HASH_MODE</code> from the matching format row below; set <code>JOHN_FORMAT</code> when using John. The commands stop if the selected variable is unset.</p>
+<pre><button class="copy" type="button">copy</button><code class="language-bash"># 1. IDENTIFY  — what is this?
+hashid -m 'HASH'                         # prints candidate hashcat -m and John formats
+nth -f hashes.txt                        # name-that-hash; or: hashcat hashes.txt --identify
+# 2. EXTRACT   — only for files/keys: turn it into a hash line (see the *2john table)
+ssh2john id_rsa &gt; id_rsa.hash ; office2john secret.docx &gt; office.hash
+# 3. CRACK
+hashcat -m &quot;${HASH_MODE:?set a numeric mode from the table below}&quot; hashes.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best66.rule
+john --format=&quot;${JOHN_FORMAT:?set the matching John format}&quot; --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
+# 4. READ IT
+hashcat -m &quot;${HASH_MODE:?set a numeric mode from the table below}&quot; hashes.txt --show   |   john --show hashes.txt
+</code></pre>
+<p>Order of effort: <strong>fast list → deep list + <code>best66.rule</code> → <code>dive.rule</code> → a targeted mask</strong>
+(<code>-a 3 '?u?l?l?l?l?d?d?d'</code>). In the exam VM there is <strong>no GPU</strong> — expect CPU speed, so put time into <em>fast</em>
+hashes (NTLM, raw MD5/SHA, AS-REP/Kerberoast) and do not sink exam hours into slow ones (bcrypt, sha512crypt,
+KeePass, LUKS, Office) unless it is the only path.</p>
+<h2 id="recognise-it-by-its-shape-the-fast-path">Recognise it by its shape (the fast path)</h2>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>You see</th>
+<th>What it is</th>
+<th>hashcat <code>-m</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 hex, no <code>$</code></td>
+<td>NTLM (or raw MD5 — try both)</td>
+<td><code>1000</code> / <code>0</code></td>
+</tr>
+<tr>
+<td><code>aad3b435...:</code> + 32 hex</td>
+<td>LM : NT pair (SAM/NTDS)</td>
+<td><code>3000</code> / <code>1000</code></td>
+</tr>
+<tr>
+<td><code>$krb5asrep$23$user@DOM:...</code></td>
+<td>AS-REP roast (RC4)</td>
+<td><code>18200</code></td>
+</tr>
+<tr>
+<td><code>$krb5tgs$23$*user*...</code></td>
+<td>Kerberoast (RC4)</td>
+<td><code>13100</code></td>
+</tr>
+<tr>
+<td><code>$krb5tgs$18$...</code> / <code>$17$</code></td>
+<td>Kerberoast (AES256 / AES128)</td>
+<td><code>19700</code> / <code>19600</code></td>
+</tr>
+<tr>
+<td><code>$krb5pa$23$...</code></td>
+<td>Kerberos AS-REQ pre-auth</td>
+<td><code>7500</code></td>
+</tr>
+<tr>
+<td><code>$DCC2$10240#user#...</code></td>
+<td>cached domain logon (MSCacheV2)</td>
+<td><code>2100</code></td>
+</tr>
+<tr>
+<td><code>$1$</code>, <code>$5$</code>, <code>$6$</code></td>
+<td>md5crypt, sha256crypt, sha512crypt (Linux shadow)</td>
+<td><code>500</code>, <code>7400</code>, <code>1800</code></td>
+</tr>
+<tr>
+<td><code>$2a$</code>/<code>$2b$</code>/<code>$2y$</code></td>
+<td>bcrypt</td>
+<td><code>3200</code></td>
+</tr>
+<tr>
+<td><code>$y$</code></td>
+<td>yescrypt (modern shadow)</td>
+<td>John <code>--format=crypt</code> (hashcat bridge <code>70200</code>)</td>
+</tr>
+<tr>
+<td><code>$apr1$</code></td>
+<td>Apache md5 (htpasswd)</td>
+<td><code>1600</code></td>
+</tr>
+<tr>
+<td><code>$P$</code> / <code>$H$</code></td>
+<td>phpass (WordPress, phpBB)</td>
+<td><code>400</code></td>
+</tr>
+<tr>
+<td><code>$S$</code></td>
+<td>Drupal 7</td>
+<td><code>7900</code></td>
+</tr>
+<tr>
+<td><code>{SSHA}</code> / <code>{SSHA256}</code> / <code>{SHA}</code></td>
+<td>LDAP salted SHA</td>
+<td><code>111</code> / <code>1411</code> / <code>101</code></td>
+</tr>
+<tr>
+<td><code>$sshng$...</code> / PEM key</td>
+<td>OpenSSH private key</td>
+<td><code>22911</code>–<code>22951</code></td>
+</tr>
+<tr>
+<td><code>$office$</code>, <code>$pdf$</code>, <code>$zip2$</code>, <code>$rar5$</code>, <code>$7z$</code>, <code>$keepass$</code>, <code>$gpg$</code>, <code>$bitlocker$</code></td>
+<td>encrypted file</td>
+<td>see Files table</td>
+</tr>
+<tr>
+<td><code>eyJ...</code> (three dot-parts)</td>
+<td>JWT (HS256)</td>
+<td><code>16500</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="windows-active-directory">Windows / Active Directory</h2>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Format</th>
+<th>hashcat</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NTLM (NT hash)</td>
+<td><code>1000</code></td>
+<td>SAM/NTDS, <code>--sam</code>/<code>--ntds</code>/secretsdump. Fast — always try rockyou+rules.</td>
+</tr>
+<tr>
+<td>LM</td>
+<td><code>3000</code></td>
+<td>legacy; <code>aad3b435b51404ee...</code> = empty LM, ignore it.</td>
+</tr>
+<tr>
+<td>NetNTLMv1 (+ESS)</td>
+<td><code>5500</code></td>
+<td>captured challenge/response.</td>
+</tr>
+<tr>
+<td>NetNTLMv2</td>
+<td><code>5600</code></td>
+<td>captured challenge/response (SMB/HTTP auth).</td>
+</tr>
+<tr>
+<td>Kerberoast — RC4 <code>$krb5tgs$23$</code></td>
+<td><code>13100</code></td>
+<td>service accounts; often privileged.</td>
+</tr>
+<tr>
+<td>Kerberoast — AES128 / AES256</td>
+<td><code>19600</code> / <code>19700</code></td>
+<td><code>$krb5tgs$17$</code> / <code>$18$</code>.</td>
+</tr>
+<tr>
+<td>AS-REP roast — RC4 <code>$krb5asrep$23$</code></td>
+<td><code>18200</code></td>
+<td>pre-auth-disabled users.</td>
+</tr>
+<tr>
+<td>AS-REP roast — AES128 / AES256</td>
+<td><code>19800</code> / <code>19900</code></td>
+<td><code>$krb5asrep$17$</code> / <code>$18$</code>.</td>
+</tr>
+<tr>
+<td>Kerberos AS-REQ pre-auth</td>
+<td><code>7500</code></td>
+<td><code>$krb5pa$</code>; from a captured AS-REQ.</td>
+</tr>
+<tr>
+<td>DCC1 (MS Cache)</td>
+<td><code>1100</code></td>
+<td><code>$DCC$</code>; older cached logons.</td>
+</tr>
+<tr>
+<td>DCC2 (MSCacheV2)</td>
+<td><code>2100</code></td>
+<td><code>$DCC2$</code>; from <code>--lsa</code>/secretsdump; slow but yields domain-user cleartext.</td>
+</tr>
+<tr>
+<td>MSSQL 2000 / 2005 / 2012-2014</td>
+<td><code>131</code> / <code>132</code> / <code>1731</code></td>
+<td>from the <code>sql_logins</code> / hashbytes.</td>
+</tr>
+<tr>
+<td>DPAPI masterkey v1 / v2</td>
+<td><code>15300</code> <code>15310</code> / <code>15900</code></td>
+<td><code>DPAPImk2john</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Impacket already emits hashcat-ready lines for roasting (<code>-format hashcat</code>), so AS-REP/Kerberoast files go
+straight into <code>-m 18200</code> / <code>-m 13100</code>.</p>
+<h2 id="linux-unix-shadow">Linux / Unix shadow</h2>
+<pre><button class="copy" type="button">copy</button><code class="language-bash">unshadow /etc/passwd /etc/shadow &gt; hashes.txt      # then john, or split the hash field for hashcat
+</code></pre>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Format</th>
+<th>hashcat</th>
+<th>John</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$1$</code></td>
+<td>md5crypt</td>
+<td><code>500</code></td>
+<td><code>md5crypt</code></td>
+</tr>
+<tr>
+<td><code>$5$</code></td>
+<td>sha256crypt</td>
+<td><code>7400</code></td>
+<td><code>sha256crypt</code></td>
+</tr>
+<tr>
+<td><code>$6$</code></td>
+<td>sha512crypt</td>
+<td><code>1800</code></td>
+<td><code>sha512crypt</code></td>
+</tr>
+<tr>
+<td><code>$2a$</code>/<code>$2b$</code>/<code>$2y$</code></td>
+<td>bcrypt</td>
+<td><code>3200</code></td>
+<td><code>bcrypt</code></td>
+</tr>
+<tr>
+<td>(13 chars, no <code>$</code>)</td>
+<td>descrypt (traditional DES)</td>
+<td><code>1500</code></td>
+<td><code>descrypt</code></td>
+</tr>
+<tr>
+<td><code>$sha1$</code></td>
+<td>sha1crypt (Juniper/NetBSD)</td>
+<td><code>15100</code></td>
+<td><code>sha1crypt</code></td>
+</tr>
+<tr>
+<td><code>$y$</code> / <code>$7$</code></td>
+<td>yescrypt / scrypt-crypt</td>
+<td>—</td>
+<td><code>--format=crypt</code> (uses system libc; slow). hashcat only via bridge <code>70200</code>.</td>
+</tr>
+<tr>
+<td><code>$apr1$</code></td>
+<td>Apache apr1</td>
+<td><code>1600</code></td>
+<td><code>md5crypt-long</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>$y$</code> (default on current Kali/Ubuntu) is the common trap: hashcat has no first-class mode, so use
+<code>john --format=crypt</code> and keep the wordlist small, or find the password another way.</p>
+<h2 id="web-apps-cms-frameworks-databases">Web apps, CMS, frameworks, databases</h2>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Where</th>
+<th>Format</th>
+<th>hashcat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw</td>
+<td>MD5 / SHA1 / SHA256 / SHA512</td>
+<td><code>0</code> / <code>100</code> / <code>1400</code> / <code>1700</code></td>
+</tr>
+<tr>
+<td>Salted</td>
+<td><code>md5($pass.$salt)</code> / <code>md5($salt.$pass)</code></td>
+<td><code>10</code> / <code>20</code></td>
+</tr>
+<tr>
+<td>Salted</td>
+<td><code>sha1($pass.$salt)</code> / HMAC-SHA1</td>
+<td><code>110</code> / <code>160</code></td>
+</tr>
+<tr>
+<td>WordPress, phpBB3</td>
+<td>phpass <code>$P$</code>/<code>$H$</code></td>
+<td><code>400</code></td>
+</tr>
+<tr>
+<td>Drupal 7</td>
+<td><code>$S$</code></td>
+<td><code>7900</code></td>
+</tr>
+<tr>
+<td>Joomla / vBulletin &lt;3.8.5 / ≥3.8.5</td>
+<td>salted-md5 / vB</td>
+<td><code>20</code> / <code>2611</code> / <code>2711</code></td>
+</tr>
+<tr>
+<td>MyBB, Invision (IPB)</td>
+<td><code>2811</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Django</td>
+<td>PBKDF2-SHA256</td>
+<td><code>10000</code></td>
+</tr>
+<tr>
+<td>Episerver / .NET</td>
+<td><code>141</code></td>
+<td></td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><code>{SHA}</code> / <code>{SSHA}</code> / <code>{SSHA256}</code> / <code>{SSHA512}</code></td>
+<td><code>101</code> / <code>111</code> / <code>1411</code> / <code>1711</code></td>
+</tr>
+<tr>
+<td>MySQL 323 / 4.1+</td>
+<td><code>200</code> / <code>300</code></td>
+<td></td>
+</tr>
+<tr>
+<td>PostgreSQL CRAM</td>
+<td><code>11100</code></td>
+<td>needs user + challenge</td>
+</tr>
+<tr>
+<td>Oracle 11+</td>
+<td><code>112</code></td>
+<td></td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>HS256</td>
+<td><code>16500</code></td>
+</tr>
+<tr>
+<td>Generic</td>
+<td>PBKDF2-HMAC-SHA1 / SHA256 / SHA512</td>
+<td><code>12000</code> / <code>10900</code> / <code>12100</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="files-archives-and-keys-loot-you-download">Files, archives and keys (loot you download)</h2>
+<p>Extract first with the matching <code>*2john</code> (all under <code>/usr/share/john/</code>), then crack. These are <strong>slow</strong> —
+crack only when the file is the path forward.</p>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>File</th>
+<th>Extractor</th>
+<th>hashcat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenSSH private key (<code>id_rsa</code>)</td>
+<td><code>ssh2john</code></td>
+<td><code>22911</code>–<code>22951</code> (by cipher)</td>
+</tr>
+<tr>
+<td>ZIP (classic / WinZip-AES)</td>
+<td><code>zip2john</code></td>
+<td><code>17200</code> / <code>13600</code></td>
+</tr>
+<tr>
+<td>RAR3 / RAR5</td>
+<td><code>rar2john</code></td>
+<td><code>12500</code> / <code>13000</code></td>
+</tr>
+<tr>
+<td>7-Zip</td>
+<td><code>7z2john</code></td>
+<td><code>11600</code></td>
+</tr>
+<tr>
+<td>PDF (Acrobat 2-4 / 5-8 / 9 / 10-11)</td>
+<td><code>pdf2john</code></td>
+<td><code>10400</code> / <code>10500</code> / <code>10600</code> / <code>10700</code></td>
+</tr>
+<tr>
+<td>MS Office ≤2003 / 2007 / 2010 / 2013-2016</td>
+<td><code>office2john</code></td>
+<td><code>9700</code>-<code>9800</code> / <code>9400</code> / <code>9500</code> / <code>9600</code></td>
+</tr>
+<tr>
+<td>KeePass (kdbx)</td>
+<td><code>keepass2john</code></td>
+<td><code>13400</code></td>
+</tr>
+<tr>
+<td>GPG private key</td>
+<td><code>gpg2john</code></td>
+<td><code>17010</code></td>
+</tr>
+<tr>
+<td>LUKS v1 / v2</td>
+<td><code>luks2john</code> / header</td>
+<td><code>14600</code> / <code>29541</code> / <code>34100</code></td>
+</tr>
+<tr>
+<td>BitLocker</td>
+<td><code>bitlocker2john</code></td>
+<td><code>22100</code></td>
+</tr>
+<tr>
+<td>VeraCrypt / TrueCrypt</td>
+<td>header</td>
+<td><code>137xx</code> / <code>293xx</code> / <code>6xxx</code></td>
+</tr>
+<tr>
+<td>Kerberos ccache</td>
+<td><code>ccache2john</code></td>
+<td>extract, then the matching krb5 mode</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>KeePass after cracking:</strong> <code>keepassxc-cli ls -R DB.kdbx</code> lists every entry and <code>keepassxc-cli export --format csv DB.kdbx</code> dumps them. Also check <strong>entry history</strong> and the <strong>Recycle Bin</strong>, which the KeePass UI hides by default. Needs <code>sudo apt install keepassxc-minimal</code>. Treat the output as candidates to reuse deliberately, not to spray.</p>
+<h2 id="network-devices">Network devices</h2>
+<div class="table-wrap"><table class="matrix">
+<thead>
+<tr>
+<th>Format</th>
+<th>hashcat</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cisco type 5 (<code>$1$</code>)</td>
+<td><code>500</code></td>
+<td>md5crypt.</td>
+</tr>
+<tr>
+<td>Cisco type 4</td>
+<td><code>5700</code></td>
+<td>SHA256.</td>
+</tr>
+<tr>
+<td>Cisco type 8 / type 9</td>
+<td><code>9200</code> / <code>9300</code></td>
+<td>PBKDF2-SHA256 / scrypt.</td>
+</tr>
+<tr>
+<td><strong>Cisco type 7</strong></td>
+<td>—</td>
+<td><strong>reversible, not a hash</strong> — decode it (<code>ciscot7.py</code>, or any type-7 decoder), do not crack.</td>
+</tr>
+<tr>
+<td>Juniper <code>$9$</code></td>
+<td>—</td>
+<td>reversible — decode with a <code>$9$</code> decryptor. Juniper sha1crypt → <code>15100</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="wordlists-and-rules-installed-paths">Wordlists and rules (installed paths)</h2>
+<pre><button class="copy" type="button">copy</button><code class="language-text">/usr/share/wordlists/rockyou.txt                 # 14.3M entries — the classic default first pass
+/usr/share/seclists/Passwords/...                # topic lists if rockyou misses
+/usr/share/hashcat/rules/best66.rule             # best first rule set (hashcat ships best66, not best64)
+/usr/share/hashcat/rules/dive.rule               # larger, slower, higher yield
+/usr/share/john/rules/best64.rule                # John's classic rule set
+</code></pre>
+<p><strong>Depth is rules, not a bigger base.</strong> <code>Summer2023!</code> = <code>summer</code> + <code>best66</code>/<code>dive</code>, not a stored line; a mask
+for a known pattern beats both: <code>hashcat -m 1000 h.txt -a 3 '?u?l?l?l?l?l?d?d!'</code>. For target-specific words,
+build a CeWL list from the target site and crack it first — it catches <code>Companyname1</code> that no generic list has:</p>
+<pre><button class="copy" type="button">copy</button><code class="language-bash">cewl -d 2 -m 5 -w site.txt http://TARGET/ ; hashcat -m &quot;${HASH_MODE:?set a numeric mode from the table below}&quot; h.txt site.txt -r /usr/share/hashcat/rules/dive.rule
+</code></pre>
+<h2 id="identify-and-extract-tools-all-installed">Identify and extract tools (all installed)</h2>
+<p><code>hashid</code> · <code>hash-identifier</code> · <code>nth</code> / <code>name-that-hash</code> · <code>hashcat --identify</code> — identify.
+<code>ssh2john office2john pdf2john zip2john rar2john 7z2john keepass2john gpg2john bitlocker2john luks2john ccache2john DPAPImk2john</code> · <code>unshadow</code> — extract.</p>
+<h2 id="oscp-notes">OSCP notes</h2>
+<p>Cracking is done on your own machine against hashes you already captured, so it breaks no exam rule — there is
+no restriction on wordlists, rules, or cracking tools. Keep the captured hash file and the cracked result in
+your evidence. A cracked password is a <strong>candidate tied to the account and source hash</strong>, not a set-wide login. Record its likely scope and one evidence-supported manual next test after checking account policy and attempt history; do not sweep it across hosts, services or other identities. This does <strong>not</strong> remove later credential validation or pass-the-hash: use the source account and one justified assigned endpoint, then record authentication and rights separately. See the post-first-pass workflow in <code>field-ad-methodology.html</code> and the manual examples in <code>field-ad-manual.html</code>. Where this maps:
+AD hashes come from <code>field-ad-manual.html</code> / <code>field-ad-windows.html</code>; Linux shadow from the privesc notes;
+file and key loot from the enumeration and transfer notes.</p>
+
+</main>
+<script src="offline-support.js" defer></script>
+<script src="resilience.js"></script>
+<script src="storage.js"></script>
+<script src="scope.js"></script>
+<script src="reference.js"></script>
+<script src="sitemap.js"></script>
+<script src="study-registry.js"></script>
+<script src="study-core.js"></script>
+<script src="study-modes.js"></script>
+<script src="study-index.js"></script>
+<script src="navigation.js"></script><script src="interface-enhancements.js"></script>
+<script src="study-progress.js"></script>
+<script src="copy.js"></script>
+<script src="fill.js"></script>
+<script src="collapse.js"></script>
+<script src="codeface.js"></script>
+</body>
+</html>

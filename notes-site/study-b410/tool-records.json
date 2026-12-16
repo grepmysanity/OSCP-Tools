@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-10-06T10:22:50+00:00",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "python": "3.12.14",
+    "effective_uid": 0,
+    "effective_gid": 0,
+    "capability_status": [
+      "CapInh:\t0000000000000000",
+      "CapPrm:\t0000000000000000",
+      "CapEff:\t0000000000000000",
+      "CapBnd:\t0000000000000000",
+      "CapAmb:\t0000000000000000",
+      "NoNewPrivs:\t1",
+      "Seccomp:\t2",
+      "Seccomp_filters:\t1"
+    ]
+  },
+  "no_runtime_install": true,
+  "records": [
+    {
+      "id": "gcc-binutils-b410",
+      "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0; GNU binutils 2.42",
+      "invocation": "python3 run_lab.py --output my-core-run",
+      "purpose": "Compile own PIE targets; inspect ELF/disassembly and finite execution controls.",
+      "minimum_rights": "Owned source/new-folder/child execution only.",
+      "result_limit": "Logical field overwrite remains inside the complete C object. Synthetic ROP intentionally pivots a supplied stack to own gadgets; no arbitrary memory exploit, address discovery, ASLR/canary/CET/CFG bypass or Windows execution. RW to RX request may be denied on another policy."
+    },
+    {
+      "id": "clang-pe-b410",
+      "version": "Ubuntu clang version 17.0.6 (9ubuntu1)",
+      "invocation": "python3 run_lab.py --output my-pe-run --clang /path/to/clang",
+      "purpose": "Actual AMD64 COFF and import-free PE static fixture.",
+      "result_limit": "Actual COFF/PE compilation and static parsing. No SDK imports, native loading, WinDbg, mitigation enforcement or Windows reliability result."
+    },
+    {
+      "id": "gdb-b410",
+      "version": "GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1",
+      "status": "blocked",
+      "invocation": "python3 run_lab.py --output my-debug-run --gdb /path/to/gdb",
+      "purpose": "Attempt own-child live debugger, preserve actual launch result.",
+      "result_limit": "Actual own-child GDB launch rejected by host ptrace restrictions. No live registers, mappings, breakpoint or fault trace observed."
+    },
+    {
+      "id": "crypto-b410",
+      "version": "46.0.0; OpenSSL 3.5.3 16 Sep 2025",
+      "invocation": "python3 crypto_lab.py --output my-crypto-run",
+      "purpose": "Public local CTR/GCM/CBC and authenticate-first controls.",
+      "result_limit": "No network, deployment keys, timing, tag forgery or key recovery."
+    },
+    {
+      "id": "mono-b410",
+      "version": "Mono JIT compiler version 6.8.0.105 (Debian 6.8.0.105+dfsg-3.6ubuntu2 Sun Mar 31 02:55:28 UTC 2024)",
+      "invocation": "python3 run_lab.py --output my-managed-run --mono /path/to/mono --mcs /path/to/mcs.exe",
+      "purpose": "Actual harmless managed compilation/execution on Linux.",
+      "result_limit": "Actual Mono managed execution on Linux; no Windows API, AppLocker, Office, PowerShell, AMSI or endpoint enforcement executed."
+    },
+    {
+      "id": "python-loopback-metadata-model",
+      "version": "3.12.14; reportlab 4.4.9; pypdf 6.10.0",
+      "invocation": "python3 run_lab.py --output my-core-run",
+      "purpose": "Finite own task/tenant services, generated document parsing/register and offline rule model.",
+      "minimum_rights": "Owned files, loopback socket bind, local threads; no global service/policy changes.",
+      "result_limit": "No real organization/framework/native enforcement result."
+    }
+  ],
+  "fallback": "Read original sources, public generated inputs and recorded results. This loses local reproduction and must be labeled assisted/unexecuted.",
+  "acquisition": "acquisition.json retains signed Ubuntu snapshot package metadata and matching archive hashes; original Clang provenance is retained in B01\u2013B03 acquisition. No third-party executables/packages are shipped.",
+  "allowances": "Installed/version/feature checks are separate from each provider attempt\u2019s tool/reference allowance. These lessons authorize none."
+}

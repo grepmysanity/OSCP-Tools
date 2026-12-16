@@ -1,0 +1,125 @@
+{
+ "model": "route-decision teaching model; no packets sent",
+ "steps": [
+  {
+   "step": "1 baseline: no route on the client",
+   "to": "10.10.2.2",
+   "route_get": "unreachable",
+   "forward_path": [
+    "rt-client"
+   ],
+   "outcome": "rt-client: network unreachable (no route)"
+  },
+  {
+   "step": "2 routes added, router forwarding still off",
+   "to": "10.10.2.2",
+   "route_get": "10.10.2.0/24 via 10.10.1.1",
+   "forward_path": [
+    "rt-client",
+    "rt-router"
+   ],
+   "outcome": "dropped at rt-router: IPv4 forwarding off"
+  },
+  {
+   "step": "3 IPv4 forwarding on at the router",
+   "to": "10.10.2.2",
+   "route_get": "10.10.2.0/24 via 10.10.1.1",
+   "forward_path": [
+    "rt-client",
+    "rt-router",
+    "rt-server"
+   ],
+   "outcome": "reply received",
+   "server_saw_source": "10.10.1.2",
+   "return_path": [
+    "rt-server",
+    "rt-router",
+    "rt-client"
+   ],
+   "reply_ttl": 63
+  },
+  {
+   "step": "4 more-specific /32 via rt-alt (server address)",
+   "to": "10.10.2.2",
+   "route_get": "10.10.2.2/32 via 10.10.3.1",
+   "forward_path": [
+    "rt-client",
+    "rt-alt"
+   ],
+   "outcome": "dropped at rt-alt: IPv4 forwarding off"
+  },
+  {
+   "step": "4b same change, neighbouring address",
+   "to": "10.10.2.3",
+   "route_get": "10.10.2.0/24 via 10.10.1.1",
+   "forward_path": [
+    "rt-client",
+    "rt-router"
+   ],
+   "outcome": "rt-router: no neighbour answers for 10.10.2.3"
+  },
+  {
+   "step": "5 /32 removed",
+   "to": "10.10.2.2",
+   "route_get": "10.10.2.0/24 via 10.10.1.1",
+   "forward_path": [
+    "rt-client",
+    "rt-router",
+    "rt-server"
+   ],
+   "outcome": "reply received",
+   "server_saw_source": "10.10.1.2",
+   "return_path": [
+    "rt-server",
+    "rt-router",
+    "rt-client"
+   ],
+   "reply_ttl": 63
+  },
+  {
+   "step": "6 IPv6 routes added, only IPv4 forwarding on",
+   "to": "fd00:2::2",
+   "route_get": "fd00:2::/64 via fd00:1::1",
+   "forward_path": [
+    "rt-client",
+    "rt-router"
+   ],
+   "outcome": "dropped at rt-router: IPv6 forwarding off"
+  },
+  {
+   "step": "7 IPv6 forwarding on",
+   "to": "fd00:2::2",
+   "route_get": "fd00:2::/64 via fd00:1::1",
+   "forward_path": [
+    "rt-client",
+    "rt-router",
+    "rt-server"
+   ],
+   "outcome": "reply received",
+   "server_saw_source": "fd00:1::2",
+   "return_path": [
+    "rt-server",
+    "rt-router",
+    "rt-client"
+   ],
+   "reply_ttl": 63
+  },
+  {
+   "step": "8 server return route removed",
+   "to": "10.10.2.2",
+   "route_get": "10.10.2.0/24 via 10.10.1.1",
+   "forward_path": [
+    "rt-client",
+    "rt-router",
+    "rt-server"
+   ],
+   "outcome": "request delivered; reply lost (rt-server: network unreachable (no route))",
+   "server_saw_source": "10.10.1.2",
+   "return_path": [
+    "rt-server"
+   ]
+  }
+ ],
+ "routes_only_rollback_matches_baseline": false,
+ "exact_inverse_rollback_matches_baseline": true
+}

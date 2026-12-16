@@ -1,0 +1,1 @@
+attempt_id,participant_id,task_id,variant,condition,phase,attempted_at,delayed_from,outcome,elapsed_seconds,rank,method_correct,interpretation_correct,critical_errors,assistance,evidence_reference

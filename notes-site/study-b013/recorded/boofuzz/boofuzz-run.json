@@ -1,0 +1,769 @@
+{
+  "status": "passed",
+  "engine": "boofuzz",
+  "version": "0.4.2",
+  "scope": "Actual ephemeral loopback state graph HELLO -> ARM TEACH -> DATA; response oracle, not a crash/process monitor.",
+  "runs": [
+    {
+      "build": "vulnerable",
+      "case_budget": 24,
+      "actual_callbacks": 24,
+      "responses": {
+        "ACCEPTED": 16,
+        "FAULT:capacity": 8
+      },
+      "callbacks": [
+        {
+          "case_index": 1,
+          "response_hex": ""
+        },
+        {
+          "case_index": 2,
+          "response_hex": ""
+        },
+        {
+          "case_index": 3,
+          "response_hex": ""
+        },
+        {
+          "case_index": 4,
+          "response_hex": ""
+        },
+        {
+          "case_index": 5,
+          "response_hex": ""
+        },
+        {
+          "case_index": 6,
+          "response_hex": ""
+        },
+        {
+          "case_index": 7,
+          "response_hex": ""
+        },
+        {
+          "case_index": 8,
+          "response_hex": ""
+        },
+        {
+          "case_index": 9,
+          "response_hex": ""
+        },
+        {
+          "case_index": 10,
+          "response_hex": ""
+        },
+        {
+          "case_index": 11,
+          "response_hex": ""
+        },
+        {
+          "case_index": 12,
+          "response_hex": ""
+        },
+        {
+          "case_index": 13,
+          "response_hex": ""
+        },
+        {
+          "case_index": 14,
+          "response_hex": ""
+        },
+        {
+          "case_index": 15,
+          "response_hex": ""
+        },
+        {
+          "case_index": 16,
+          "response_hex": ""
+        },
+        {
+          "case_index": 17,
+          "response_hex": ""
+        },
+        {
+          "case_index": 18,
+          "response_hex": ""
+        },
+        {
+          "case_index": 19,
+          "response_hex": ""
+        },
+        {
+          "case_index": 20,
+          "response_hex": ""
+        },
+        {
+          "case_index": 21,
+          "response_hex": ""
+        },
+        {
+          "case_index": 22,
+          "response_hex": ""
+        },
+        {
+          "case_index": 23,
+          "response_hex": ""
+        },
+        {
+          "case_index": 24,
+          "response_hex": ""
+        }
+      ],
+      "data_records": [
+        {
+          "connection": 1,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 0,
+          "frame_hex": "4441544100",
+          "frame_sha256": "781b5d6964b4c215459d27c9d1c80329f217c18b9b3e36ff30287198c09b51bd",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 2,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 1,
+          "frame_hex": "444154410100",
+          "frame_sha256": "76d1eb45fb0a76b49af9fc25e3a2dc563c49e8dbf9c0f03578abfcf41aa0dbc0",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 3,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 1,
+          "frame_hex": "4441544101ff",
+          "frame_sha256": "3426bf399773f9da0d28ce6ad3ab49a39e0b0f73be09851ea18919a05694214a",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 4,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 10,
+          "frame_hex": "444154410a41414141414141414141",
+          "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 5,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 6,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 7,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 8,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 9,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 10,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 2,
+          "frame_hex": "44415441024141",
+          "frame_sha256": "27ba10f0fccac9365faa39f08b45a714bbbd42957d6a5be68ac1612d79c91d24",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 11,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 10,
+          "frame_hex": "444154410a41414141414141414141",
+          "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 12,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "FAULT:capacity"
+        },
+        {
+          "connection": 13,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "444154410400008123",
+          "frame_sha256": "8112b3fe7ddc0ed56a1733690e4838e777a2657cf7dbaccad9ebb3ed347028aa",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 14,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "444154410400facade",
+          "frame_sha256": "8713cdf4f5a10ef36cc312ce764885e8719b3f7532f287fa0ce543041cd76578",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 15,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "44415441041badb002",
+          "frame_sha256": "2456623f0eccfbb9b0224186e7c47390e9906c2d353ffe8cd4a1fb4e90037f1d",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 16,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "44415441048badf00d",
+          "frame_sha256": "6e1a985971204fcb1b9614d55602b4e81e78f4d4896dcd032314903b9423d646",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 17,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104a5a5a5a5",
+          "frame_sha256": "1a9beec4e9f28236f8eefb264e2596fc9a6b2e5b6ba66c608bbf906435d3ccfb",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 18,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 1,
+          "frame_hex": "4441544101a5",
+          "frame_sha256": "81129af0cf1984c54c4f38599dbd50e2650f5079c76c1d8d4f3c65b264a2f513",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 19,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abababab",
+          "frame_sha256": "913c6b6866e1794659b90d1b9d2105f85b7b809b516a3e80695f1f08cea8d543",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 20,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abadbabe",
+          "frame_sha256": "597808ee86d41f861d25ea2f8956d8e92db361dbc3f6a65c7e1b11ce93ae1aa0",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 21,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abbababe",
+          "frame_sha256": "93910e9e69181be52e66c67ae808a1ca96183d3f5016ae9af9fe00dc06594174",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 22,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abadcafe",
+          "frame_sha256": "ac4e662f3f8a05e13cc490a5ef489c2d03e16220aeaf24e639a192cc7a8fa150",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 23,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104b16b00b5",
+          "frame_sha256": "e731939131968be2ec6d5b86a44c228dfbca5fe7074b78c429726a22998ad3a6",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 24,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104baadf00d",
+          "frame_sha256": "001f1e6d1e8cb94a6ba8aa1c3e842272697e1e0d2e1774a26ce5b05ea4770443",
+          "response": "ACCEPTED"
+        }
+      ],
+      "transport_errors": []
+    },
+    {
+      "build": "fixed",
+      "case_budget": 24,
+      "actual_callbacks": 24,
+      "responses": {
+        "ACCEPTED": 16,
+        "REJECT:capacity": 8
+      },
+      "callbacks": [
+        {
+          "case_index": 1,
+          "response_hex": ""
+        },
+        {
+          "case_index": 2,
+          "response_hex": ""
+        },
+        {
+          "case_index": 3,
+          "response_hex": ""
+        },
+        {
+          "case_index": 4,
+          "response_hex": ""
+        },
+        {
+          "case_index": 5,
+          "response_hex": ""
+        },
+        {
+          "case_index": 6,
+          "response_hex": ""
+        },
+        {
+          "case_index": 7,
+          "response_hex": ""
+        },
+        {
+          "case_index": 8,
+          "response_hex": ""
+        },
+        {
+          "case_index": 9,
+          "response_hex": ""
+        },
+        {
+          "case_index": 10,
+          "response_hex": ""
+        },
+        {
+          "case_index": 11,
+          "response_hex": ""
+        },
+        {
+          "case_index": 12,
+          "response_hex": ""
+        },
+        {
+          "case_index": 13,
+          "response_hex": ""
+        },
+        {
+          "case_index": 14,
+          "response_hex": ""
+        },
+        {
+          "case_index": 15,
+          "response_hex": ""
+        },
+        {
+          "case_index": 16,
+          "response_hex": ""
+        },
+        {
+          "case_index": 17,
+          "response_hex": ""
+        },
+        {
+          "case_index": 18,
+          "response_hex": ""
+        },
+        {
+          "case_index": 19,
+          "response_hex": ""
+        },
+        {
+          "case_index": 20,
+          "response_hex": ""
+        },
+        {
+          "case_index": 21,
+          "response_hex": ""
+        },
+        {
+          "case_index": 22,
+          "response_hex": ""
+        },
+        {
+          "case_index": 23,
+          "response_hex": ""
+        },
+        {
+          "case_index": 24,
+          "response_hex": ""
+        }
+      ],
+      "data_records": [
+        {
+          "connection": 1,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 0,
+          "frame_hex": "4441544100",
+          "frame_sha256": "781b5d6964b4c215459d27c9d1c80329f217c18b9b3e36ff30287198c09b51bd",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 2,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 1,
+          "frame_hex": "444154410100",
+          "frame_sha256": "76d1eb45fb0a76b49af9fc25e3a2dc563c49e8dbf9c0f03578abfcf41aa0dbc0",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 3,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 1,
+          "frame_hex": "4441544101ff",
+          "frame_sha256": "3426bf399773f9da0d28ce6ad3ab49a39e0b0f73be09851ea18919a05694214a",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 4,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 10,
+          "frame_hex": "444154410a41414141414141414141",
+          "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 5,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 6,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 7,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 8,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 9,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 10,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 2,
+          "frame_hex": "44415441024141",
+          "frame_sha256": "27ba10f0fccac9365faa39f08b45a714bbbd42957d6a5be68ac1612d79c91d24",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 11,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 10,
+          "frame_hex": "444154410a41414141414141414141",
+          "frame_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 12,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 16,
+          "frame_hex": "444154411041414141414141414141414141414141",
+          "frame_sha256": "397011b35a3fa5a2337ba6a2a61325a6a465d0faecfc15a69c52638caf54bdf7",
+          "response": "REJECT:capacity"
+        },
+        {
+          "connection": 13,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "444154410400008123",
+          "frame_sha256": "8112b3fe7ddc0ed56a1733690e4838e777a2657cf7dbaccad9ebb3ed347028aa",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 14,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "444154410400facade",
+          "frame_sha256": "8713cdf4f5a10ef36cc312ce764885e8719b3f7532f287fa0ce543041cd76578",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 15,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "44415441041badb002",
+          "frame_sha256": "2456623f0eccfbb9b0224186e7c47390e9906c2d353ffe8cd4a1fb4e90037f1d",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 16,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "44415441048badf00d",
+          "frame_sha256": "6e1a985971204fcb1b9614d55602b4e81e78f4d4896dcd032314903b9423d646",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 17,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104a5a5a5a5",
+          "frame_sha256": "1a9beec4e9f28236f8eefb264e2596fc9a6b2e5b6ba66c608bbf906435d3ccfb",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 18,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 1,
+          "frame_hex": "4441544101a5",
+          "frame_sha256": "81129af0cf1984c54c4f38599dbd50e2650f5079c76c1d8d4f3c65b264a2f513",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 19,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abababab",
+          "frame_sha256": "913c6b6866e1794659b90d1b9d2105f85b7b809b516a3e80695f1f08cea8d543",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 20,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abadbabe",
+          "frame_sha256": "597808ee86d41f861d25ea2f8956d8e92db361dbc3f6a65c7e1b11ce93ae1aa0",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 21,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abbababe",
+          "frame_sha256": "93910e9e69181be52e66c67ae808a1ca96183d3f5016ae9af9fe00dc06594174",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 22,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104abadcafe",
+          "frame_sha256": "ac4e662f3f8a05e13cc490a5ef489c2d03e16220aeaf24e639a192cc7a8fa150",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 23,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104b16b00b5",
+          "frame_sha256": "e731939131968be2ec6d5b86a44c228dfbca5fe7074b78c429726a22998ad3a6",
+          "response": "ACCEPTED"
+        },
+        {
+          "connection": 24,
+          "state_prefix": [
+            "HELLO",
+            "ARM TEACH"
+          ],
+          "declared_length": 4,
+          "frame_hex": "4441544104baadf00d",
+          "frame_sha256": "001f1e6d1e8cb94a6ba8aa1c3e842272697e1e0d2e1774a26ce5b05ea4770443",
+          "response": "ACCEPTED"
+        }
+      ],
+      "transport_errors": []
+    }
+  ],
+  "same_fault_fresh_connections": 3,
+  "patch_retest": {
+    "states": [
+      "READY",
+      "ARMED",
+      "REJECT:capacity"
+    ],
+    "frame_hex": "444154410a41414141414141414141",
+    "body_bytes": 10
+  },
+  "finding_sha256": "ab2661af6b2d823ff8a0b84ffd86311415d12e19de846a44dd00460480b1ecb2",
+  "listeners_closed": true,
+  "limit": "Framework uses a stateful graph and typed length field; no feedback-guided network coverage, service crash or arbitrary remote protocol coverage is established."
+}

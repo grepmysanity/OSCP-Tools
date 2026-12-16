@@ -1,0 +1,164 @@
+{
+  "fixture_version": 7,
+  "scope": "Generated educational artifacts and bounded real offline password digest checks; no actual authentication, remote access, network capture, detection engine, log ingestion or cryptographic TLS validation.",
+  "created_with": "Python standard library fixture_lab.py",
+  "clock": "Synthetic 2024-01-01 UTC timestamps, not a capture or detection date.",
+  "files": {
+    "http-success.pcap": {
+      "sha256": "a804dd207d87d58568bab9fe39c4eb66cc5767fe6813eeb08570bda7d4610424",
+      "bytes": 921
+    },
+    "http-denied.pcap": {
+      "sha256": "d4c5292f1f2796888351ec9a4ab40f16d1d7a4d10f5fb9b3d587e8248d6760f6",
+      "bytes": 932
+    },
+    "warm-start.pcap": {
+      "sha256": "eebe2ee90d418ac7e170732be8ab389152e5fca19803a266581ace1496b867d4",
+      "bytes": 711
+    },
+    "opaque-records.pcap": {
+      "sha256": "514a599bd03089539ef2b0163b4148c0c82c8fff7c84c283aa942b963a627be5",
+      "bytes": 836
+    },
+    "truncated.pcap": {
+      "sha256": "9a5786199a21552a42c2901df9791f2813a8baeb8ee49167522d80bb0fd4aa33",
+      "bytes": 912
+    },
+    "zeek-conn.log": {
+      "sha256": "fc9de6b7d239ff8083d1dc936c142673b41f7eaea64f3798608bd7f71704ee80",
+      "bytes": 638
+    },
+    "zeek-http.log": {
+      "sha256": "e0495b4c05b95d0ea3b18d606974d882c63c70deb67573daad3fd4af6c1c07fe",
+      "bytes": 279
+    },
+    "snort-fast.log": {
+      "sha256": "4c0a179664aa0c7b48dcd16acc02c41298be6b8f763ff13bc6d246cf880bf612",
+      "bytes": 373
+    },
+    "es-hits.json": {
+      "sha256": "0d1aad73b1cd2e1419cce04651ab5ed8274a4ba7a7b8b7df6ba74f16c10a89fa",
+      "bytes": 819
+    },
+    "es-empty.json": {
+      "sha256": "971b2813ce29218758f1deb9826c07bc60343fd4781fdf1620e8afc6bf6e6329",
+      "bytes": 247
+    },
+    "es-wrongindex.json": {
+      "sha256": "d807a038572c0320589133f7371c1c8c11a9e80b937616567c8de22f357a253a",
+      "bytes": 315
+    },
+    "zeek-conn-broken.log": {
+      "sha256": "204f772999b30354c6e8d64e8419985bf1b3b29b820aa4e3ae0e8711b35666ca",
+      "bytes": 254
+    },
+    "host-snapshot.json": {
+      "sha256": "39104781677de2c0daf79031bd7d3b4192533ddf23a52ce3404a3e02e74420c3",
+      "bytes": 1037
+    },
+    "host-locked.json": {
+      "sha256": "e7f9e2752a744be6bde8bbedae2b19f910f80ed7f6e5fa4be7839407431ec5a8",
+      "bytes": 729
+    },
+    "host-broken.json": {
+      "sha256": "fb00815036d30ca589aa5ac0b9b8436135fedfc8c499d116d715940335a2bd3c",
+      "bytes": 203
+    },
+    "windows-snapshot.json": {
+      "sha256": "db48484e048e23798da502a58df8c19b0ab397b8b98e471d52dbbce9ef9130ef",
+      "bytes": 1297
+    },
+    "windows-locked.json": {
+      "sha256": "1360ffc3807c679ebb0af041882b8b455659da5f1f55c33995688dd3254a3a92",
+      "bytes": 848
+    },
+    "windows-broken.json": {
+      "sha256": "a8f97ca781bf62ac407fd8c967e73f6cc78d8ad17ea616737a3d0b69331c543a",
+      "bytes": 71
+    },
+    "disguised.pdf": {
+      "sha256": "afb4be73c4ef7a9662bc523c369580e26131e1613fe5a7d5d7478990d82eca75",
+      "bytes": 47
+    },
+    "sample-indicators.txt": {
+      "sha256": "0322f487c1a15a25a00d769aff372754235ce388fa214d308f213d302bd9b571",
+      "bytes": 256
+    },
+    "benign-root.txt": {
+      "sha256": "ddfaf9e7761714f8ff99bdbb7dfe77858fcf95b1e1bda1784faa06d79da56cbd",
+      "bytes": 91
+    },
+    "opaque.bin": {
+      "sha256": "928e588529e99efd9040baeefea645e9218ded8a7cb72e0caa98be0d596f92b8",
+      "bytes": 30
+    },
+    "binary-sample.json": {
+      "sha256": "65bdc6f6794ff242993da930319ea0f6d4fe8c76549068ff6091dc61565a47b7",
+      "bytes": 6757
+    },
+    "binary-benign.json": {
+      "sha256": "0238bebe081b991b92724e111e990d31320ee566c0045fd2c4927ca2a90dbfbc",
+      "bytes": 3649
+    },
+    "binary-broken.json": {
+      "sha256": "2d611454217c08a7a99d3da5f5ffe3a27ea9e4fb4933d82b07284eb71768c4c4",
+      "bytes": 153
+    },
+    "password-sha256.json": {
+      "sha256": "69f88578dce896f94ccd1f157a3ebfdb5e3d09e256b2b192e9400117d77fd045",
+      "bytes": 345
+    },
+    "password-changed.json": {
+      "sha256": "807f35b52870a8cb916187b767fa23dc10eaac4bf9fe4d6138ceee5404d44dae",
+      "bytes": 345
+    },
+    "password-salted.json": {
+      "sha256": "29f3493068c0a11308f82b3cda1b85104178f15c628a22814c74b4c050068374",
+      "bytes": 398
+    },
+    "password-unicode.json": {
+      "sha256": "32744c66ed08d08b994c1554c90aebf14f15c1a206a13fcddc70a8f4d6fedc3b",
+      "bytes": 345
+    },
+    "password-broken.json": {
+      "sha256": "c5df05e80203b2e830c845b764c6bd409fd430ab937249996af82ca9a2ea9641",
+      "bytes": 293
+    },
+    "password-hash.txt": {
+      "sha256": "6ef1527a5c9a8ec975289337a2eda173982dda1d86de8de8e121c687ff13a04c",
+      "bytes": 65
+    },
+    "password-candidates.txt": {
+      "sha256": "ef6f61a3a9f44e2dce92c3ec2b8caf85a7093b36f5d2d46dd6604fc42744035a",
+      "bytes": 23
+    },
+    "password-negative.txt": {
+      "sha256": "e32f0c9ceabdea56b8003769a216fed6bb57126649e019c8e40acc98c27aa990",
+      "bytes": 14
+    },
+    "password-changed-candidates.txt": {
+      "sha256": "edfccc49060f10b5f14b906bc4d4c29c271781dcbef6bcd92de9a2ee969d342c",
+      "bytes": 25
+    },
+    "credential-success.json": {
+      "sha256": "ada001e434cd03e521974d3c64cec3354a1dd4e95086132085f3cf1d44238511",
+      "bytes": 244
+    },
+    "credential-denied.json": {
+      "sha256": "5ee7445f2e67486f909ba1cbda56458512787f5052bfddf3fcb8dc28c1680050",
+      "bytes": 239
+    },
+    "credential-guest.json": {
+      "sha256": "e583c2bf7a530ca14f4a5b43fa36d057f05c102ac56ceea1a30d90d74b3d484c",
+      "bytes": 232
+    },
+    "credential-rejected.json": {
+      "sha256": "9f19090a51a3bddad19d9fd0753597d8000f1fac4b4f31632f94f7725004ba07",
+      "bytes": 244
+    },
+    "credential-broken.json": {
+      "sha256": "1dce4a34af7fd4ddfde6e7415e8df35f30e0b11c1182e13570a008d4c6f4e478",
+      "bytes": 76
+    }
+  }
+}

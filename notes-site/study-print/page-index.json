@@ -1,0 +1,1875 @@
+{
+  "schema_version": 1,
+  "revision": "2026-10-06",
+  "status": "passed",
+  "pdf_count": 10,
+  "technical_units": 37,
+  "cissp_units": 28,
+  "original_cases": 30,
+  "editions": [
+    {
+      "file": "technical-full-a4.pdf",
+      "format": "a4",
+      "pages": 47,
+      "bytes": 145751,
+      "sha256": "83af323feac5bef45eb4cdf533bf3c5cb177559f848b5502f99fe94fe939209d",
+      "page_size_points": [
+        595.28,
+        841.89
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "automation-artifact-boundaries",
+          "label": "automation-artifact-boundaries \u00b7 Retest automation, repository and loader boundaries",
+          "page": 4
+        },
+        {
+          "id": "binary-static-analysis",
+          "label": "binary-static-analysis \u00b7 Statically triage an executable\u2019s structure without overclaiming",
+          "page": 5
+        },
+        {
+          "id": "certificate-revocation-retest",
+          "label": "certificate-revocation-retest \u00b7 Test certificate revocation at the consuming service",
+          "page": 6
+        },
+        {
+          "id": "client-runtime-policy",
+          "label": "client-runtime-policy \u00b7 Separate client runtime, origin and enforcement layers",
+          "page": 7
+        },
+        {
+          "id": "credential-validation",
+          "label": "credential-validation \u00b7 Validate a credential\u2019s useful capability",
+          "page": 8
+        },
+        {
+          "id": "cryptographic-constructions",
+          "label": "cryptographic-constructions \u00b7 Test CTR, GCM and CBC construction controls",
+          "page": 9
+        },
+        {
+          "id": "enterprise-access-retest",
+          "label": "enterprise-access-retest \u00b7 Retest object authorization across owned tenants",
+          "page": 10
+        },
+        {
+          "id": "enterprise-hop-boundaries",
+          "label": "enterprise-hop-boundaries \u00b7 Separate SQL and directory rights across enterprise hops",
+          "page": 11
+        },
+        {
+          "id": "feedback-guided-fuzzing",
+          "label": "feedback-guided-fuzzing \u00b7 Run feedback-guided source fuzzing and verify the finding",
+          "page": 12
+        },
+        {
+          "id": "file-artifact-triage",
+          "label": "file-artifact-triage \u00b7 Triage a file artifact without overclaiming",
+          "page": 13
+        },
+        {
+          "id": "gxcs-route-rehearsal",
+          "label": "gxcs-route-rehearsal \u00b7 GXCS original mixed rehearsal",
+          "page": 14
+        },
+        {
+          "id": "gxpn-route-rehearsal",
+          "label": "gxpn-route-rehearsal \u00b7 GXPN original mixed rehearsal",
+          "page": 15
+        },
+        {
+          "id": "gxpt-route-rehearsal",
+          "label": "gxpt-route-rehearsal \u00b7 GXPT original mixed rehearsal",
+          "page": 16
+        },
+        {
+          "id": "host-evaluation",
+          "label": "host-evaluation \u00b7 Evaluate a Linux host\u2019s effective permissions and unsafe configuration",
+          "page": 17
+        },
+        {
+          "id": "kerberos-service-acceptance",
+          "label": "kerberos-service-acceptance \u00b7 Verify an accepting Kerberos application and key transition",
+          "page": 18
+        },
+        {
+          "id": "kerberos-ticket-scope",
+          "label": "kerberos-ticket-scope \u00b7 Trace keytabs, ticket caches and fresh Kerberos context",
+          "page": 19
+        },
+        {
+          "id": "linux-controlled-flow",
+          "label": "linux-controlled-flow \u00b7 Execute harmless Linux code and an explicit return chain",
+          "page": 20
+        },
+        {
+          "id": "linux-host-retest",
+          "label": "linux-host-retest \u00b7 Retest Linux permissions, ACLs and service cleanup",
+          "page": 21
+        },
+        {
+          "id": "linux-runtime-triage",
+          "label": "linux-runtime-triage \u00b7 Diagnose a Linux memory fault without claiming execution control",
+          "page": 22
+        },
+        {
+          "id": "log-query-validation",
+          "label": "log-query-validation \u00b7 Validate log queries and ingestion assumptions",
+          "page": 23
+        },
+        {
+          "id": "metadata-provenance",
+          "label": "metadata-provenance \u00b7 Extract document leads and verify asset provenance",
+          "page": 24
+        },
+        {
+          "id": "mixed-analysis-practice",
+          "label": "mixed-analysis-practice \u00b7 Combine host, log, file and binary analysis under constraints",
+          "page": 25
+        },
+        {
+          "id": "network-correlation",
+          "label": "network-correlation \u00b7 Correlate reassembled packets with Snort and Zeek",
+          "page": 26
+        },
+        {
+          "id": "network-log-investigation",
+          "label": "network-log-investigation \u00b7 Investigate Snort, Zeek and Elasticsearch evidence",
+          "page": 27
+        },
+        {
+          "id": "offline-password-recovery",
+          "label": "offline-password-recovery \u00b7 Recover and verify a password offline without overclaiming access",
+          "page": 28
+        },
+        {
+          "id": "osep-route-rehearsal",
+          "label": "osep-route-rehearsal \u00b7 OSEP original mixed rehearsal",
+          "page": 29
+        },
+        {
+          "id": "packet-investigation",
+          "label": "packet-investigation \u00b7 Investigate packet evidence without overclaiming",
+          "page": 30
+        },
+        {
+          "id": "robust-scripting",
+          "label": "robust-scripting \u00b7 Adapt a small script with bounded byte input and honest failure states",
+          "page": 31
+        },
+        {
+          "id": "source-fuzzing",
+          "label": "source-fuzzing \u00b7 Fuzz a source harness, measure coverage and reduce a reproducible fault",
+          "page": 32
+        },
+        {
+          "id": "ssh-agent-scope",
+          "label": "ssh-agent-scope \u00b7 Distinguish SSH keys, agents and delegated use",
+          "page": 33
+        },
+        {
+          "id": "stateful-protocol-fuzzing",
+          "label": "stateful-protocol-fuzzing \u00b7 Fuzz a stateful loopback protocol and preserve its prefix",
+          "page": 34
+        },
+        {
+          "id": "task-channel-lifecycle",
+          "label": "task-channel-lifecycle \u00b7 Trace an owned task-channel lifecycle",
+          "page": 35
+        },
+        {
+          "id": "windows-control-flow",
+          "label": "windows-control-flow \u00b7 Diagnose boundary effects and Windows execution controls",
+          "page": 36
+        },
+        {
+          "id": "windows-event-access",
+          "label": "windows-event-access \u00b7 Correlate Windows events with token and object access",
+          "page": 37
+        },
+        {
+          "id": "windows-host-evaluation",
+          "label": "windows-host-evaluation \u00b7 Evaluate a Windows host\u2019s token, services, firewall and object permissions",
+          "page": 38
+        },
+        {
+          "id": "windows-pe-abi",
+          "label": "windows-pe-abi \u00b7 Read a Windows PE and verify ABI prerequisites",
+          "page": 39
+        },
+        {
+          "id": "windows-post-access",
+          "label": "windows-post-access \u00b7 Verify Windows identity, process and post-access capability",
+          "page": 40
+        },
+        {
+          "id": "source-register",
+          "label": "source-register \u00b7 Source register and allowance boundaries",
+          "page": 41
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "technical-full",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "technical-short-a4.pdf",
+      "format": "a4",
+      "pages": 22,
+      "bytes": 115216,
+      "sha256": "5c5de3287db51ae7e621dd7f6b33c63c08b6d743f00f3a03d4e60ef6586e815d",
+      "page_size_points": [
+        595.28,
+        841.89
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "automation-artifact-boundaries",
+          "label": "automation-artifact-boundaries \u00b7 Retest automation, repository and loader boundaries",
+          "page": 4
+        },
+        {
+          "id": "binary-static-analysis",
+          "label": "binary-static-analysis \u00b7 Statically triage an executable\u2019s structure without overclaiming",
+          "page": 4
+        },
+        {
+          "id": "certificate-revocation-retest",
+          "label": "certificate-revocation-retest \u00b7 Test certificate revocation at the consuming service",
+          "page": 4
+        },
+        {
+          "id": "client-runtime-policy",
+          "label": "client-runtime-policy \u00b7 Separate client runtime, origin and enforcement layers",
+          "page": 4
+        },
+        {
+          "id": "credential-validation",
+          "label": "credential-validation \u00b7 Validate a credential\u2019s useful capability",
+          "page": 5
+        },
+        {
+          "id": "cryptographic-constructions",
+          "label": "cryptographic-constructions \u00b7 Test CTR, GCM and CBC construction controls",
+          "page": 5
+        },
+        {
+          "id": "enterprise-access-retest",
+          "label": "enterprise-access-retest \u00b7 Retest object authorization across owned tenants",
+          "page": 5
+        },
+        {
+          "id": "enterprise-hop-boundaries",
+          "label": "enterprise-hop-boundaries \u00b7 Separate SQL and directory rights across enterprise hops",
+          "page": 6
+        },
+        {
+          "id": "feedback-guided-fuzzing",
+          "label": "feedback-guided-fuzzing \u00b7 Run feedback-guided source fuzzing and verify the finding",
+          "page": 6
+        },
+        {
+          "id": "file-artifact-triage",
+          "label": "file-artifact-triage \u00b7 Triage a file artifact without overclaiming",
+          "page": 6
+        },
+        {
+          "id": "gxcs-route-rehearsal",
+          "label": "gxcs-route-rehearsal \u00b7 GXCS original mixed rehearsal",
+          "page": 6
+        },
+        {
+          "id": "gxpn-route-rehearsal",
+          "label": "gxpn-route-rehearsal \u00b7 GXPN original mixed rehearsal",
+          "page": 7
+        },
+        {
+          "id": "gxpt-route-rehearsal",
+          "label": "gxpt-route-rehearsal \u00b7 GXPT original mixed rehearsal",
+          "page": 7
+        },
+        {
+          "id": "host-evaluation",
+          "label": "host-evaluation \u00b7 Evaluate a Linux host\u2019s effective permissions and unsafe configuration",
+          "page": 7
+        },
+        {
+          "id": "kerberos-service-acceptance",
+          "label": "kerberos-service-acceptance \u00b7 Verify an accepting Kerberos application and key transition",
+          "page": 8
+        },
+        {
+          "id": "kerberos-ticket-scope",
+          "label": "kerberos-ticket-scope \u00b7 Trace keytabs, ticket caches and fresh Kerberos context",
+          "page": 8
+        },
+        {
+          "id": "linux-controlled-flow",
+          "label": "linux-controlled-flow \u00b7 Execute harmless Linux code and an explicit return chain",
+          "page": 8
+        },
+        {
+          "id": "linux-host-retest",
+          "label": "linux-host-retest \u00b7 Retest Linux permissions, ACLs and service cleanup",
+          "page": 9
+        },
+        {
+          "id": "linux-runtime-triage",
+          "label": "linux-runtime-triage \u00b7 Diagnose a Linux memory fault without claiming execution control",
+          "page": 9
+        },
+        {
+          "id": "log-query-validation",
+          "label": "log-query-validation \u00b7 Validate log queries and ingestion assumptions",
+          "page": 9
+        },
+        {
+          "id": "metadata-provenance",
+          "label": "metadata-provenance \u00b7 Extract document leads and verify asset provenance",
+          "page": 9
+        },
+        {
+          "id": "mixed-analysis-practice",
+          "label": "mixed-analysis-practice \u00b7 Combine host, log, file and binary analysis under constraints",
+          "page": 10
+        },
+        {
+          "id": "network-correlation",
+          "label": "network-correlation \u00b7 Correlate reassembled packets with Snort and Zeek",
+          "page": 10
+        },
+        {
+          "id": "network-log-investigation",
+          "label": "network-log-investigation \u00b7 Investigate Snort, Zeek and Elasticsearch evidence",
+          "page": 10
+        },
+        {
+          "id": "offline-password-recovery",
+          "label": "offline-password-recovery \u00b7 Recover and verify a password offline without overclaiming access",
+          "page": 11
+        },
+        {
+          "id": "osep-route-rehearsal",
+          "label": "osep-route-rehearsal \u00b7 OSEP original mixed rehearsal",
+          "page": 11
+        },
+        {
+          "id": "packet-investigation",
+          "label": "packet-investigation \u00b7 Investigate packet evidence without overclaiming",
+          "page": 11
+        },
+        {
+          "id": "robust-scripting",
+          "label": "robust-scripting \u00b7 Adapt a small script with bounded byte input and honest failure states",
+          "page": 12
+        },
+        {
+          "id": "source-fuzzing",
+          "label": "source-fuzzing \u00b7 Fuzz a source harness, measure coverage and reduce a reproducible fault",
+          "page": 12
+        },
+        {
+          "id": "ssh-agent-scope",
+          "label": "ssh-agent-scope \u00b7 Distinguish SSH keys, agents and delegated use",
+          "page": 12
+        },
+        {
+          "id": "stateful-protocol-fuzzing",
+          "label": "stateful-protocol-fuzzing \u00b7 Fuzz a stateful loopback protocol and preserve its prefix",
+          "page": 13
+        },
+        {
+          "id": "task-channel-lifecycle",
+          "label": "task-channel-lifecycle \u00b7 Trace an owned task-channel lifecycle",
+          "page": 13
+        },
+        {
+          "id": "windows-control-flow",
+          "label": "windows-control-flow \u00b7 Diagnose boundary effects and Windows execution controls",
+          "page": 13
+        },
+        {
+          "id": "windows-event-access",
+          "label": "windows-event-access \u00b7 Correlate Windows events with token and object access",
+          "page": 14
+        },
+        {
+          "id": "windows-host-evaluation",
+          "label": "windows-host-evaluation \u00b7 Evaluate a Windows host\u2019s token, services, firewall and object permissions",
+          "page": 14
+        },
+        {
+          "id": "windows-pe-abi",
+          "label": "windows-pe-abi \u00b7 Read a Windows PE and verify ABI prerequisites",
+          "page": 14
+        },
+        {
+          "id": "windows-post-access",
+          "label": "windows-post-access \u00b7 Verify Windows identity, process and post-access capability",
+          "page": 15
+        },
+        {
+          "id": "source-register",
+          "label": "source-register \u00b7 Source register and allowance boundaries",
+          "page": 16
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "technical-short",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "cissp-study-a4.pdf",
+      "format": "a4",
+      "pages": 43,
+      "bytes": 142501,
+      "sha256": "a411bfcf5dc4b317ff1253e2e191826908b6c262cc9611e4697d92f1c73a2d80",
+      "page_size_points": [
+        595.28,
+        841.89
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "assessment-sampling-assurance",
+          "label": "assessment-sampling-assurance \u00b7 Choose assessment samples and defensible assurance claims (CISSP D6)",
+          "page": 4
+        },
+        {
+          "id": "assessment-testing",
+          "label": "assessment-testing \u00b7 Choose and bound a security assessment (CISSP Domain 6)",
+          "page": 5
+        },
+        {
+          "id": "asset-handling-lifecycle",
+          "label": "asset-handling-lifecycle \u00b7 Retest asset ownership, handling, retention and disposal",
+          "page": 7
+        },
+        {
+          "id": "asset-security",
+          "label": "asset-security \u00b7 Classify, own and handle data across its lifecycle (CISSP Domain 2)",
+          "page": 8
+        },
+        {
+          "id": "assurance-metrics-closure",
+          "label": "assurance-metrics-closure \u00b7 Use honest assurance denominators and issue-closure evidence",
+          "page": 10
+        },
+        {
+          "id": "backup-recovery-retest",
+          "label": "backup-recovery-retest \u00b7 Measure recovery through a restored business operation",
+          "page": 11
+        },
+        {
+          "id": "cissp-route-rehearsal",
+          "label": "cissp-route-rehearsal \u00b7 CISSP original mixed rehearsal",
+          "page": 12
+        },
+        {
+          "id": "cloud-facility-safety",
+          "label": "cloud-facility-safety \u00b7 Review cloud, facility and safety failure dependencies (CISSP D3)",
+          "page": 13
+        },
+        {
+          "id": "dependency-recovery-exercise",
+          "label": "dependency-recovery-exercise \u00b7 Plan recovery from business read through shared dependencies (CISSP D7)",
+          "page": 14
+        },
+        {
+          "id": "dependency-release-decision",
+          "label": "dependency-release-decision \u00b7 Connect dependency evidence, lifecycle gates and release decisions (CISSP D8)",
+          "page": 15
+        },
+        {
+          "id": "dual-stack-wireless-boundaries",
+          "label": "dual-stack-wireless-boundaries \u00b7 Review dual-stack, wireless and encrypted visibility (CISSP D4)",
+          "page": 16
+        },
+        {
+          "id": "federation-consumer-review",
+          "label": "federation-consumer-review \u00b7 Review federation consumers, cached sessions and nonhuman owners (CISSP D5)",
+          "page": 17
+        },
+        {
+          "id": "federation-workload-identity",
+          "label": "federation-workload-identity \u00b7 Constrain federation assertions and workload identity",
+          "page": 18
+        },
+        {
+          "id": "governance-obligation-register",
+          "label": "governance-obligation-register \u00b7 Build an accountable governance and obligation register",
+          "page": 19
+        },
+        {
+          "id": "governance-risk",
+          "label": "governance-risk \u00b7 Govern risk through accountable business decisions (CISSP Domain 1)",
+          "page": 20
+        },
+        {
+          "id": "identity-governance",
+          "label": "identity-governance \u00b7 Govern identity from enrollment through verified revocation (CISSP Domain 5)",
+          "page": 23
+        },
+        {
+          "id": "identity-session-revocation",
+          "label": "identity-session-revocation \u00b7 Verify effective joiner, mover and leaver access",
+          "page": 25
+        },
+        {
+          "id": "incident-change-evidence",
+          "label": "incident-change-evidence \u00b7 Preserve incident evidence and controlled change recovery",
+          "page": 26
+        },
+        {
+          "id": "jurisdiction-people-supplier",
+          "label": "jurisdiction-people-supplier \u00b7 Resolve jurisdiction, people and supplier decision ownership (CISSP D1)",
+          "page": 27
+        },
+        {
+          "id": "key-lifecycle-resilience",
+          "label": "key-lifecycle-resilience \u00b7 Design key lifecycle and recoverable trust",
+          "page": 28
+        },
+        {
+          "id": "network-security-design",
+          "label": "network-security-design \u00b7 Design trust zones, channels and control placement (CISSP Domain 4)",
+          "page": 29
+        },
+        {
+          "id": "operations-recovery",
+          "label": "operations-recovery \u00b7 Contain an incident and verify business recovery (CISSP Domain 7)",
+          "page": 30
+        },
+        {
+          "id": "release-provenance-gate",
+          "label": "release-provenance-gate \u00b7 Gate secure development and release on bound evidence",
+          "page": 33
+        },
+        {
+          "id": "retention-copy-hold",
+          "label": "retention-copy-hold \u00b7 Apply retention and hold across copies and media (CISSP D2)",
+          "page": 34
+        },
+        {
+          "id": "security-architecture",
+          "label": "security-architecture \u00b7 Design protection with explicit failure and key lifecycles (CISSP Domain 3)",
+          "page": 35
+        },
+        {
+          "id": "security-decision",
+          "label": "security-decision \u00b7 Make a defensible security decision",
+          "page": 38
+        },
+        {
+          "id": "software-development-security",
+          "label": "software-development-security \u00b7 Build security into the lifecycle and supply chain (CISSP Domain 8)",
+          "page": 39
+        },
+        {
+          "id": "trust-boundary-design",
+          "label": "trust-boundary-design \u00b7 Compare architecture models and actual TLS trust boundaries",
+          "page": 41
+        },
+        {
+          "id": "source-register",
+          "label": "source-register \u00b7 Source register and allowance boundaries",
+          "page": 42
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "cissp-study",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "practice-workbook-a4.pdf",
+      "format": "a4",
+      "pages": 33,
+      "bytes": 94649,
+      "sha256": "3f6f9731ec625916c5d1f63df21d1e40af88b53c3be64e6ecb50a7f064d9ebde",
+      "page_size_points": [
+        595.28,
+        841.89
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "GXPN-R01",
+          "label": "GXPN-R01 \u00b7 A smaller input loses the fault",
+          "page": 4
+        },
+        {
+          "id": "GXPN-R02",
+          "label": "GXPN-R02 \u00b7 A gadget address belongs to another build",
+          "page": 5
+        },
+        {
+          "id": "GXPN-R03",
+          "label": "GXPN-R03 \u00b7 RW bytes fault; RX request is denied",
+          "page": 6
+        },
+        {
+          "id": "GXPN-R04",
+          "label": "GXPN-R04 \u00b7 Two valid tags with a reused nonce",
+          "page": 7
+        },
+        {
+          "id": "GXPN-R05",
+          "label": "GXPN-R05 \u00b7 Uniform rejection before decryption",
+          "page": 8
+        },
+        {
+          "id": "GXPN-R06",
+          "label": "GXPN-R06 \u00b7 Flag present, execution untested",
+          "page": 9
+        },
+        {
+          "id": "GXCS-R01",
+          "label": "GXCS-R01 \u00b7 SF alongside missing bytes",
+          "page": 10
+        },
+        {
+          "id": "GXCS-R02",
+          "label": "GXCS-R02 \u00b7 Owner denied despite a named-user grant",
+          "page": 11
+        },
+        {
+          "id": "GXCS-R03",
+          "label": "GXCS-R03 \u00b7 A logon ID comes from the wrong actor field",
+          "page": 12
+        },
+        {
+          "id": "GXCS-R04",
+          "label": "GXCS-R04 \u00b7 An author string is mistaken for ownership",
+          "page": 13
+        },
+        {
+          "id": "GXCS-R05",
+          "label": "GXCS-R05 \u00b7 Zero hits after a shard failure",
+          "page": 14
+        },
+        {
+          "id": "GXCS-R06",
+          "label": "GXCS-R06 \u00b7 Digest match versus live identity",
+          "page": 15
+        },
+        {
+          "id": "GXPT-R01",
+          "label": "GXPT-R01 \u00b7 Reachable health page without a task",
+          "page": 16
+        },
+        {
+          "id": "GXPT-R02",
+          "label": "GXPT-R02 \u00b7 Authenticated access crosses a tenant boundary",
+          "page": 17
+        },
+        {
+          "id": "GXPT-R03",
+          "label": "GXPT-R03 \u00b7 Recon lead has no verification",
+          "page": 18
+        },
+        {
+          "id": "GXPT-R04",
+          "label": "GXPT-R04 \u00b7 Duplicate acknowledgment is counted twice",
+          "page": 19
+        },
+        {
+          "id": "GXPT-R05",
+          "label": "GXPT-R05 \u00b7 Role does not confer operating-system access",
+          "page": 20
+        },
+        {
+          "id": "GXPT-R06",
+          "label": "GXPT-R06 \u00b7 The listener survives the assessment",
+          "page": 21
+        },
+        {
+          "id": "OSEP-R01",
+          "label": "OSEP-R01 \u00b7 Audit mode is mistaken for a block",
+          "page": 22
+        },
+        {
+          "id": "OSEP-R02",
+          "label": "OSEP-R02 \u00b7 An allowed parent path has an exception",
+          "page": 23
+        },
+        {
+          "id": "OSEP-R03",
+          "label": "OSEP-R03 \u00b7 Managed output is generalized to Windows",
+          "page": 24
+        },
+        {
+          "id": "OSEP-R04",
+          "label": "OSEP-R04 \u00b7 Opening Office does not execute a macro",
+          "page": 25
+        },
+        {
+          "id": "OSEP-R05",
+          "label": "OSEP-R05 \u00b7 Successful policy text, wrong detection layer",
+          "page": 26
+        },
+        {
+          "id": "OSEP-R06",
+          "label": "OSEP-R06 \u00b7 Channel access is confused with proxy visibility",
+          "page": 27
+        },
+        {
+          "id": "CISSP-R01",
+          "label": "CISSP-R01 \u00b7 An analyst accepts residual risk",
+          "page": 28
+        },
+        {
+          "id": "CISSP-R02",
+          "label": "CISSP-R02 \u00b7 Retention copied from another data class",
+          "page": 29
+        },
+        {
+          "id": "CISSP-R03",
+          "label": "CISSP-R03 \u00b7 Separate regions share one key authority",
+          "page": 30
+        },
+        {
+          "id": "CISSP-R04",
+          "label": "CISSP-R04 \u00b7 Transfer removes the group but leaves sessions",
+          "page": 31
+        },
+        {
+          "id": "CISSP-R05",
+          "label": "CISSP-R05 \u00b7 Recovered system misses the business target",
+          "page": 32
+        },
+        {
+          "id": "CISSP-R06",
+          "label": "CISSP-R06 \u00b7 A green build becomes assurance for every flow",
+          "page": 33
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "practice-workbook",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "reasoning-key-a4.pdf",
+      "format": "a4",
+      "pages": 33,
+      "bytes": 103957,
+      "sha256": "00f679917d7949e9a59c789f8aabf1030397efe7f4794309b8961ff228755987",
+      "page_size_points": [
+        595.28,
+        841.89
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "GXPN-R01",
+          "label": "GXPN-R01 \u00b7 A smaller input loses the fault",
+          "page": 4
+        },
+        {
+          "id": "GXPN-R02",
+          "label": "GXPN-R02 \u00b7 A gadget address belongs to another build",
+          "page": 5
+        },
+        {
+          "id": "GXPN-R03",
+          "label": "GXPN-R03 \u00b7 RW bytes fault; RX request is denied",
+          "page": 6
+        },
+        {
+          "id": "GXPN-R04",
+          "label": "GXPN-R04 \u00b7 Two valid tags with a reused nonce",
+          "page": 7
+        },
+        {
+          "id": "GXPN-R05",
+          "label": "GXPN-R05 \u00b7 Uniform rejection before decryption",
+          "page": 8
+        },
+        {
+          "id": "GXPN-R06",
+          "label": "GXPN-R06 \u00b7 Flag present, execution untested",
+          "page": 9
+        },
+        {
+          "id": "GXCS-R01",
+          "label": "GXCS-R01 \u00b7 SF alongside missing bytes",
+          "page": 10
+        },
+        {
+          "id": "GXCS-R02",
+          "label": "GXCS-R02 \u00b7 Owner denied despite a named-user grant",
+          "page": 11
+        },
+        {
+          "id": "GXCS-R03",
+          "label": "GXCS-R03 \u00b7 A logon ID comes from the wrong actor field",
+          "page": 12
+        },
+        {
+          "id": "GXCS-R04",
+          "label": "GXCS-R04 \u00b7 An author string is mistaken for ownership",
+          "page": 13
+        },
+        {
+          "id": "GXCS-R05",
+          "label": "GXCS-R05 \u00b7 Zero hits after a shard failure",
+          "page": 14
+        },
+        {
+          "id": "GXCS-R06",
+          "label": "GXCS-R06 \u00b7 Digest match versus live identity",
+          "page": 15
+        },
+        {
+          "id": "GXPT-R01",
+          "label": "GXPT-R01 \u00b7 Reachable health page without a task",
+          "page": 16
+        },
+        {
+          "id": "GXPT-R02",
+          "label": "GXPT-R02 \u00b7 Authenticated access crosses a tenant boundary",
+          "page": 17
+        },
+        {
+          "id": "GXPT-R03",
+          "label": "GXPT-R03 \u00b7 Recon lead has no verification",
+          "page": 18
+        },
+        {
+          "id": "GXPT-R04",
+          "label": "GXPT-R04 \u00b7 Duplicate acknowledgment is counted twice",
+          "page": 19
+        },
+        {
+          "id": "GXPT-R05",
+          "label": "GXPT-R05 \u00b7 Role does not confer operating-system access",
+          "page": 20
+        },
+        {
+          "id": "GXPT-R06",
+          "label": "GXPT-R06 \u00b7 The listener survives the assessment",
+          "page": 21
+        },
+        {
+          "id": "OSEP-R01",
+          "label": "OSEP-R01 \u00b7 Audit mode is mistaken for a block",
+          "page": 22
+        },
+        {
+          "id": "OSEP-R02",
+          "label": "OSEP-R02 \u00b7 An allowed parent path has an exception",
+          "page": 23
+        },
+        {
+          "id": "OSEP-R03",
+          "label": "OSEP-R03 \u00b7 Managed output is generalized to Windows",
+          "page": 24
+        },
+        {
+          "id": "OSEP-R04",
+          "label": "OSEP-R04 \u00b7 Opening Office does not execute a macro",
+          "page": 25
+        },
+        {
+          "id": "OSEP-R05",
+          "label": "OSEP-R05 \u00b7 Successful policy text, wrong detection layer",
+          "page": 26
+        },
+        {
+          "id": "OSEP-R06",
+          "label": "OSEP-R06 \u00b7 Channel access is confused with proxy visibility",
+          "page": 27
+        },
+        {
+          "id": "CISSP-R01",
+          "label": "CISSP-R01 \u00b7 An analyst accepts residual risk",
+          "page": 28
+        },
+        {
+          "id": "CISSP-R02",
+          "label": "CISSP-R02 \u00b7 Retention copied from another data class",
+          "page": 29
+        },
+        {
+          "id": "CISSP-R03",
+          "label": "CISSP-R03 \u00b7 Separate regions share one key authority",
+          "page": 30
+        },
+        {
+          "id": "CISSP-R04",
+          "label": "CISSP-R04 \u00b7 Transfer removes the group but leaves sessions",
+          "page": 31
+        },
+        {
+          "id": "CISSP-R05",
+          "label": "CISSP-R05 \u00b7 Recovered system misses the business target",
+          "page": 32
+        },
+        {
+          "id": "CISSP-R06",
+          "label": "CISSP-R06 \u00b7 A green build becomes assurance for every flow",
+          "page": 33
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "reasoning-key",
+      "contains_practice_answers": true
+    },
+    {
+      "file": "technical-full-letter.pdf",
+      "format": "letter",
+      "pages": 47,
+      "bytes": 143866,
+      "sha256": "c03a033daf83c0ca4603685bef8d232cc4e8a86895d4d677035787390912bfd9",
+      "page_size_points": [
+        612.0,
+        792.0
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "automation-artifact-boundaries",
+          "label": "automation-artifact-boundaries \u00b7 Retest automation, repository and loader boundaries",
+          "page": 4
+        },
+        {
+          "id": "binary-static-analysis",
+          "label": "binary-static-analysis \u00b7 Statically triage an executable\u2019s structure without overclaiming",
+          "page": 5
+        },
+        {
+          "id": "certificate-revocation-retest",
+          "label": "certificate-revocation-retest \u00b7 Test certificate revocation at the consuming service",
+          "page": 6
+        },
+        {
+          "id": "client-runtime-policy",
+          "label": "client-runtime-policy \u00b7 Separate client runtime, origin and enforcement layers",
+          "page": 7
+        },
+        {
+          "id": "credential-validation",
+          "label": "credential-validation \u00b7 Validate a credential\u2019s useful capability",
+          "page": 8
+        },
+        {
+          "id": "cryptographic-constructions",
+          "label": "cryptographic-constructions \u00b7 Test CTR, GCM and CBC construction controls",
+          "page": 9
+        },
+        {
+          "id": "enterprise-access-retest",
+          "label": "enterprise-access-retest \u00b7 Retest object authorization across owned tenants",
+          "page": 10
+        },
+        {
+          "id": "enterprise-hop-boundaries",
+          "label": "enterprise-hop-boundaries \u00b7 Separate SQL and directory rights across enterprise hops",
+          "page": 11
+        },
+        {
+          "id": "feedback-guided-fuzzing",
+          "label": "feedback-guided-fuzzing \u00b7 Run feedback-guided source fuzzing and verify the finding",
+          "page": 12
+        },
+        {
+          "id": "file-artifact-triage",
+          "label": "file-artifact-triage \u00b7 Triage a file artifact without overclaiming",
+          "page": 13
+        },
+        {
+          "id": "gxcs-route-rehearsal",
+          "label": "gxcs-route-rehearsal \u00b7 GXCS original mixed rehearsal",
+          "page": 14
+        },
+        {
+          "id": "gxpn-route-rehearsal",
+          "label": "gxpn-route-rehearsal \u00b7 GXPN original mixed rehearsal",
+          "page": 15
+        },
+        {
+          "id": "gxpt-route-rehearsal",
+          "label": "gxpt-route-rehearsal \u00b7 GXPT original mixed rehearsal",
+          "page": 16
+        },
+        {
+          "id": "host-evaluation",
+          "label": "host-evaluation \u00b7 Evaluate a Linux host\u2019s effective permissions and unsafe configuration",
+          "page": 17
+        },
+        {
+          "id": "kerberos-service-acceptance",
+          "label": "kerberos-service-acceptance \u00b7 Verify an accepting Kerberos application and key transition",
+          "page": 18
+        },
+        {
+          "id": "kerberos-ticket-scope",
+          "label": "kerberos-ticket-scope \u00b7 Trace keytabs, ticket caches and fresh Kerberos context",
+          "page": 19
+        },
+        {
+          "id": "linux-controlled-flow",
+          "label": "linux-controlled-flow \u00b7 Execute harmless Linux code and an explicit return chain",
+          "page": 20
+        },
+        {
+          "id": "linux-host-retest",
+          "label": "linux-host-retest \u00b7 Retest Linux permissions, ACLs and service cleanup",
+          "page": 21
+        },
+        {
+          "id": "linux-runtime-triage",
+          "label": "linux-runtime-triage \u00b7 Diagnose a Linux memory fault without claiming execution control",
+          "page": 22
+        },
+        {
+          "id": "log-query-validation",
+          "label": "log-query-validation \u00b7 Validate log queries and ingestion assumptions",
+          "page": 23
+        },
+        {
+          "id": "metadata-provenance",
+          "label": "metadata-provenance \u00b7 Extract document leads and verify asset provenance",
+          "page": 24
+        },
+        {
+          "id": "mixed-analysis-practice",
+          "label": "mixed-analysis-practice \u00b7 Combine host, log, file and binary analysis under constraints",
+          "page": 25
+        },
+        {
+          "id": "network-correlation",
+          "label": "network-correlation \u00b7 Correlate reassembled packets with Snort and Zeek",
+          "page": 26
+        },
+        {
+          "id": "network-log-investigation",
+          "label": "network-log-investigation \u00b7 Investigate Snort, Zeek and Elasticsearch evidence",
+          "page": 27
+        },
+        {
+          "id": "offline-password-recovery",
+          "label": "offline-password-recovery \u00b7 Recover and verify a password offline without overclaiming access",
+          "page": 28
+        },
+        {
+          "id": "osep-route-rehearsal",
+          "label": "osep-route-rehearsal \u00b7 OSEP original mixed rehearsal",
+          "page": 29
+        },
+        {
+          "id": "packet-investigation",
+          "label": "packet-investigation \u00b7 Investigate packet evidence without overclaiming",
+          "page": 30
+        },
+        {
+          "id": "robust-scripting",
+          "label": "robust-scripting \u00b7 Adapt a small script with bounded byte input and honest failure states",
+          "page": 31
+        },
+        {
+          "id": "source-fuzzing",
+          "label": "source-fuzzing \u00b7 Fuzz a source harness, measure coverage and reduce a reproducible fault",
+          "page": 32
+        },
+        {
+          "id": "ssh-agent-scope",
+          "label": "ssh-agent-scope \u00b7 Distinguish SSH keys, agents and delegated use",
+          "page": 33
+        },
+        {
+          "id": "stateful-protocol-fuzzing",
+          "label": "stateful-protocol-fuzzing \u00b7 Fuzz a stateful loopback protocol and preserve its prefix",
+          "page": 34
+        },
+        {
+          "id": "task-channel-lifecycle",
+          "label": "task-channel-lifecycle \u00b7 Trace an owned task-channel lifecycle",
+          "page": 35
+        },
+        {
+          "id": "windows-control-flow",
+          "label": "windows-control-flow \u00b7 Diagnose boundary effects and Windows execution controls",
+          "page": 36
+        },
+        {
+          "id": "windows-event-access",
+          "label": "windows-event-access \u00b7 Correlate Windows events with token and object access",
+          "page": 37
+        },
+        {
+          "id": "windows-host-evaluation",
+          "label": "windows-host-evaluation \u00b7 Evaluate a Windows host\u2019s token, services, firewall and object permissions",
+          "page": 38
+        },
+        {
+          "id": "windows-pe-abi",
+          "label": "windows-pe-abi \u00b7 Read a Windows PE and verify ABI prerequisites",
+          "page": 39
+        },
+        {
+          "id": "windows-post-access",
+          "label": "windows-post-access \u00b7 Verify Windows identity, process and post-access capability",
+          "page": 40
+        },
+        {
+          "id": "source-register",
+          "label": "source-register \u00b7 Source register and allowance boundaries",
+          "page": 41
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "technical-full",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "technical-short-letter.pdf",
+      "format": "letter",
+      "pages": 23,
+      "bytes": 114522,
+      "sha256": "7421193eadcaa4d9d55f40df51437f0142524fc67de94e838c63310756fce593",
+      "page_size_points": [
+        612.0,
+        792.0
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "automation-artifact-boundaries",
+          "label": "automation-artifact-boundaries \u00b7 Retest automation, repository and loader boundaries",
+          "page": 4
+        },
+        {
+          "id": "binary-static-analysis",
+          "label": "binary-static-analysis \u00b7 Statically triage an executable\u2019s structure without overclaiming",
+          "page": 4
+        },
+        {
+          "id": "certificate-revocation-retest",
+          "label": "certificate-revocation-retest \u00b7 Test certificate revocation at the consuming service",
+          "page": 4
+        },
+        {
+          "id": "client-runtime-policy",
+          "label": "client-runtime-policy \u00b7 Separate client runtime, origin and enforcement layers",
+          "page": 5
+        },
+        {
+          "id": "credential-validation",
+          "label": "credential-validation \u00b7 Validate a credential\u2019s useful capability",
+          "page": 5
+        },
+        {
+          "id": "cryptographic-constructions",
+          "label": "cryptographic-constructions \u00b7 Test CTR, GCM and CBC construction controls",
+          "page": 5
+        },
+        {
+          "id": "enterprise-access-retest",
+          "label": "enterprise-access-retest \u00b7 Retest object authorization across owned tenants",
+          "page": 5
+        },
+        {
+          "id": "enterprise-hop-boundaries",
+          "label": "enterprise-hop-boundaries \u00b7 Separate SQL and directory rights across enterprise hops",
+          "page": 6
+        },
+        {
+          "id": "feedback-guided-fuzzing",
+          "label": "feedback-guided-fuzzing \u00b7 Run feedback-guided source fuzzing and verify the finding",
+          "page": 6
+        },
+        {
+          "id": "file-artifact-triage",
+          "label": "file-artifact-triage \u00b7 Triage a file artifact without overclaiming",
+          "page": 6
+        },
+        {
+          "id": "gxcs-route-rehearsal",
+          "label": "gxcs-route-rehearsal \u00b7 GXCS original mixed rehearsal",
+          "page": 7
+        },
+        {
+          "id": "gxpn-route-rehearsal",
+          "label": "gxpn-route-rehearsal \u00b7 GXPN original mixed rehearsal",
+          "page": 7
+        },
+        {
+          "id": "gxpt-route-rehearsal",
+          "label": "gxpt-route-rehearsal \u00b7 GXPT original mixed rehearsal",
+          "page": 7
+        },
+        {
+          "id": "host-evaluation",
+          "label": "host-evaluation \u00b7 Evaluate a Linux host\u2019s effective permissions and unsafe configuration",
+          "page": 8
+        },
+        {
+          "id": "kerberos-service-acceptance",
+          "label": "kerberos-service-acceptance \u00b7 Verify an accepting Kerberos application and key transition",
+          "page": 8
+        },
+        {
+          "id": "kerberos-ticket-scope",
+          "label": "kerberos-ticket-scope \u00b7 Trace keytabs, ticket caches and fresh Kerberos context",
+          "page": 8
+        },
+        {
+          "id": "linux-controlled-flow",
+          "label": "linux-controlled-flow \u00b7 Execute harmless Linux code and an explicit return chain",
+          "page": 9
+        },
+        {
+          "id": "linux-host-retest",
+          "label": "linux-host-retest \u00b7 Retest Linux permissions, ACLs and service cleanup",
+          "page": 9
+        },
+        {
+          "id": "linux-runtime-triage",
+          "label": "linux-runtime-triage \u00b7 Diagnose a Linux memory fault without claiming execution control",
+          "page": 9
+        },
+        {
+          "id": "log-query-validation",
+          "label": "log-query-validation \u00b7 Validate log queries and ingestion assumptions",
+          "page": 10
+        },
+        {
+          "id": "metadata-provenance",
+          "label": "metadata-provenance \u00b7 Extract document leads and verify asset provenance",
+          "page": 10
+        },
+        {
+          "id": "mixed-analysis-practice",
+          "label": "mixed-analysis-practice \u00b7 Combine host, log, file and binary analysis under constraints",
+          "page": 10
+        },
+        {
+          "id": "network-correlation",
+          "label": "network-correlation \u00b7 Correlate reassembled packets with Snort and Zeek",
+          "page": 11
+        },
+        {
+          "id": "network-log-investigation",
+          "label": "network-log-investigation \u00b7 Investigate Snort, Zeek and Elasticsearch evidence",
+          "page": 11
+        },
+        {
+          "id": "offline-password-recovery",
+          "label": "offline-password-recovery \u00b7 Recover and verify a password offline without overclaiming access",
+          "page": 11
+        },
+        {
+          "id": "osep-route-rehearsal",
+          "label": "osep-route-rehearsal \u00b7 OSEP original mixed rehearsal",
+          "page": 12
+        },
+        {
+          "id": "packet-investigation",
+          "label": "packet-investigation \u00b7 Investigate packet evidence without overclaiming",
+          "page": 12
+        },
+        {
+          "id": "robust-scripting",
+          "label": "robust-scripting \u00b7 Adapt a small script with bounded byte input and honest failure states",
+          "page": 12
+        },
+        {
+          "id": "source-fuzzing",
+          "label": "source-fuzzing \u00b7 Fuzz a source harness, measure coverage and reduce a reproducible fault",
+          "page": 13
+        },
+        {
+          "id": "ssh-agent-scope",
+          "label": "ssh-agent-scope \u00b7 Distinguish SSH keys, agents and delegated use",
+          "page": 13
+        },
+        {
+          "id": "stateful-protocol-fuzzing",
+          "label": "stateful-protocol-fuzzing \u00b7 Fuzz a stateful loopback protocol and preserve its prefix",
+          "page": 13
+        },
+        {
+          "id": "task-channel-lifecycle",
+          "label": "task-channel-lifecycle \u00b7 Trace an owned task-channel lifecycle",
+          "page": 14
+        },
+        {
+          "id": "windows-control-flow",
+          "label": "windows-control-flow \u00b7 Diagnose boundary effects and Windows execution controls",
+          "page": 14
+        },
+        {
+          "id": "windows-event-access",
+          "label": "windows-event-access \u00b7 Correlate Windows events with token and object access",
+          "page": 14
+        },
+        {
+          "id": "windows-host-evaluation",
+          "label": "windows-host-evaluation \u00b7 Evaluate a Windows host\u2019s token, services, firewall and object permissions",
+          "page": 15
+        },
+        {
+          "id": "windows-pe-abi",
+          "label": "windows-pe-abi \u00b7 Read a Windows PE and verify ABI prerequisites",
+          "page": 15
+        },
+        {
+          "id": "windows-post-access",
+          "label": "windows-post-access \u00b7 Verify Windows identity, process and post-access capability",
+          "page": 15
+        },
+        {
+          "id": "source-register",
+          "label": "source-register \u00b7 Source register and allowance boundaries",
+          "page": 17
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "technical-short",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "cissp-study-letter.pdf",
+      "format": "letter",
+      "pages": 44,
+      "bytes": 140989,
+      "sha256": "fc020ba0192b1bc20e1119de1b7e6c85daa084c88a384b1a7c5c3a1d25b459ac",
+      "page_size_points": [
+        612.0,
+        792.0
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "assessment-sampling-assurance",
+          "label": "assessment-sampling-assurance \u00b7 Choose assessment samples and defensible assurance claims (CISSP D6)",
+          "page": 4
+        },
+        {
+          "id": "assessment-testing",
+          "label": "assessment-testing \u00b7 Choose and bound a security assessment (CISSP Domain 6)",
+          "page": 5
+        },
+        {
+          "id": "asset-handling-lifecycle",
+          "label": "asset-handling-lifecycle \u00b7 Retest asset ownership, handling, retention and disposal",
+          "page": 7
+        },
+        {
+          "id": "asset-security",
+          "label": "asset-security \u00b7 Classify, own and handle data across its lifecycle (CISSP Domain 2)",
+          "page": 8
+        },
+        {
+          "id": "assurance-metrics-closure",
+          "label": "assurance-metrics-closure \u00b7 Use honest assurance denominators and issue-closure evidence",
+          "page": 10
+        },
+        {
+          "id": "backup-recovery-retest",
+          "label": "backup-recovery-retest \u00b7 Measure recovery through a restored business operation",
+          "page": 11
+        },
+        {
+          "id": "cissp-route-rehearsal",
+          "label": "cissp-route-rehearsal \u00b7 CISSP original mixed rehearsal",
+          "page": 12
+        },
+        {
+          "id": "cloud-facility-safety",
+          "label": "cloud-facility-safety \u00b7 Review cloud, facility and safety failure dependencies (CISSP D3)",
+          "page": 13
+        },
+        {
+          "id": "dependency-recovery-exercise",
+          "label": "dependency-recovery-exercise \u00b7 Plan recovery from business read through shared dependencies (CISSP D7)",
+          "page": 14
+        },
+        {
+          "id": "dependency-release-decision",
+          "label": "dependency-release-decision \u00b7 Connect dependency evidence, lifecycle gates and release decisions (CISSP D8)",
+          "page": 15
+        },
+        {
+          "id": "dual-stack-wireless-boundaries",
+          "label": "dual-stack-wireless-boundaries \u00b7 Review dual-stack, wireless and encrypted visibility (CISSP D4)",
+          "page": 16
+        },
+        {
+          "id": "federation-consumer-review",
+          "label": "federation-consumer-review \u00b7 Review federation consumers, cached sessions and nonhuman owners (CISSP D5)",
+          "page": 17
+        },
+        {
+          "id": "federation-workload-identity",
+          "label": "federation-workload-identity \u00b7 Constrain federation assertions and workload identity",
+          "page": 18
+        },
+        {
+          "id": "governance-obligation-register",
+          "label": "governance-obligation-register \u00b7 Build an accountable governance and obligation register",
+          "page": 19
+        },
+        {
+          "id": "governance-risk",
+          "label": "governance-risk \u00b7 Govern risk through accountable business decisions (CISSP Domain 1)",
+          "page": 20
+        },
+        {
+          "id": "identity-governance",
+          "label": "identity-governance \u00b7 Govern identity from enrollment through verified revocation (CISSP Domain 5)",
+          "page": 23
+        },
+        {
+          "id": "identity-session-revocation",
+          "label": "identity-session-revocation \u00b7 Verify effective joiner, mover and leaver access",
+          "page": 25
+        },
+        {
+          "id": "incident-change-evidence",
+          "label": "incident-change-evidence \u00b7 Preserve incident evidence and controlled change recovery",
+          "page": 26
+        },
+        {
+          "id": "jurisdiction-people-supplier",
+          "label": "jurisdiction-people-supplier \u00b7 Resolve jurisdiction, people and supplier decision ownership (CISSP D1)",
+          "page": 27
+        },
+        {
+          "id": "key-lifecycle-resilience",
+          "label": "key-lifecycle-resilience \u00b7 Design key lifecycle and recoverable trust",
+          "page": 28
+        },
+        {
+          "id": "network-security-design",
+          "label": "network-security-design \u00b7 Design trust zones, channels and control placement (CISSP Domain 4)",
+          "page": 29
+        },
+        {
+          "id": "operations-recovery",
+          "label": "operations-recovery \u00b7 Contain an incident and verify business recovery (CISSP Domain 7)",
+          "page": 30
+        },
+        {
+          "id": "release-provenance-gate",
+          "label": "release-provenance-gate \u00b7 Gate secure development and release on bound evidence",
+          "page": 34
+        },
+        {
+          "id": "retention-copy-hold",
+          "label": "retention-copy-hold \u00b7 Apply retention and hold across copies and media (CISSP D2)",
+          "page": 35
+        },
+        {
+          "id": "security-architecture",
+          "label": "security-architecture \u00b7 Design protection with explicit failure and key lifecycles (CISSP Domain 3)",
+          "page": 36
+        },
+        {
+          "id": "security-decision",
+          "label": "security-decision \u00b7 Make a defensible security decision",
+          "page": 39
+        },
+        {
+          "id": "software-development-security",
+          "label": "software-development-security \u00b7 Build security into the lifecycle and supply chain (CISSP Domain 8)",
+          "page": 40
+        },
+        {
+          "id": "trust-boundary-design",
+          "label": "trust-boundary-design \u00b7 Compare architecture models and actual TLS trust boundaries",
+          "page": 42
+        },
+        {
+          "id": "source-register",
+          "label": "source-register \u00b7 Source register and allowance boundaries",
+          "page": 43
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "cissp-study",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "practice-workbook-letter.pdf",
+      "format": "letter",
+      "pages": 33,
+      "bytes": 93581,
+      "sha256": "9e5b900968cdeddce1dfa23049ba72fcc77bbb20aaac246e2350af0d1abde033",
+      "page_size_points": [
+        612.0,
+        792.0
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "GXPN-R01",
+          "label": "GXPN-R01 \u00b7 A smaller input loses the fault",
+          "page": 4
+        },
+        {
+          "id": "GXPN-R02",
+          "label": "GXPN-R02 \u00b7 A gadget address belongs to another build",
+          "page": 5
+        },
+        {
+          "id": "GXPN-R03",
+          "label": "GXPN-R03 \u00b7 RW bytes fault; RX request is denied",
+          "page": 6
+        },
+        {
+          "id": "GXPN-R04",
+          "label": "GXPN-R04 \u00b7 Two valid tags with a reused nonce",
+          "page": 7
+        },
+        {
+          "id": "GXPN-R05",
+          "label": "GXPN-R05 \u00b7 Uniform rejection before decryption",
+          "page": 8
+        },
+        {
+          "id": "GXPN-R06",
+          "label": "GXPN-R06 \u00b7 Flag present, execution untested",
+          "page": 9
+        },
+        {
+          "id": "GXCS-R01",
+          "label": "GXCS-R01 \u00b7 SF alongside missing bytes",
+          "page": 10
+        },
+        {
+          "id": "GXCS-R02",
+          "label": "GXCS-R02 \u00b7 Owner denied despite a named-user grant",
+          "page": 11
+        },
+        {
+          "id": "GXCS-R03",
+          "label": "GXCS-R03 \u00b7 A logon ID comes from the wrong actor field",
+          "page": 12
+        },
+        {
+          "id": "GXCS-R04",
+          "label": "GXCS-R04 \u00b7 An author string is mistaken for ownership",
+          "page": 13
+        },
+        {
+          "id": "GXCS-R05",
+          "label": "GXCS-R05 \u00b7 Zero hits after a shard failure",
+          "page": 14
+        },
+        {
+          "id": "GXCS-R06",
+          "label": "GXCS-R06 \u00b7 Digest match versus live identity",
+          "page": 15
+        },
+        {
+          "id": "GXPT-R01",
+          "label": "GXPT-R01 \u00b7 Reachable health page without a task",
+          "page": 16
+        },
+        {
+          "id": "GXPT-R02",
+          "label": "GXPT-R02 \u00b7 Authenticated access crosses a tenant boundary",
+          "page": 17
+        },
+        {
+          "id": "GXPT-R03",
+          "label": "GXPT-R03 \u00b7 Recon lead has no verification",
+          "page": 18
+        },
+        {
+          "id": "GXPT-R04",
+          "label": "GXPT-R04 \u00b7 Duplicate acknowledgment is counted twice",
+          "page": 19
+        },
+        {
+          "id": "GXPT-R05",
+          "label": "GXPT-R05 \u00b7 Role does not confer operating-system access",
+          "page": 20
+        },
+        {
+          "id": "GXPT-R06",
+          "label": "GXPT-R06 \u00b7 The listener survives the assessment",
+          "page": 21
+        },
+        {
+          "id": "OSEP-R01",
+          "label": "OSEP-R01 \u00b7 Audit mode is mistaken for a block",
+          "page": 22
+        },
+        {
+          "id": "OSEP-R02",
+          "label": "OSEP-R02 \u00b7 An allowed parent path has an exception",
+          "page": 23
+        },
+        {
+          "id": "OSEP-R03",
+          "label": "OSEP-R03 \u00b7 Managed output is generalized to Windows",
+          "page": 24
+        },
+        {
+          "id": "OSEP-R04",
+          "label": "OSEP-R04 \u00b7 Opening Office does not execute a macro",
+          "page": 25
+        },
+        {
+          "id": "OSEP-R05",
+          "label": "OSEP-R05 \u00b7 Successful policy text, wrong detection layer",
+          "page": 26
+        },
+        {
+          "id": "OSEP-R06",
+          "label": "OSEP-R06 \u00b7 Channel access is confused with proxy visibility",
+          "page": 27
+        },
+        {
+          "id": "CISSP-R01",
+          "label": "CISSP-R01 \u00b7 An analyst accepts residual risk",
+          "page": 28
+        },
+        {
+          "id": "CISSP-R02",
+          "label": "CISSP-R02 \u00b7 Retention copied from another data class",
+          "page": 29
+        },
+        {
+          "id": "CISSP-R03",
+          "label": "CISSP-R03 \u00b7 Separate regions share one key authority",
+          "page": 30
+        },
+        {
+          "id": "CISSP-R04",
+          "label": "CISSP-R04 \u00b7 Transfer removes the group but leaves sessions",
+          "page": 31
+        },
+        {
+          "id": "CISSP-R05",
+          "label": "CISSP-R05 \u00b7 Recovered system misses the business target",
+          "page": 32
+        },
+        {
+          "id": "CISSP-R06",
+          "label": "CISSP-R06 \u00b7 A green build becomes assurance for every flow",
+          "page": 33
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "practice-workbook",
+      "contains_practice_answers": false
+    },
+    {
+      "file": "reasoning-key-letter.pdf",
+      "format": "letter",
+      "pages": 33,
+      "bytes": 102920,
+      "sha256": "b37a969d20b8afc04434fa9b14c393d3bff7dc49f0cdfe0fa1b065ab7a8225d7",
+      "page_size_points": [
+        612.0,
+        792.0
+      ],
+      "minimum_font_points": 8.5,
+      "text_outside_page": 0,
+      "text_colors_rgb": [
+        "000000"
+      ],
+      "page_index": [
+        {
+          "id": "GXPN-R01",
+          "label": "GXPN-R01 \u00b7 A smaller input loses the fault",
+          "page": 4
+        },
+        {
+          "id": "GXPN-R02",
+          "label": "GXPN-R02 \u00b7 A gadget address belongs to another build",
+          "page": 5
+        },
+        {
+          "id": "GXPN-R03",
+          "label": "GXPN-R03 \u00b7 RW bytes fault; RX request is denied",
+          "page": 6
+        },
+        {
+          "id": "GXPN-R04",
+          "label": "GXPN-R04 \u00b7 Two valid tags with a reused nonce",
+          "page": 7
+        },
+        {
+          "id": "GXPN-R05",
+          "label": "GXPN-R05 \u00b7 Uniform rejection before decryption",
+          "page": 8
+        },
+        {
+          "id": "GXPN-R06",
+          "label": "GXPN-R06 \u00b7 Flag present, execution untested",
+          "page": 9
+        },
+        {
+          "id": "GXCS-R01",
+          "label": "GXCS-R01 \u00b7 SF alongside missing bytes",
+          "page": 10
+        },
+        {
+          "id": "GXCS-R02",
+          "label": "GXCS-R02 \u00b7 Owner denied despite a named-user grant",
+          "page": 11
+        },
+        {
+          "id": "GXCS-R03",
+          "label": "GXCS-R03 \u00b7 A logon ID comes from the wrong actor field",
+          "page": 12
+        },
+        {
+          "id": "GXCS-R04",
+          "label": "GXCS-R04 \u00b7 An author string is mistaken for ownership",
+          "page": 13
+        },
+        {
+          "id": "GXCS-R05",
+          "label": "GXCS-R05 \u00b7 Zero hits after a shard failure",
+          "page": 14
+        },
+        {
+          "id": "GXCS-R06",
+          "label": "GXCS-R06 \u00b7 Digest match versus live identity",
+          "page": 15
+        },
+        {
+          "id": "GXPT-R01",
+          "label": "GXPT-R01 \u00b7 Reachable health page without a task",
+          "page": 16
+        },
+        {
+          "id": "GXPT-R02",
+          "label": "GXPT-R02 \u00b7 Authenticated access crosses a tenant boundary",
+          "page": 17
+        },
+        {
+          "id": "GXPT-R03",
+          "label": "GXPT-R03 \u00b7 Recon lead has no verification",
+          "page": 18
+        },
+        {
+          "id": "GXPT-R04",
+          "label": "GXPT-R04 \u00b7 Duplicate acknowledgment is counted twice",
+          "page": 19
+        },
+        {
+          "id": "GXPT-R05",
+          "label": "GXPT-R05 \u00b7 Role does not confer operating-system access",
+          "page": 20
+        },
+        {
+          "id": "GXPT-R06",
+          "label": "GXPT-R06 \u00b7 The listener survives the assessment",
+          "page": 21
+        },
+        {
+          "id": "OSEP-R01",
+          "label": "OSEP-R01 \u00b7 Audit mode is mistaken for a block",
+          "page": 22
+        },
+        {
+          "id": "OSEP-R02",
+          "label": "OSEP-R02 \u00b7 An allowed parent path has an exception",
+          "page": 23
+        },
+        {
+          "id": "OSEP-R03",
+          "label": "OSEP-R03 \u00b7 Managed output is generalized to Windows",
+          "page": 24
+        },
+        {
+          "id": "OSEP-R04",
+          "label": "OSEP-R04 \u00b7 Opening Office does not execute a macro",
+          "page": 25
+        },
+        {
+          "id": "OSEP-R05",
+          "label": "OSEP-R05 \u00b7 Successful policy text, wrong detection layer",
+          "page": 26
+        },
+        {
+          "id": "OSEP-R06",
+          "label": "OSEP-R06 \u00b7 Channel access is confused with proxy visibility",
+          "page": 27
+        },
+        {
+          "id": "CISSP-R01",
+          "label": "CISSP-R01 \u00b7 An analyst accepts residual risk",
+          "page": 28
+        },
+        {
+          "id": "CISSP-R02",
+          "label": "CISSP-R02 \u00b7 Retention copied from another data class",
+          "page": 29
+        },
+        {
+          "id": "CISSP-R03",
+          "label": "CISSP-R03 \u00b7 Separate regions share one key authority",
+          "page": 30
+        },
+        {
+          "id": "CISSP-R04",
+          "label": "CISSP-R04 \u00b7 Transfer removes the group but leaves sessions",
+          "page": 31
+        },
+        {
+          "id": "CISSP-R05",
+          "label": "CISSP-R05 \u00b7 Recovered system misses the business target",
+          "page": 32
+        },
+        {
+          "id": "CISSP-R06",
+          "label": "CISSP-R06 \u00b7 A green build becomes assurance for every flow",
+          "page": 33
+        }
+      ],
+      "checks": "Actual generated PDF pagination/geometry/text bounds/black text/font/bookmarks checked with PyMuPDF; not physical printing or human lookup.",
+      "kind": "reasoning-key",
+      "contains_practice_answers": true
+    }
+  ],
+  "physical_print": "unexecuted",
+  "paper_only_lookup": "unexecuted",
+  "learner_trials": "unexecuted",
+  "allowance": "No provider attempt reference/tool permission supplied; CISSP pre-exam only."
+}

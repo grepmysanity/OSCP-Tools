@@ -1,0 +1,1 @@
+{"ts":1791216000.1,"uid":"CbX3rX1332HpTeLw1e","id.orig_h":"198.51.100.10","id.orig_p":40201,"id.resp_h":"198.51.100.20","id.resp_p":80,"proto":"tcp","duration":10.0,"orig_bytes":93,"resp_bytes":65,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":26,"history":"ShADTaGdFf","orig_pkts":7,"orig_ip_bytes":414,"resp_pkts":5,"resp_ip_bytes":265,"ip_proto":6}

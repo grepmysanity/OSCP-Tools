@@ -1,0 +1,69 @@
+
+<run>/native/pe-marker.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000140001000 <marker>:
+   140001000:	48 83 ec 20          	sub    $0x20,%rsp
+   140001004:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+   140001009:	4c 89 4c 24 18       	mov    %r9,0x18(%rsp)
+   14000100e:	4c 89 44 24 10       	mov    %r8,0x10(%rsp)
+   140001013:	48 89 54 24 08       	mov    %rdx,0x8(%rsp)
+   140001018:	48 89 0c 24          	mov    %rcx,(%rsp)
+   14000101c:	48 8b 04 24          	mov    (%rsp),%rax
+   140001020:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+   140001025:	48 d1 e1             	shl    $1,%rcx
+   140001028:	48 01 c8             	add    %rcx,%rax
+   14000102b:	48 6b 4c 24 10 03    	imul   $0x3,0x10(%rsp),%rcx
+   140001031:	48 01 c8             	add    %rcx,%rax
+   140001034:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+   140001039:	48 c1 e1 02          	shl    $0x2,%rcx
+   14000103d:	48 01 c8             	add    %rcx,%rax
+   140001040:	48 6b 4c 24 48 05    	imul   $0x5,0x48(%rsp),%rcx
+   140001046:	48 01 c8             	add    %rcx,%rax
+   140001049:	48 83 c4 20          	add    $0x20,%rsp
+   14000104d:	c3                   	ret
+   14000104e:	66 90                	xchg   %ax,%ax
+
+0000000140001050 <teaching_entry>:
+   140001050:	48 83 ec 28          	sub    $0x28,%rsp
+   140001054:	b9 01 00 00 00       	mov    $0x1,%ecx
+   140001059:	ba 02 00 00 00       	mov    $0x2,%edx
+   14000105e:	41 b8 03 00 00 00    	mov    $0x3,%r8d
+   140001064:	41 b9 04 00 00 00    	mov    $0x4,%r9d
+   14000106a:	48 c7 44 24 20 05 00 	movq   $0x5,0x20(%rsp)
+   140001071:	00 00 
+   140001073:	e8 88 ff ff ff       	call   140001000 <marker>
+   140001078:	48 89 05 81 2f 00 00 	mov    %rax,0x2f81(%rip)        # 140004000 <__bss_start__>
+   14000107f:	48 83 c4 28          	add    $0x28,%rsp
+   140001083:	c3                   	ret
+   140001084:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000140001088 <__CTOR_LIST__>:
+   140001088:	ff                   	(bad)
+   140001089:	ff                   	(bad)
+   14000108a:	ff                   	(bad)
+   14000108b:	ff                   	(bad)
+   14000108c:	ff                   	(bad)
+   14000108d:	ff                   	(bad)
+   14000108e:	ff                   	(bad)
+   14000108f:	ff 00                	incl   (%rax)
+   140001091:	00 00                	add    %al,(%rax)
+   140001093:	00 00                	add    %al,(%rax)
+   140001095:	00 00                	add    %al,(%rax)
+	...
+
+0000000140001098 <__DTOR_LIST__>:
+   140001098:	ff                   	(bad)
+   140001099:	ff                   	(bad)
+   14000109a:	ff                   	(bad)
+   14000109b:	ff                   	(bad)
+   14000109c:	ff                   	(bad)
+   14000109d:	ff                   	(bad)
+   14000109e:	ff                   	(bad)
+   14000109f:	ff 00                	incl   (%rax)
+   1400010a1:	00 00                	add    %al,(%rax)
+   1400010a3:	00 00                	add    %al,(%rax)
+   1400010a5:	00 00                	add    %al,(%rax)
+	...

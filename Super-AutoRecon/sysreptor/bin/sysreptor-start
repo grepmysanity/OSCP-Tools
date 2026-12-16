@@ -1,0 +1,22 @@
+#!/bin/sh
+# sysreptor-start — start the local SysReptor (with the custom plugins) and open it when it answers.
+# docker compose in ~/sysreptor/deploy merges docker-compose.override.yml automatically, which mounts
+# ./custom_plugins (AutoRecon / Nmap import) and sets PLUGIN_DIRS, so this always starts with the plugins.
+# Options: --no-open (do not open the browser). Desktop launcher: "Start SysReptor". Added 2026-11-05.
+DEPLOY="${SYSREPTOR_DEPLOY:-$HOME/sysreptor/deploy}"
+URL=http://127.0.0.1:8000/
+OPEN=1; [ "${1:-}" = "--no-open" ] && OPEN=0
+say() { printf '%s\n' "$*"; [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v notify-send >/dev/null && notify-send -i "${2:-dialog-information}" "SysReptor" "$1" 2>/dev/null; :; }
+cd "$DEPLOY" || { say "SysReptor folder not found: $DEPLOY" dialog-error; exit 1; }
+[ "${WRAPPER_QUIET:-}" ] || echo "[sysreptor-start] running: docker compose up -d   (in $DEPLOY; includes docker-compose.override.yml)" >&2
+if ! docker compose up -d; then say "SysReptor failed to start: run 'cd $DEPLOY && docker compose logs app'" dialog-error; exit 1; fi
+docker compose config 2>/dev/null | grep -q '/app/custom_plugins' || say "Warning: the custom plugin mount is missing (docker-compose.override.yml)" dialog-warning
+i=0
+while [ $i -lt 90 ]; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 2 "$URL" 2>/dev/null)
+  case "$code" in 2??|3??) say "SysReptor is running at $URL"; [ $OPEN = 1 ] && xdg-open "$URL" >/dev/null 2>&1 &
+                         exit 0;; esac
+  i=$((i+1)); sleep 2
+done
+say "SysReptor containers started but $URL is not answering yet (check: docker compose logs app)" dialog-warning
+exit 1

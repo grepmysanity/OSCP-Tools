@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""ident-query — ask a host's ident service (RFC 1413, tcp/113) which local user owns each listening service.
+
+  ident-query HOST PORT [PORT ...]        e.g. ident-query 10.0.0.5 22 80 3306
+  options: --ident-port N (default 113)   --timeout S (default 6)
+
+How it works: for each PORT it opens a normal TCP connection to HOST:PORT (sends nothing), then asks
+HOST:113 "PORT, <our source port>" — ident only answers for a connection that exists. Output per port:
+  22    USERID  UNIX  root
+Read-only enumeration (same as pentestmonkey's ident-user-enum). No credentials, no payloads.
+Added 2026-12-09 for the AutoRecon ident-enum plugin.
+"""
+import argparse, socket, sys
+
+
+def query(host, port, ident_port, timeout):
+    svc = socket.create_connection((host, port), timeout=timeout)
+    try:
+        local_port = svc.getsockname()[1]
+        with socket.create_connection((host, ident_port), timeout=timeout) as q:
+            q.sendall(f'{port}, {local_port}\r\n'.encode())
+            data = b''
+            while not data.endswith(b'\n') and len(data) < 1024:
+                chunk = q.recv(512)
+                if not chunk:
+                    break
+                data += chunk
+        return data.decode('utf-8', 'replace').strip()
+    finally:
+        svc.close()
+
+
+def ident_alive(host, ident_port, timeout):
+    """One connection to the ident port before anything else. Without this, a host whose ident service is
+    closed still gets one connection per service port, each failing the same way: pointless traffic to the
+    target and a screen of identical errors."""
+    try:
+        socket.create_connection((host, ident_port), timeout=timeout).close()
+        return True, ''
+    except OSError as e:
+        return False, str(e)
+
+
+def main():
+    ap = argparse.ArgumentParser(description='RFC 1413 ident owner lookup for listening TCP ports.')
+    ap.add_argument('host')
+    ap.add_argument('ports', nargs='+', type=int)
+    ap.add_argument('--ident-port', type=int, default=113)
+    ap.add_argument('--timeout', type=float, default=6)
+    a = ap.parse_args()
+    ok, why = ident_alive(a.host, a.ident_port, a.timeout)
+    if not ok:
+        print(f'# ident service {a.host}:{a.ident_port} is not answering ({why});'
+              f' no service ports were contacted', file=sys.stderr)
+        return 1
+    found = 0
+    for p in sorted(set(a.ports)):
+        try:
+            reply = query(a.host, p, a.ident_port, a.timeout)
+        except OSError as e:
+            print(f'{p:<6} ERROR   {e}')
+            continue
+        # reply: "PORT , LPORT : USERID : OS : user"  or  "PORT , LPORT : ERROR : NO-USER"
+        parts = [x.strip() for x in reply.split(':')]
+        if len(parts) >= 4 and parts[1].upper() == 'USERID':
+            found += 1
+            print(f'{p:<6} USERID  {parts[2]:<6} {":".join(parts[3:])}')
+        else:
+            print(f'{p:<6} {(parts[1] if len(parts) > 1 else "NOREPLY"):<7} {reply}')
+    print(f'# {found} port(s) with an owner reported', file=sys.stderr)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,43 @@
+{
+  "principal": {
+    "user": "CORP\\analyst",
+    "admin": false,
+    "groups": [
+      "BUILTIN\\Users"
+    ],
+    "privileges": [
+      "SeChangeNotifyPrivilege"
+    ]
+  },
+  "services": [
+    {
+      "name": "AppSvc",
+      "binary_path": "C:\\Program Files\\App\\app.exe",
+      "run_as": "NT SERVICE\\AppSvc",
+      "start": "auto",
+      "binary_writable_by": [],
+      "path_quoted": true
+    }
+  ],
+  "firewall": {
+    "active_profile": "Domain",
+    "inbound_default": "block",
+    "rules": []
+  },
+  "objects": [
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "type": "registry",
+      "writable_by": [
+        "BUILTIN\\Administrators"
+      ]
+    },
+    {
+      "path": "C:\\inetpub\\config.xml",
+      "type": "file",
+      "writable_by": [
+        "BUILTIN\\Administrators"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+#separator \x09
+#path	http
+#fields	ts	uid	method	host	uri	status_code	resp_mime_types
+#types	time	string	string	string	string	count	string
+1704067200.012000	CLAB0001	GET	lab.example.test	/health	200	text/plain
+1704067204.030000	CLAB0005	GET	lab.example.test	/admin	403	text/html

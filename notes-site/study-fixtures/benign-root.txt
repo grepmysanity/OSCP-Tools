@@ -1,0 +1,1 @@
+Welcome. This note prints the label uid=0(root) as example text. Nothing is executed here.

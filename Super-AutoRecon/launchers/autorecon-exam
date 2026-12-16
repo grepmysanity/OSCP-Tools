@@ -1,0 +1,76 @@
+#!/bin/sh
+# autorecon-exam — AutoRecon with the exam-safe defaults from the AutoRecon guide (2026-11-04).
+#   * excludes plugins that execute commands or run vulnerability/unsafe probes:
+#     smbmap (-x ipconfig), nmap-distccd (cmd=id), nmap-irc (backdoor check),
+#     nmap-vnc / smb-vulnerabilities (unsafe=1), nmap-rmi (vuln probe)
+#   * writes to $OSCP_EVIDENCE_DIR/autorecon when that is set, else ~/exam/evidence/<profile>/autorecon
+#   * --udp  also runs the root UDP scan AutoRecon skips as kali: asks for sudo first, then runs it
+#     IN PARALLEL with AutoRecon (output: scans/udp-top100.*, progress log scans/udp-top100.log)
+#   * speed: brute-forcer thread counts come from ~/.config/AutoRecon/config.toml (nmap timing is stock)
+# Usage:  autorecon-exam [--udp] IP [more autorecon options, e.g. --global.domain corp.local]
+# Tip: with --udp, if 161/udp is open the SNMP plugins (extended snmpwalk + discovered-community
+#      walks) are run automatically afterwards; --global.domain helps the Kerberos/vhost plugins.
+# Read first afterwards:  <out>/<IP>/_triage.md
+# Fallback (no AutoRecon): nmap -p- -Pn -oA scans/full-tcp IP ; nmap -sCV -p PORTS ... (exam card)
+set -eu
+umask 077
+status=0
+# Every scan command is printed exactly as run (stderr) before its output: "[autorecon-exam] running: ...".
+_q() { case $1 in '' | *[!A-Za-z0-9_./:=,@%+^-]*) printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")" ;; *) printf '%s' "$1" ;; esac; }
+_show() { { printf '[autorecon-exam] running:'; for _a in "$@"; do printf ' '; _q "$_a"; done; printf '\n'; } >&2; }
+UDP=0
+[ "${1:-}" = "--udp" ] && { UDP=1; shift; }
+[ $# -ge 1 ] || { sed -n '2,14p' "$0"; exit 2; }
+IP=$1
+for arg do
+  case "$arg" in
+    --global.cookie|--global.cookie=*)
+      printf "%s\n" "Authenticated AutoRecon is disabled because session credentials could be logged." >&2
+      exit 2 ;;
+  esac
+done
+# Recorded by the sysreptor-overview report (Enumeration Commands + Custom Tool Source Code appendix).
+AUTORECON_EXAM_CMD="autorecon-exam $( [ "$UDP" = 1 ] && printf -- '--udp ' || true)$*"
+AUTORECON_EXAM_PATH=$(command -v autorecon-exam 2>/dev/null || printf %s "$0")
+export AUTORECON_EXAM_CMD AUTORECON_EXAM_PATH
+# This launcher reads <out>/<IP>/scans/... and <out>/<IP>/_triage.md. config.toml now defaults to a
+# single flat Scan_Results folder in the current directory, which those paths do not expect, so the
+# stock tree is requested explicitly here. Left unquoted on purpose: these are three separate words.
+LAYOUT="--no-single-target --no-only-scans-dir --results-dir-name scans"
+EVIDENCE=${OSCP_EVIDENCE_DIR:-$HOME/exam/evidence/${OSCP_PROFILE:-unassigned}}/autorecon
+mkdir -p -m 700 "$EVIDENCE"
+OUT=$(mktemp -d "$EVIDENCE/run-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXXXX")
+OSCP_RUN_ID=${OUT##*/}
+export OSCP_RUN_ID
+echo "[autorecon-exam] output: $OUT"
+UDP_PID=
+if [ "$UDP" = 1 ]; then
+  sudo -v                                   # ask for the password now, not in the middle of AutoRecon output
+  mkdir -p "$OUT/$IP/scans"
+  echo "[autorecon-exam] UDP top 100 (sudo) running in parallel: $OUT/$IP/scans/udp-top100.log"
+  _show sudo nmap -sU -sV --top-ports 100 -Pn -oA "$OUT/$IP/scans/udp-top100" "$IP"
+  sudo nmap -sU -sV --top-ports 100 -Pn -oA "$OUT/$IP/scans/udp-top100" "$IP" > "$OUT/$IP/scans/udp-top100.log" 2>&1 &
+  UDP_PID=$!
+fi
+_show autorecon "$@" -o "$OUT" $LAYOUT --exclude-tags smbmap,nmap-distccd,nmap-irc,nmap-vnc,nmap-rmi,smb-vulnerabilities
+autorecon "$@" -o "$OUT" $LAYOUT \
+  --exclude-tags smbmap,nmap-distccd,nmap-irc,nmap-vnc,nmap-rmi,smb-vulnerabilities || status=$?
+if [ "$UDP" = 1 ]; then
+  if kill -0 "$UDP_PID" 2>/dev/null; then echo "[autorecon-exam] waiting for the UDP scan to finish…"; fi
+  wait "$UDP_PID" || { status=1; echo "[autorecon-exam] UDP scan exited with an error: see $OUT/$IP/scans/udp-top100.log"; }
+  sudo chown -R "$(id -u):$(id -g)" "$OUT/$IP/scans" 2>/dev/null || true
+  # AutoRecon (non-root) never saw UDP, so feed it SNMP if the root scan found it.
+  if grep -qE '161/open(\|filtered)?/udp' "$OUT/$IP/scans/udp-top100.gnmap" 2>/dev/null; then
+    echo "[autorecon-exam] 161/udp open: running SNMP plugins (snmpwalk, discovered communities, onesixtyone)"
+    _show autorecon "$IP" -o "$OUT" $LAYOUT --force-services udp/161/snmp --tags snmp,report --exclude-tags nmap-snmp
+    autorecon "$IP" -o "$OUT" $LAYOUT --force-services udp/161/snmp --tags snmp,report --exclude-tags nmap-snmp || status=$?
+  else
+    # Reports ran before the parallel UDP scan finished: rebuild them (report plugins only; the dummy
+    # service just lets AutoRecon start without port scans and leaves an empty tcp1 folder, removed here).
+    _show autorecon "$IP" -o "$OUT" $LAYOUT --force-services tcp/1/report-refresh --tags report
+    autorecon "$IP" -o "$OUT" $LAYOUT --force-services tcp/1/report-refresh --tags report >/dev/null 2>&1 || status=$?
+    rmdir "$OUT/$IP/scans/tcp1/xml" "$OUT/$IP/scans/tcp1" 2>/dev/null || true
+  fi
+fi
+[ -f "$OUT/$IP/_triage.md" ] && echo "[autorecon-exam] read first: $OUT/$IP/_triage.md" || true
+exit "$status"
