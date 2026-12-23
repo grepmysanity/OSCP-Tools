@@ -1,11 +1,11 @@
 # SysReptor add-on
 
 Gets AutoRecon's results into a local [SysReptor](https://github.com/Syslifters/sysreptor) report
-without retyping them. Three pieces, each usable on its own:
+without retyping them. Each piece is usable on its own:
 
 | Path | Runs where | What it does |
 | ---- | ---------- | ------------ |
-| `../plugins/reporting-sysreptor.py` | Kali, inside AutoRecon | Writes `_sysreptor.json`, `_sysreptor_overview.json` and `_sysreptor*.md` next to the scan. Ships with the main setup, not here. |
+| `../autorecon/default-plugins/reporting-sysreptor.py` | Kali, inside AutoRecon | Writes `_sysreptor.json`, `_sysreptor_overview.json` and `_sysreptor*.md` next to the scan. Ships with the main setup, not here. |
 | `plugin/autoreconimport/` | Inside SysReptor (Docker) | Adds an **AutoRecon / Nmap import** entry to a project's menu: drop the JSON files or raw Nmap XML on it. |
 | `bin/sysreptor-push` | Kali | Same import from the command line, plus `template` to pre-cite your custom tools in the design. |
 | `bin/sysreptor-start`, `bin/sysreptor-stop` | Kali | `docker compose up -d` / `stop` in your deploy folder, waiting until the web UI answers. |
