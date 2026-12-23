@@ -315,9 +315,9 @@ install, and the baseline is never loaded or executed.
 
 `sysreptor/` adds the other half, for anyone running a local
 [SysReptor](https://github.com/Syslifters/sysreptor) instance: a SysReptor plugin that imports those
-files by drag-and-drop, a `sysreptor-push` command that does the same from the shell, and start/stop
-wrappers. Both import routes are additive — text you wrote is never overwritten; regenerated material
-lives in a marked block appended after it.
+files by drag-and-drop, a `sysreptor-push` command that does the same from the shell, start/stop
+wrappers, and an OSCP+ exam report design to import into SysReptor. Both import routes are additive —
+text you wrote is never overwritten; regenerated material lives in a marked block appended after it.
 
 SysReptor itself is **not** bundled: install it yourself, then see
 [`sysreptor/README.md`](sysreptor/README.md). No API token is in this repository, and none belongs in
@@ -364,7 +364,7 @@ autorecon/                  the scanner itself
   upstream-baseline/        the plugins and config this fork diverged from, for report diffs only
 launchers/ autorecon-exam
 helpers/   ident-query, used by the ident-enum plugin
-sysreptor/ the optional SysReptor add-on: import plugin, push tool, start/stop scripts
+sysreptor/ the optional SysReptor add-on: import plugin, push tool, start/stop scripts, report design
 docs/      PLUGINS.md (the full catalogue), the long-form working guide, upstream's README
 install.sh
 LICENSE    upstream AutoRecon's GPLv3, unmodified
@@ -385,5 +385,6 @@ open. It was written for one workstation, so it names absolute paths that will n
   `autorecon/wordlists/darkweb2017-top100.txt` is the first 100 lines of its darkweb2017 password list; the
   configuration points at SecLists paths for everything else.
 - **[SysReptor](https://github.com/Syslifters/sysreptor)** — Syslifters. Not included here; the
-  `sysreptor/` folder only holds the plugin and scripts that talk to an instance you install yourself.
+  `sysreptor/` folder holds the plugin and scripts that talk to an instance you install yourself, and a
+  report design adapted from SysReptor's OffSec OSCP design (MIT; its `LICENSE` is inside the archive).
 - Every tool the plugins invoke, each under its own licence.
