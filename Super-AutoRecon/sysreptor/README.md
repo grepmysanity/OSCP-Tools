@@ -9,6 +9,7 @@ without retyping them. Three pieces, each usable on its own:
 | `plugin/autoreconimport/` | Inside SysReptor (Docker) | Adds an **AutoRecon / Nmap import** entry to a project's menu: drop the JSON files or raw Nmap XML on it. |
 | `bin/sysreptor-push` | Kali | Same import from the command line, plus `template` to pre-cite your custom tools in the design. |
 | `bin/sysreptor-start`, `bin/sysreptor-stop` | Kali | `docker compose up -d` / `stop` in your deploy folder, waiting until the web UI answers. |
+| `design/OSCP-Exam-Report-Design-v2.2.tar.gz` | Inside SysReptor | An OSCP+ exam report design (SysReptor calls it a project type) laid out for these imports. Optional. |
 
 Either import route is additive by design: **text you wrote is never overwritten.** New material goes
 into a fresh notebook page, or into a marked `<!-- autorecon:begin -->…<!-- autorecon:end -->` block
@@ -34,6 +35,19 @@ sysreptor-start          # compose picks the override up automatically
 
 The override file bind-mounts `custom_plugins` read-only and sets `PLUGIN_DIRS`. Delete it to turn the
 plugin off; nothing else changes.
+
+## The report design
+
+`design/OSCP-Exam-Report-Design-v2.2.tar.gz` is an OSCP+ exam report design, adapted from SysReptor's
+own OffSec OSCP design. It has one finding per target host, an Active Directory attack-chain section,
+an appendix with the *Tools and Custom Scripts* and *Custom Tool Source Code* sections that
+`sysreptor-push template` fills in, and a reporting checklist that stays in the editor. Its preview
+data is placeholder only: documentation IP addresses, example names, no exam content.
+
+Import it in SysReptor under **Designs → Import** and pick the `.tar.gz` file as it is; do not unpack
+it. The imports above work with any design, so this one is optional.
+
+The archive carries SysReptor's MIT `LICENSE`. The OffSec logo inside it remains OffSec's trademark.
 
 ## The API token
 

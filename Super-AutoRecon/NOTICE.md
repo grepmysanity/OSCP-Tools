@@ -55,5 +55,11 @@ paths for everything else.
 `autorecon/wordlists/dirbuster.txt`, and is redistributed as part of the upstream project. No other
 wordlist is redistributed here.
 
+`sysreptor/design/OSCP-Exam-Report-Design-v2.2.tar.gz` is a SysReptor report design adapted from
+SysReptor's OffSec OSCP design and the report-writing notes the SysReptor Team publishes with it.
+Copyright © 2023 SysReptor Developers, MIT licence. The archive keeps that `LICENSE` file unmodified.
+The OffSec logo in the archive is a trademark of OffSec and is not covered by either
+licence.
+
 The tools the plugins invoke (nmap, feroxbuster, enum4linux-ng, netexec, kerbrute and the rest) are
 not included and remain under their own licences.
