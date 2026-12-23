@@ -7,7 +7,7 @@
 - **Licence:** GNU General Public License v3. `LICENSE` is upstream's text, unmodified.
 
 The plugin set in `autorecon/default-plugins/` began as AutoRecon's own `default-plugins` directory.
-28 of those files are byte-identical to upstream, 56 are modified, and 41 are new. The whole
+26 of those files are byte-identical to upstream, 58 are modified, and 43 are new. The whole
 repository is a derivative work of AutoRecon and is distributed under the same licence. Upstream's
 README is kept at `docs/upstream-README.md`.
 
@@ -33,7 +33,7 @@ directory left over from a stock install:
 
 ## Changes to upstream plugins
 
-56 of upstream's plugins are modified. Broadly: wider or corrected service and port matching, output
+58 of upstream's plugins are modified. Broadly: wider or corrected service and port matching, output
 written to predictable filenames, run-time bounds on slow web tooling (`nikto -maxtime 20m`,
 `feroxbuster --time-limit 45m`, `ffuf -maxtime 900`), wordlist and thread counts moved into
 `config.toml`, and extra safe NSE scripts for services upstream leaves unmatched. Four report plugins
